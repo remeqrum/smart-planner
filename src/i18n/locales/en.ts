@@ -1,0 +1,70 @@
+import type { Translation } from "./ru";
+
+const en: Translation = {
+  app: {
+    name: "Smart Planner",
+    loading: "Loading…",
+    loadError: "Could not open the database. Restart the app, and if the error repeats, report the text below.",
+  },
+  nav: {
+    today: "Today",
+    calendar: "Calendar",
+    tasks: "Tasks",
+    habits: "Habits",
+    health: "Health",
+    stats: "Statistics",
+    settings: "Settings",
+    shortcutHint: "Ctrl + 1…7 to switch quickly",
+    skipToContent: "Skip to content",
+  },
+  placeholder: {
+    title: "Coming soon",
+    stage: "Arrives in stage {{stage}}",
+  },
+  sections: {
+    calendar: "Day, week, month and year views, recurring events, colored day labels and reminders.",
+    tasks: "List with filters, kanban board, projects, tags, priorities and subtasks.",
+    habits: "Scheduled habits, check-offs, streaks and a heatmap.",
+    stats: "Charts for tasks, time, habits, workouts and nutrition.",
+    workouts: "Exercise library, templates, programs and a workout log with progress.",
+    nutrition: "Food log, water, recipes, targets and calorie balance.",
+    body: "Weight, measurements and progress photos with charts.",
+  },
+  health: {
+    workouts: "Workouts",
+    nutrition: "Nutrition",
+    body: "Body",
+  },
+  today: {
+    events: "Events",
+    eventsEmpty: "No events today",
+    tasks: "Tasks",
+    tasksEmpty: "No tasks for today",
+    habits: "Habits",
+    habitsEmpty: "No habits yet",
+    workout: "Workout",
+    workoutEmpty: "No workout scheduled",
+    nutrition: "Nutrition",
+    nutritionEmpty: "No food logged yet",
+    calories: "Calories",
+    protein: "Protein",
+    water: "Water",
+  },
+  settings: {
+    title: "Settings",
+    language: "Interface language",
+    region: "Date and time",
+    weekStart: "First day of the week",
+    monday: "Monday",
+    sunday: "Sunday",
+    timeFormat: "Time format",
+    h24: "24-hour",
+    h12: "12-hour",
+    dateFormat: "Date format",
+    preview: "Example: {{date}}, {{time}}",
+    storage: "All data is stored only on this computer.",
+    saveError: "Could not save the setting",
+  },
+};
+
+export default en;

@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+ * Design system: "Clay" (approved at stage 0).
+ * Warm cream background, white cards with thick soft borders and offset shadows,
+ * amber primary, green for success, each section has its own color.
+ */
+@theme {
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #fff6e5;
+  --color-sidebar: #fffbf2;
+  --color-surface: #ffffff;
+  --color-ink: #2b2118;
+  --color-ink-muted: #6b5a48;
+  --color-line: #fbe3bc;
+  --color-line-soft: #f7ebd8;
+  --color-clay-shadow: #f6d6a3;
+  --color-clay-highlight: #fff1da;
+
+  --color-primary: #f59e0b;
+  --color-primary-hover: #fbad2b;
+  --color-primary-edge: #d98a06;
+  --color-primary-shadow: #c77a00;
+  --color-on-primary: #2b2118;
+  --color-brand: #c2410c;
+
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-info: #2f80ff;
+
+  --color-section-today: #ff7a1a;
+  --color-section-calendar: #2f80ff;
+  --color-section-tasks: #7c5cf5;
+  --color-section-habits: #14b86a;
+  --color-section-health: #ff4d8d;
+  --color-section-stats: #00a9bd;
+  --color-section-settings: #8a90ad;
+
+  --radius-clay-sm: 9px;
+  --radius-clay: 14px;
+  --radius-clay-lg: 22px;
+
+  --shadow-clay: 6px 6px 0 var(--color-clay-shadow), inset -3px -3px 0 var(--color-clay-highlight);
+  --shadow-clay-sm: 3px 3px 0 var(--color-clay-shadow);
+  --shadow-clay-press: 1px 1px 0 var(--color-clay-shadow);
+  --shadow-button: 3px 3px 0 var(--color-primary-shadow);
+  --shadow-icon: inset -2px -2px 0 rgb(0 0 0 / 0.15);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
