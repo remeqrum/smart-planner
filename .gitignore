@@ -1,12 +1,26 @@
-
 # Dependencies and build output
-node_modules/
-dist/
+node_modules
+dist
+dist-ssr
+*.local
 src-tauri/target/
+src-tauri/gen/schemas
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
 
 # OS
 Thumbs.db
 Desktop.ini
+.DS_Store
+
 
 # Local notes
 SPEC.md
+
