@@ -1,33 +1,42 @@
 @import "tailwindcss";
 
 /*
- * Design system: "Clay" (approved at stage 0).
- * Warm cream background, white cards with thick soft borders and offset shadows,
- * amber primary, green for success, each section has its own color.
+ * Theme system (see src/theme/).
+ * - Palette colors (--color-*) are generated in src/theme/tokens.ts and set on <html> at runtime.
+ *   Values below are only fallbacks (Clay + Amber, light).
+ * - Style tokens (fonts, radii, borders, shadows, sidebar look) live in [data-style="..."] blocks.
+ * - Components use the ui-* classes and token utilities, never raw colors.
  */
 @theme {
   --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-canvas: #fff6e5;
   --color-sidebar: #fffbf2;
   --color-surface: #ffffff;
+  --color-surface-alt: #fff1da;
   --color-ink: #2b2118;
   --color-ink-muted: #6b5a48;
   --color-line: #fbe3bc;
   --color-line-soft: #f7ebd8;
   --color-clay-shadow: #f6d6a3;
   --color-clay-highlight: #fff1da;
+  --color-inverse-bg: #241c15;
+  --color-inverse-fg: #fbf5ec;
+  --color-inverse-muted: #c9bba9;
+  --color-inverse-accent: #fbbf24;
 
   --color-primary: #f59e0b;
   --color-primary-hover: #fbad2b;
   --color-primary-edge: #d98a06;
   --color-primary-shadow: #c77a00;
-  --color-on-primary: #2b2118;
+  --color-on-primary: #1c1712;
+  --color-primary-soft: #fdebc8;
   --color-brand: #c2410c;
 
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
-  --color-info: #2f80ff;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+  --color-info: #1d4ed8;
 
   --color-section-today: #ff7a1a;
   --color-section-calendar: #2f80ff;
@@ -37,18 +46,128 @@
   --color-section-stats: #00a9bd;
   --color-section-settings: #8a90ad;
 
-  --radius-clay-sm: 9px;
-  --radius-clay: 14px;
-  --radius-clay-lg: 22px;
+  --radius-tile: 9px;
+  --radius-control: 14px;
+  --radius-card: 22px;
 
-  --shadow-clay: 6px 6px 0 var(--color-clay-shadow), inset -3px -3px 0 var(--color-clay-highlight);
-  --shadow-clay-sm: 3px 3px 0 var(--color-clay-shadow);
-  --shadow-clay-press: 1px 1px 0 var(--color-clay-shadow);
-  --shadow-button: 3px 3px 0 var(--color-primary-shadow);
+  --shadow-card: 6px 6px 0 var(--color-clay-shadow), inset -3px -3px 0 var(--color-clay-highlight);
+  --shadow-control: 3px 3px 0 var(--color-clay-shadow);
   --shadow-icon: inset -2px -2px 0 rgb(0 0 0 / 0.15);
 }
 
 @layer base {
+  /* ---------- Style: Clay (B) ---------- */
+  :root,
+  [data-style="clay"] {
+    --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+    --heading-weight: 800;
+    --heading-transform: none;
+    --heading-tracking: normal;
+    --page-title-size: 28px;
+    --page-title-weight: 900;
+
+    --radius-tile: 9px;
+    --radius-control: 14px;
+    --radius-card: 22px;
+
+    --card-border-width: 3px;
+    --card-border-color: var(--color-line);
+    --shadow-card: 6px 6px 0 var(--color-clay-shadow), inset -3px -3px 0 var(--color-clay-highlight);
+    --control-border-width: 2px;
+    --control-border-color: var(--color-line);
+    --shadow-control: 3px 3px 0 var(--color-clay-shadow);
+    --button-border-color: var(--color-primary-edge);
+    --shadow-button: 3px 3px 0 var(--color-primary-shadow);
+    --shadow-icon: inset -2px -2px 0 rgb(0 0 0 / 0.15);
+
+    --sidebar-bg: var(--color-sidebar);
+    --sidebar-fg: var(--color-ink);
+    --sidebar-muted: var(--color-ink-muted);
+    --sidebar-brand: var(--color-brand);
+    --sidebar-border-width: 3px;
+    --sidebar-border: var(--color-line);
+    --nav-hover-bg: color-mix(in oklab, var(--color-surface) 70%, transparent);
+    --nav-active-bg: var(--color-surface);
+    --nav-active-fg: var(--color-ink);
+    --nav-active-border: var(--color-line);
+    --nav-active-shadow: 3px 3px 0 var(--color-clay-shadow);
+  }
+
+  /* ---------- Style: Flat (A) ---------- */
+  [data-style="flat"] {
+    --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+    --heading-weight: 700;
+    --heading-transform: none;
+    --heading-tracking: normal;
+    --page-title-size: 26px;
+    --page-title-weight: 800;
+
+    --radius-tile: 6px;
+    --radius-control: 8px;
+    --radius-card: 12px;
+
+    --card-border-width: 1px;
+    --card-border-color: var(--color-line);
+    --shadow-card: none;
+    --control-border-width: 1px;
+    --control-border-color: var(--color-line);
+    --shadow-control: none;
+    --button-border-color: transparent;
+    --shadow-button: none;
+    --shadow-icon: none;
+
+    --sidebar-bg: var(--color-surface);
+    --sidebar-fg: var(--color-ink);
+    --sidebar-muted: var(--color-ink-muted);
+    --sidebar-brand: var(--color-brand);
+    --sidebar-border-width: 1px;
+    --sidebar-border: var(--color-line);
+    --nav-hover-bg: var(--color-surface-alt);
+    --nav-active-bg: var(--color-primary-soft);
+    --nav-active-fg: var(--color-ink);
+    --nav-active-border: transparent;
+    --nav-active-shadow: none;
+  }
+
+  /* ---------- Style: Bold blocks (C) ---------- */
+  [data-style="bold"] {
+    --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Unbounded Variable", ui-sans-serif, system-ui, sans-serif;
+    --heading-weight: 700;
+    --heading-transform: uppercase;
+    --heading-tracking: 0.03em;
+    --page-title-size: 22px;
+    --page-title-weight: 800;
+
+    --radius-tile: 8px;
+    --radius-control: 10px;
+    --radius-card: 14px;
+
+    --card-border-width: 2px;
+    --card-border-color: var(--color-ink);
+    --shadow-card: none;
+    --control-border-width: 2px;
+    --control-border-color: var(--color-ink);
+    --shadow-control: none;
+    --button-border-color: var(--color-ink);
+    --shadow-button: none;
+    --shadow-icon: none;
+
+    --sidebar-bg: var(--color-inverse-bg);
+    --sidebar-fg: var(--color-inverse-fg);
+    --sidebar-muted: var(--color-inverse-muted);
+    --sidebar-brand: var(--color-inverse-accent);
+    --sidebar-border-width: 0px;
+    --sidebar-border: var(--color-inverse-bg);
+    --nav-hover-bg: color-mix(in oklab, var(--color-inverse-fg) 10%, transparent);
+    --nav-active-bg: var(--color-primary);
+    --nav-active-fg: var(--color-on-primary);
+    --nav-active-border: transparent;
+    --nav-active-shadow: none;
+  }
+
   html,
   body,
   #root {
@@ -79,5 +198,142 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .ui-heading {
+    font-family: var(--font-heading);
+    font-weight: var(--heading-weight);
+    text-transform: var(--heading-transform);
+    letter-spacing: var(--heading-tracking);
+  }
+
+  .ui-page-title {
+    font-family: var(--font-heading);
+    font-size: var(--page-title-size);
+    font-weight: var(--page-title-weight);
+    text-transform: var(--heading-transform);
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .ui-card {
+    background-color: var(--color-surface);
+    border: var(--card-border-width) solid var(--card-border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Selectable option (segmented controls, pickers) */
+  .ui-choice {
+    cursor: pointer;
+    border: var(--control-border-width) solid var(--control-border-color);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-control);
+    font-weight: 700;
+    transition:
+      background-color 150ms ease-out,
+      box-shadow 150ms ease-out,
+      transform 150ms ease-out;
+  }
+  .ui-choice:hover {
+    background-color: var(--color-surface-alt);
+  }
+  .ui-choice:active {
+    transform: translate(1px, 1px);
+  }
+  .ui-choice[aria-checked="true"] {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--button-border-color);
+    box-shadow: var(--shadow-button);
+  }
+
+  .ui-button-primary {
+    cursor: pointer;
+    border: var(--control-border-width) solid var(--button-border-color);
+    border-radius: var(--radius-control);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: var(--shadow-button);
+    font-weight: 700;
+    transition:
+      background-color 150ms ease-out,
+      transform 150ms ease-out;
+  }
+  .ui-button-primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+  .ui-button-primary:active {
+    transform: translate(1px, 1px);
+  }
+
+  .ui-sidebar {
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-fg);
+    border-right: var(--sidebar-border-width) solid var(--sidebar-border);
+  }
+  .ui-sidebar-brand {
+    font-family: var(--font-heading);
+    color: var(--sidebar-brand);
+    font-weight: 800;
+  }
+  .ui-sidebar-hint {
+    color: var(--sidebar-muted);
+  }
+
+  .ui-nav-item {
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: var(--radius-control);
+    color: var(--sidebar-muted);
+    font-weight: 700;
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+  .ui-nav-item:hover {
+    background-color: var(--nav-hover-bg);
+    color: var(--sidebar-fg);
+  }
+  .ui-nav-item[aria-current="page"] {
+    background-color: var(--nav-active-bg);
+    color: var(--nav-active-fg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+  }
+
+  /* Tabs inside the main area */
+  .ui-tab {
+    cursor: pointer;
+    border: var(--control-border-width) solid transparent;
+    border-radius: var(--radius-control);
+    color: var(--color-ink-muted);
+    font-weight: 700;
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+  .ui-tab:hover {
+    background-color: var(--color-surface-alt);
+    color: var(--color-ink);
+  }
+  .ui-tab[aria-selected="true"] {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    border-color: var(--control-border-color);
+    box-shadow: var(--shadow-control);
+  }
+
+  .ui-empty {
+    border: 2px dashed var(--color-line-soft);
+    border-radius: var(--radius-control);
+    background-color: color-mix(in oklab, var(--color-canvas) 50%, transparent);
+    color: var(--color-ink-muted);
   }
 }

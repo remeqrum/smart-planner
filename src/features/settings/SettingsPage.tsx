@@ -7,6 +7,7 @@ import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { formatDate, formatTime } from "../../lib/format";
 import { DATE_FORMATS, type AppSettings } from "../../settings/model";
 import { useSettings } from "../../settings/SettingsProvider";
+import { AppearanceCard } from "./AppearanceCard";
 
 const COLOR = "var(--color-section-settings)";
 
@@ -26,6 +27,8 @@ export function SettingsPage() {
     <>
       <PageHeader title={t("settings.title")} />
       <div className="grid max-w-3xl gap-6">
+        <AppearanceCard save={save} />
+
         <Card title={t("settings.language")} icon={Languages} color={COLOR}>
           <SegmentedControl
             label={t("settings.language")}
@@ -80,7 +83,7 @@ export function SettingsPage() {
         </Card>
 
         {error && (
-          <p role="alert" className="rounded-clay border-2 border-danger bg-surface px-4 py-3 font-bold text-danger">
+          <p role="alert" className="rounded-control border-2 border-danger bg-surface px-4 py-3 font-bold text-danger">
             {t("settings.saveError")}: {error}
           </p>
         )}

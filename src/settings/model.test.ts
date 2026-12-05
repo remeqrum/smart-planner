@@ -1,21 +1,35 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, settingsFromStored } from "./model";
+import { settingsFromStored } from "./model";
+import { systemDefaults } from "./systemDefaults";
+
+const DEFAULTS = systemDefaults("ru-RU");
 
 describe("settingsFromStored", () => {
   it("returns defaults for an empty store", () => {
-    expect(settingsFromStored({})).toEqual(DEFAULT_SETTINGS);
+    expect(settingsFromStored({}, DEFAULTS)).toEqual(DEFAULTS);
   });
 
   it("keeps valid stored values", () => {
-    const s = settingsFromStored({ language: "en", weekStart: 0, timeFormat: "12h" });
-    expect(s.language).toBe("en");
-    expect(s.weekStart).toBe(0);
-    expect(s.timeFormat).toBe("12h");
-    expect(s.dateFormat).toBe(DEFAULT_SETTINGS.dateFormat);
+    const s = settingsFromStored(
+      { language: "en", weekStart: 0, timeFormat: "12h", themeStyle: "bold", themePalette: "ocean", colorMode: "dark" },
+      DEFAULTS,
+    );
+    expect(s).toMatchObject({
+      language: "en",
+      weekStart: 0,
+      timeFormat: "12h",
+      dateFormat: DEFAULTS.dateFormat,
+      themeStyle: "bold",
+      themePalette: "ocean",
+      colorMode: "dark",
+    });
   });
 
   it("replaces invalid values with defaults", () => {
-    const s = settingsFromStored({ language: "de", weekStart: 3, dateFormat: 42 });
-    expect(s).toEqual(DEFAULT_SETTINGS);
+    const s = settingsFromStored(
+      { language: "de", weekStart: 3, dateFormat: 42, themeStyle: "neon", themePalette: "gold", colorMode: "dim" },
+      DEFAULTS,
+    );
+    expect(s).toEqual(DEFAULTS);
   });
 });

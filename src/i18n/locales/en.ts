@@ -50,6 +50,19 @@ const en: Translation = {
     protein: "Protein",
     water: "Water",
   },
+  themes: {
+    styles: { clay: "Clay", flat: "Flat", bold: "Bold blocks" },
+    palettes: {
+      amber: "Amber",
+      teal: "Teal",
+      tangerine: "Tangerine",
+      violet: "Violet",
+      rose: "Rose",
+      ocean: "Ocean",
+      forest: "Forest",
+    },
+    modes: { light: "Light", dark: "Dark", system: "Match system" },
+  },
   settings: {
     title: "Settings",
     language: "Interface language",
@@ -63,6 +76,10 @@ const en: Translation = {
     dateFormat: "Date format",
     preview: "Example: {{date}}, {{time}}",
     storage: "All data is stored only on this computer.",
+    appearance: "Appearance",
+    style: "Style",
+    palette: "Color",
+    mode: "Theme",
     saveError: "Could not save the setting",
   },
 };

@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 
 const SIZES = {
-  sm: { box: "size-7 rounded-[8px]", icon: 16 },
-  md: { box: "size-8 rounded-clay-sm", icon: 18 },
-  lg: { box: "size-12 rounded-clay", icon: 26 },
+  sm: { box: "size-7 rounded-tile", icon: 16 },
+  md: { box: "size-8 rounded-tile", icon: 18 },
+  lg: { box: "size-12 rounded-control", icon: 26 },
 } as const;
 
 interface IconTileProps {

@@ -1,3 +1,6 @@
+import { COLOR_MODES, PALETTE_IDS, THEME_STYLES, type ColorMode, type PaletteId, type ThemeStyleId } from "../theme/catalog";
+import { systemDefaults } from "./systemDefaults";
+
 export type Language = "ru" | "en";
 export type WeekStart = 1 | 0; // 1 = Monday, 0 = Sunday
 export type TimeFormat = "24h" | "12h";
@@ -8,14 +11,10 @@ export interface AppSettings {
   weekStart: WeekStart;
   timeFormat: TimeFormat;
   dateFormat: DateFormat;
+  themeStyle: ThemeStyleId;
+  themePalette: PaletteId;
+  colorMode: ColorMode;
 }
-
-export const DEFAULT_SETTINGS: AppSettings = {
-  language: "ru",
-  weekStart: 1,
-  timeFormat: "24h",
-  dateFormat: "DD.MM.YYYY",
-};
 
 export const LANGUAGES: readonly Language[] = ["ru", "en"];
 export const WEEK_STARTS: readonly WeekStart[] = [1, 0];
@@ -26,12 +25,21 @@ function pick<T>(allowed: readonly T[], value: unknown, fallback: T): T {
   return allowed.includes(value as T) ? (value as T) : fallback;
 }
 
-/** Builds settings from stored values, falling back to defaults for anything missing or invalid. */
-export function settingsFromStored(stored: Record<string, unknown>): AppSettings {
+/**
+ * Builds settings from stored values. Anything missing or invalid falls back
+ * to `defaults`, which come from the system locale unless given.
+ */
+export function settingsFromStored(
+  stored: Record<string, unknown>,
+  defaults: AppSettings = systemDefaults(),
+): AppSettings {
   return {
-    language: pick(LANGUAGES, stored.language, DEFAULT_SETTINGS.language),
-    weekStart: pick(WEEK_STARTS, stored.weekStart, DEFAULT_SETTINGS.weekStart),
-    timeFormat: pick(TIME_FORMATS, stored.timeFormat, DEFAULT_SETTINGS.timeFormat),
-    dateFormat: pick(DATE_FORMATS, stored.dateFormat, DEFAULT_SETTINGS.dateFormat),
+    language: pick(LANGUAGES, stored.language, defaults.language),
+    weekStart: pick(WEEK_STARTS, stored.weekStart, defaults.weekStart),
+    timeFormat: pick(TIME_FORMATS, stored.timeFormat, defaults.timeFormat),
+    dateFormat: pick(DATE_FORMATS, stored.dateFormat, defaults.dateFormat),
+    themeStyle: pick(THEME_STYLES, stored.themeStyle, defaults.themeStyle),
+    themePalette: pick(PALETTE_IDS, stored.themePalette, defaults.themePalette),
+    colorMode: pick(COLOR_MODES, stored.colorMode, defaults.colorMode),
   };
 }

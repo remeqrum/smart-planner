@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { settingsRepository } from "../data/settingsRepository";
 import i18n from "../i18n";
-import { DEFAULT_SETTINGS, settingsFromStored, type AppSettings } from "./model";
+import { applyTheme, watchSystemMode } from "../theme/applyTheme";
+import { settingsFromStored, type AppSettings } from "./model";
+import { systemDefaults } from "./systemDefaults";
 
 interface SettingsContextValue {
   settings: AppSettings;
@@ -13,7 +15,7 @@ const SettingsContext = createContext<SettingsContextValue | null>(null);
 type LoadState = { status: "loading" } | { status: "ready" } | { status: "error"; message: string };
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<AppSettings>(() => systemDefaults());
   const [load, setLoad] = useState<LoadState>({ status: "loading" });
 
   useEffect(() => {
@@ -46,6 +48,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = settings.language;
   }, [settings.language]);
+
+  const { themeStyle, themePalette, colorMode } = settings;
+  useEffect(() => {
+    if (load.status !== "ready") return;
+    const apply = () => applyTheme({ style: themeStyle, palette: themePalette, mode: colorMode });
+    apply();
+    return colorMode === "system" ? watchSystemMode(apply) : undefined;
+  }, [load.status, themeStyle, themePalette, colorMode]);
 
   if (load.status === "loading") {
     return <div className="grid h-full place-items-center text-ink-muted">{i18n.t("app.loading")}</div>;

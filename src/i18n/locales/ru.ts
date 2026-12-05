@@ -48,6 +48,19 @@ const ru = {
     protein: "Белок",
     water: "Вода",
   },
+  themes: {
+    styles: { clay: "Пластилин", flat: "Плоский", bold: "Яркие блоки" },
+    palettes: {
+      amber: "Янтарь",
+      teal: "Бирюза",
+      tangerine: "Мандарин",
+      violet: "Фиалка",
+      rose: "Роза",
+      ocean: "Океан",
+      forest: "Лес",
+    },
+    modes: { light: "Светлая", dark: "Тёмная", system: "Как в системе" },
+  },
   settings: {
     title: "Настройки",
     language: "Язык интерфейса",
@@ -61,6 +74,10 @@ const ru = {
     dateFormat: "Формат даты",
     preview: "Пример: {{date}}, {{time}}",
     storage: "Все данные хранятся только на этом компьютере.",
+    appearance: "Внешний вид",
+    style: "Стиль",
+    palette: "Цвет",
+    mode: "Тема",
     saveError: "Не удалось сохранить настройку",
   },
 };

@@ -43,11 +43,7 @@ export function HealthPage() {
               aria-controls={`${baseId}-panel`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(id)}
-              className={`flex cursor-pointer items-center gap-2 rounded-clay border-2 px-4 py-2 font-bold transition-[background-color,box-shadow] duration-150 ease-out ${
-                selected
-                  ? "border-line bg-surface text-ink shadow-clay-sm"
-                  : "border-transparent text-ink-muted hover:bg-surface/70 hover:text-ink"
-              }`}
+              className="ui-tab flex items-center gap-2 px-4 py-2"
             >
               <Icon size={18} strokeWidth={2.4} aria-hidden="true" />
               {t(`health.${id}`)}

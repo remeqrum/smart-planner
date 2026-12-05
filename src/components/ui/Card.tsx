@@ -12,9 +12,9 @@ interface CardProps {
 
 export function Card({ title, icon, color, className = "", children }: CardProps) {
   return (
-    <section className={`rounded-clay-lg border-3 border-line bg-surface p-5 shadow-clay ${className}`}>
+    <section className={`ui-card p-5 ${className}`}>
       {title && (
-        <h2 className="mb-3 flex items-center gap-2.5 text-base font-extrabold">
+        <h2 className="ui-heading mb-3 flex items-center gap-2.5 text-base">
           {icon && color && <IconTile icon={icon} color={color} size="sm" />}
           {title}
         </h2>
