@@ -8,6 +8,7 @@ import { formatDate, formatTime } from "../../lib/format";
 import { DATE_FORMATS, type AppSettings } from "../../settings/model";
 import { useSettings } from "../../settings/SettingsProvider";
 import { AppearanceCard } from "./AppearanceCard";
+import { EventCategoriesCard } from "./EventCategoriesCard";
 
 const COLOR = "var(--color-section-settings)";
 
@@ -81,6 +82,8 @@ export function SettingsPage() {
             </p>
           </div>
         </Card>
+
+        <EventCategoriesCard />
 
         {error && (
           <p role="alert" className="rounded-control border-2 border-danger bg-surface px-4 py-3 font-bold text-danger">
