@@ -13,6 +13,9 @@ export interface DbClient {
 /** Must match DB_URL in src-tauri/src/lib.rs, where migrations are registered. */
 const DB_URL = "sqlite:smart-planner.db";
 
+/** Served by dev/devDbPlugin.ts while `npm run dev` runs. */
+const DEV_DB_PATH = "/__dev-db";
+
 let clientPromise: Promise<DbClient> | null = null;
 
 export function getDb(): Promise<DbClient> {
@@ -20,23 +23,49 @@ export function getDb(): Promise<DbClient> {
   return clientPromise;
 }
 
+/** Replace the client (tests use an in-memory SQLite). */
+export function setDbClient(client: DbClient): void {
+  clientPromise = Promise.resolve(client);
+}
+
 async function createClient(): Promise<DbClient> {
-  if (!isTauri()) {
-    // Plain browser (vite dev server, UI checks): nothing is persisted.
-    console.warn("Not running inside Tauri: using a no-op database, data will not be saved.");
+  if (isTauri()) {
+    const { default: Database } = await import("@tauri-apps/plugin-sql");
+    const db = await Database.load(DB_URL);
     return {
-      select: async () => [],
-      execute: async () => ({ rowsAffected: 0 }),
+      select: (sql, params) => db.select(sql, params),
+      execute: async (sql, params) => {
+        const result = await db.execute(sql, params);
+        return { rowsAffected: result.rowsAffected };
+      },
     };
   }
 
-  const { default: Database } = await import("@tauri-apps/plugin-sql");
-  const db = await Database.load(DB_URL);
+  if (import.meta.env.DEV) {
+    // Plain browser on the dev server: in-memory database that lives until the server stops.
+    console.warn("Not running inside Tauri: using the dev server's in-memory database.");
+    return devServerClient();
+  }
+
+  console.warn("Not running inside Tauri: using a no-op database, data will not be saved.");
   return {
-    select: (sql, params) => db.select(sql, params),
-    execute: async (sql, params) => {
-      const result = await db.execute(sql, params);
-      return { rowsAffected: result.rowsAffected };
-    },
+    select: async () => [],
+    execute: async () => ({ rowsAffected: 0 }),
+  };
+}
+
+function devServerClient(): DbClient {
+  const call = async (kind: "select" | "execute", sql: string, params: unknown[] = []) => {
+    const res = await fetch(DEV_DB_PATH, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind, sql, params }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return res.json();
+  };
+  return {
+    select: (sql, params) => call("select", sql, params),
+    execute: (sql, params) => call("execute", sql, params),
   };
 }
