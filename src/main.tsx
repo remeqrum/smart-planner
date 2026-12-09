@@ -7,6 +7,8 @@ import "@fontsource-variable/unbounded";
 import "./styles/index.css";
 import "./i18n";
 import { App } from "./app/App";
+import { EditorsProvider } from "./app/editors";
+import { ToastProvider } from "./components/toast/ToastProvider";
 import { SettingsProvider } from "./settings/SettingsProvider";
 import { systemDefaults } from "./settings/systemDefaults";
 import { applyTheme, readCachedTheme } from "./theme/applyTheme";
@@ -20,7 +22,11 @@ applyTheme(
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <SettingsProvider>
-      <App />
+      <ToastProvider>
+        <EditorsProvider>
+          <App />
+        </EditorsProvider>
+      </ToastProvider>
     </SettingsProvider>
   </React.StrictMode>,
 );

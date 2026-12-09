@@ -3,36 +3,48 @@ import { useTranslation } from "react-i18next";
 import { ComingSoon } from "../components/ComingSoon";
 import { Sidebar } from "../components/Sidebar";
 import { PageHeader } from "../components/ui/PageHeader";
+import { CalendarPage } from "../features/calendar/CalendarPage";
 import { HealthPage } from "../features/health/HealthPage";
+import { SearchDialog } from "../features/search/SearchDialog";
 import { SettingsPage } from "../features/settings/SettingsPage";
+import { TasksPage } from "../features/tasks/TasksPage";
 import { TodayPage } from "../features/today/TodayPage";
+import { useEditors } from "./editors";
 import { getSection, SECTIONS, type SectionId } from "./sections";
 
 /** Sections that are placeholders for now, with the stage they arrive in. */
 const PLANNED: Partial<Record<SectionId, number>> = {
-  calendar: 1,
-  tasks: 1,
   habits: 3,
   stats: 4,
 };
 
 export function App() {
   const { t } = useTranslation();
+  const editors = useEditors();
   const [active, setActive] = useState<SectionId>("today");
+  const [searching, setSearching] = useState(false);
 
-  // Ctrl+1...7 switches sections
+  // Ctrl+1...7 switches sections, Ctrl+K searches, Ctrl+N creates an event or a task.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
+      if (document.querySelector("dialog[open]")) return;
       const index = Number(e.key) - 1;
       if (Number.isInteger(index) && index >= 0 && index < SECTIONS.length) {
-        e.preventDefault();
         setActive(SECTIONS[index].id);
+      } else if (e.code === "KeyK") {
+        setSearching(true);
+      } else if (e.code === "KeyN") {
+        if (active === "calendar") editors.newEvent();
+        else editors.newTask();
+      } else {
+        return;
       }
+      e.preventDefault();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [active, editors]);
 
   return (
     <div className="flex h-full">
@@ -42,10 +54,11 @@ export function App() {
       >
         {t("nav.skipToContent")}
       </a>
-      <Sidebar active={active} onSelect={setActive} />
+      <Sidebar active={active} onSelect={setActive} onSearch={() => setSearching(true)} />
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto px-10 py-8 focus:outline-none">
         <SectionContent id={active} />
       </main>
+      {searching && <SearchDialog onClose={() => setSearching(false)} />}
     </div>
   );
 }
@@ -55,6 +68,10 @@ function SectionContent({ id }: { id: SectionId }) {
   switch (id) {
     case "today":
       return <TodayPage />;
+    case "calendar":
+      return <CalendarPage />;
+    case "tasks":
+      return <TasksPage />;
     case "health":
       return <HealthPage />;
     case "settings":
@@ -63,11 +80,7 @@ function SectionContent({ id }: { id: SectionId }) {
       return (
         <>
           <PageHeader title={t(`nav.${id}`)} />
-          <ComingSoon
-            description={t(`sections.${id}`)}
-            stage={PLANNED[id] ?? 1}
-            color={getSection(id).color}
-          />
+          <ComingSoon description={t(`sections.${id}`)} stage={PLANNED[id] ?? 1} color={getSection(id).color} />
         </>
       );
   }
