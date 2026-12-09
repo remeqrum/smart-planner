@@ -56,7 +56,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 | Команда | Что делает |
 |---|---|
 | `npm test` | запускает автотесты |
-| `npm run dev` | только интерфейс в браузере на http://localhost:1420, без сохранения данных |
+| `npm run dev` | только интерфейс в браузере на http://localhost:1420; данные живут в памяти, пока сервер запущен |
 | `npm run build` | проверяет типы и собирает интерфейс |
 | `npm run tauri build` | собирает готовый установщик .exe в `src-tauri/target/release/bundle/` |
 
@@ -70,7 +70,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
 ```
 src/                  интерфейс (React + TypeScript)
-  app/                каркас: навигация, разделы
+  app/                каркас: навигация, разделы, окна редактирования
   components/         общие компоненты
   features/           экраны по разделам (today, health, settings, ...)
   data/               доступ к базе: только через репозитории
@@ -78,6 +78,7 @@ src/                  интерфейс (React + TypeScript)
   settings/           настройки приложения (значения по умолчанию берутся из системы)
   theme/              каталог тем: стили, палитры, светлый и тёмный режим
   styles/index.css    шрифты, скругления и тени для каждого стиля
+dev/                  вспомогательная база в памяти для браузера и тестов
 src-tauri/            оболочка на Rust
   migrations/         SQL-миграции базы
   src/lib.rs          подключение плагинов и миграций
