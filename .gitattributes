@@ -1,0 +1,2 @@
+# Migrations are embedded in the app and checksummed: keep their bytes stable on every OS.
+src-tauri/migrations/*.sql text eol=lf
