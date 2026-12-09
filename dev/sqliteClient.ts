@@ -10,8 +10,16 @@ import type { DbClient } from "../src/data/db";
 
 const MIGRATIONS_DIR = resolve(process.cwd(), "src-tauri/migrations");
 
-/** tauri-plugin-sql uses $1, $2...; SQLite binds ?1, ?2... to the same positions. */
+/**
+ * tauri-plugin-sql (sqlx) binds values in the order placeholders first appear, not by their number.
+ * Enforce the project rule (each of $1..$n once, in order) so tests catch statements that would
+ * bind wrong values in the desktop app, then map $N to SQLite's ?N.
+ */
 function toSqlite(sql: string): string {
+  const numbers = [...sql.matchAll(/\$(\d+)/g)].map((m) => Number(m[1]));
+  numbers.forEach((n, i) => {
+    if (n !== i + 1) throw new Error(`Placeholders must be $1..$n, each once and in order: ${sql}`);
+  });
   return sql.replace(/\$(\d+)/g, "?$1");
 }
 

@@ -11,6 +11,9 @@ const host = process.env.TAURI_DEV_HOST;
 export default defineConfig(() => ({
   plugins: [react(), tailwindcss(), devDbPlugin()],
 
+  // Desktop app loads the bundle from disk, so one larger chunk is fine.
+  build: { chunkSizeWarningLimit: 1500 },
+
   // Keep Rust errors visible in `tauri dev`
   clearScreen: false,
   // Tauri expects a fixed port
