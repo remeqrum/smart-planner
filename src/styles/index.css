@@ -336,4 +336,161 @@
     background-color: color-mix(in oklab, var(--color-canvas) 50%, transparent);
     color: var(--color-ink-muted);
   }
+
+  /* Secondary and quiet buttons */
+  .ui-button-secondary {
+    cursor: pointer;
+    border: var(--control-border-width) solid var(--control-border-color);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-control);
+    font-weight: 700;
+    transition:
+      background-color 150ms ease-out,
+      transform 150ms ease-out;
+  }
+  .ui-button-secondary:hover {
+    background-color: var(--color-surface-alt);
+  }
+  .ui-button-secondary:active {
+    transform: translate(1px, 1px);
+  }
+  .ui-button-ghost {
+    cursor: pointer;
+    border-radius: var(--radius-control);
+    color: var(--color-ink-muted);
+    font-weight: 700;
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+  .ui-button-ghost:hover {
+    background-color: var(--color-surface-alt);
+    color: var(--color-ink);
+  }
+  .ui-button-danger {
+    cursor: pointer;
+    border: var(--control-border-width) solid color-mix(in oklab, var(--color-danger) 45%, transparent);
+    border-radius: var(--radius-control);
+    color: var(--color-danger);
+    font-weight: 700;
+    transition: background-color 150ms ease-out;
+  }
+  .ui-button-danger:hover {
+    background-color: color-mix(in oklab, var(--color-danger) 10%, transparent);
+  }
+  :is(.ui-button-primary, .ui-button-secondary, .ui-button-ghost, .ui-button-danger):disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+  }
+
+  /* Text inputs, selects and text areas */
+  .ui-input {
+    border: var(--control-border-width) solid var(--control-border-color);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    transition: border-color 150ms ease-out;
+  }
+  .ui-input::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 0.8;
+  }
+  .ui-input:hover {
+    border-color: color-mix(in oklab, var(--color-ink-muted) 50%, var(--control-border-color));
+  }
+  .ui-input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  select.ui-input option {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .ui-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+  }
+
+  /* Small pill: tags, projects, categories */
+  .ui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    background-color: var(--color-surface-alt);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .ui-dialog {
+    max-height: calc(100vh - 4rem);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: var(--card-border-width) solid var(--card-border-color);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-card);
+    overscroll-behavior: contain;
+  }
+  .ui-dialog::backdrop {
+    background-color: color-mix(in oklab, var(--color-inverse-bg) 45%, transparent);
+  }
+
+  .ui-toast {
+    border-radius: var(--radius-control);
+    background-color: var(--color-inverse-bg);
+    color: var(--color-inverse-fg);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  }
+  .ui-toast-action {
+    cursor: pointer;
+    border-radius: calc(var(--radius-control) - 4px);
+    color: var(--color-inverse-accent);
+    font-weight: 800;
+    transition: background-color 150ms ease-out;
+  }
+  .ui-toast-action:hover {
+    background-color: color-mix(in oklab, var(--color-inverse-fg) 12%, transparent);
+  }
+
+  /* FullCalendar (classic theme) wired to the app tokens, so it follows style, palette and mode.
+     Defined on :root because popovers render outside the calendar element. */
+  :root {
+    --fc-classic-primary: var(--color-primary);
+    --fc-classic-primary-foreground: var(--color-on-primary);
+    --fc-classic-ring-color: var(--color-primary);
+    --fc-classic-button: var(--color-surface-alt);
+    --fc-classic-button-border: var(--color-line);
+    --fc-classic-button-strong: var(--color-primary);
+    --fc-classic-button-strong-border: var(--color-primary-edge);
+    --fc-classic-button-outline: color-mix(in oklab, var(--color-primary) 50%, transparent);
+    --fc-classic-button-foreground: var(--color-ink);
+    --fc-classic-event: var(--color-primary);
+    --fc-classic-event-contrast: var(--color-on-primary);
+    --fc-classic-background-event: var(--color-success);
+    --fc-classic-background-event-opacity: 15%;
+    --fc-classic-background-event-foreground-opacity: 50%;
+    --fc-classic-highlight: color-mix(in oklab, var(--color-primary) 20%, transparent);
+    --fc-classic-today: color-mix(in oklab, var(--color-primary) 9%, transparent);
+    --fc-classic-now: var(--color-danger);
+    --fc-classic-small-dot-width: 8px;
+    --fc-classic-large-dot-width: 10px;
+    --fc-classic-background: var(--color-surface);
+    --fc-classic-faint: color-mix(in oklab, var(--color-ink) 3%, transparent);
+    --fc-classic-muted: color-mix(in oklab, var(--color-ink) 7%, transparent);
+    --fc-classic-strong: color-mix(in oklab, var(--color-ink) 13%, transparent);
+    --fc-classic-foreground: var(--color-ink);
+    --fc-classic-faint-foreground: color-mix(in oklab, var(--color-ink-muted) 65%, transparent);
+    --fc-classic-muted-foreground: var(--color-ink-muted);
+    --fc-classic-border: var(--color-line);
+    --fc-classic-strong-border: color-mix(in oklab, var(--color-ink-muted) 40%, var(--color-line));
+  }
 }

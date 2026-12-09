@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatTime } from "./format";
+import { formatDate, formatDateString, formatTime } from "./format";
 
 describe("formatDate", () => {
   const date = new Date(2026, 6, 5); // 5 July 2026
@@ -27,5 +27,12 @@ describe("formatTime", () => {
     expect(formatTime(new Date(2026, 0, 1, 0, 15), "12h")).toBe("12:15 AM");
     expect(formatTime(new Date(2026, 0, 1, 12, 0), "12h")).toBe("12:00 PM");
     expect(formatTime(new Date(2026, 0, 1, 15, 30), "12h")).toBe("3:30 PM");
+  });
+});
+
+describe("formatDateString", () => {
+  it("formats a stored date without time zone shifts", () => {
+    expect(formatDateString("2026-12-31", "DD.MM.YYYY")).toBe("31.12.2026");
+    expect(formatDateString("2026-01-01", "MM/DD/YYYY")).toBe("01/01/2026");
   });
 });

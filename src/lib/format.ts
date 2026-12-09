@@ -33,3 +33,25 @@ export function formatLongDay(date: Date, language: string): string {
     month: "long",
   }).format(date);
 }
+
+/** Formats a YYYY-MM-DD string with the user's date format. */
+export function formatDateString(date: string, format: DateFormat): string {
+  const [y, m, d] = date.split("-");
+  return formatDate(new Date(Number(y), Number(m) - 1, Number(d)), format);
+}
+
+/** Local wall-clock time of a UTC instant. */
+export function formatInstantTime(instant: string, format: TimeFormat): string {
+  return formatTime(new Date(instant), format);
+}
+
+/**
+ * Short relative label for a date near today: "today", "tomorrow", "yesterday" keys,
+ * or null when the plain date should be shown.
+ */
+export function relativeDayKey(date: string, today: string, tomorrow: string, yesterday: string): "today" | "tomorrow" | "yesterday" | null {
+  if (date === today) return "today";
+  if (date === tomorrow) return "tomorrow";
+  if (date === yesterday) return "yesterday";
+  return null;
+}
