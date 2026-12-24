@@ -1,0 +1,94 @@
+import { useId, useState } from "react";
+import { Plus } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Button } from "../../../components/ui/Button";
+import { Dialog } from "../../../components/ui/Dialog";
+import { Field, TextInput } from "../../../components/ui/fields";
+import { NumberInput } from "../../../components/ui/ParsedInput";
+import { bodyRepository, type Measurement } from "../../../data/bodyRepository";
+import { todayDate } from "../../../lib/time";
+import { toShown, toStored } from "../../../lib/units";
+import { useHealthText } from "../useHealthText";
+import { TypeDialog } from "./TypeDialog";
+
+interface MeasureDialogProps {
+  date?: string;
+  types: { id: string; name: string }[];
+  /** All values, the oldest first. */
+  measurements: Measurement[];
+  onClose: () => void;
+}
+
+/** All measurements of one day. Only the filled fields are saved. */
+export function MeasureDialog({ date: initialDate, types, measurements, onClose }: MeasureDialogProps) {
+  const { t } = useTranslation();
+  const text = useHealthText();
+  const [date, setDate] = useState(initialDate ?? todayDate());
+  // Only what was typed: the rest shows what is stored for the day.
+  const [typed, setTyped] = useState<Record<string, number | null>>({});
+  const [adding, setAdding] = useState(false);
+  const id = useId();
+
+  const stored = new Map(measurements.filter((m) => m.date === date).map((m) => [m.type, m]));
+  const previous = new Map(measurements.filter((m) => m.date < date).map((m) => [m.type, m.value]));
+  const changed = Object.entries(typed).filter(([type, value]) => value !== (stored.get(type)?.value ?? null));
+
+  const save = async () => {
+    // An emptied field takes the stored value away.
+    for (const [type, value] of changed) {
+      const old = stored.get(type);
+      if (!value && old) await bodyRepository.removeMeasurement(old.id);
+    }
+    await bodyRepository.saveMeasurements(date, changed.flatMap(([type, value]) => (value ? [{ type, value }] : [])));
+    onClose();
+  };
+
+  return (
+    <Dialog
+      title={t("body.recordTitle")}
+      onClose={onClose}
+      onSubmit={save}
+      dirty={changed.length > 0}
+      footer={
+        <>
+          <Button variant="ghost" icon={Plus} onClick={() => setAdding(true)}>
+            {t("body.newType")}
+          </Button>
+          <span className="flex-1" />
+          <Button onClick={onClose}>{t("common.cancel")}</Button>
+          <Button type="submit" variant="primary" disabled={changed.length === 0}>
+            {t("common.save")}
+          </Button>
+        </>
+      }
+    >
+      <div className="grid grid-cols-1 gap-4">
+        <Field label={t("workouts.date")} htmlFor={`${id}-date`}>
+          <TextInput id={`${id}-date`} type="date" required max={todayDate()} value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
+        </Field>
+        <p className="text-sm text-ink-muted">{t("body.recordHint")}</p>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {types.map((type, i) => {
+            const quantity = type.id === "weight" ? "weight" : "length";
+            const value = type.id in typed ? typed[type.id] : (stored.get(type.id)?.value ?? null);
+            const last = previous.get(type.id);
+            return (
+              <Field key={type.id} label={`${type.name}, ${text.unit(quantity)}`} htmlFor={`${id}-${type.id}`}>
+                <NumberInput
+                  id={`${id}-${type.id}`}
+                  autoFocus={i === 0}
+                  max={1000}
+                  // What it was the last time, so that a typing mistake is easy to see.
+                  placeholder={last === undefined ? "" : text.count(toShown(last, quantity, text.units))}
+                  value={value === null ? null : toShown(value, quantity, text.units)}
+                  onChange={(shown) => setTyped({ ...typed, [type.id]: shown === null ? null : toStored(shown, quantity, text.units) })}
+                />
+              </Field>
+            );
+          })}
+        </div>
+      </div>
+      {adding && <TypeDialog onClose={() => setAdding(false)} />}
+    </Dialog>
+  );
+}
