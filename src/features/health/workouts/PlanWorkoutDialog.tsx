@@ -91,11 +91,10 @@ function PlanEditor({ workout, planned, draft = {}, onClose }: { workout?: Plann
   const dirty = JSON.stringify(form) !== JSON.stringify(initial);
   const status = workout && workoutStatus(workout, todayDate());
 
-  // The rest of the program, or later workouts from the same template.
+  // The rest of the program or of the repeated workouts.
   const following = useMemo(() => {
-    if (!workout) return [];
-    const same = (w: PlannedWorkout) => (workout.programId ? w.programId === workout.programId : workout.templateId !== null && w.programId === null && w.templateId === workout.templateId);
-    return planned.filter((w) => w.id !== workout.id && w.date > workout.date && w.sessionId === null && same(w));
+    if (!workout?.seriesId) return [];
+    return planned.filter((w) => w.id !== workout.id && w.date > workout.date && w.sessionId === null && w.seriesId === workout.seriesId);
   }, [workout, planned]);
 
   const rule = workout ? null : buildRule(recurrence, form.date);
@@ -115,26 +114,29 @@ function PlanEditor({ workout, planned, draft = {}, onClose }: { workout?: Plann
   const saveFollowing = async () => {
     if (!workout) return;
     const shift = daysBetween(workout.date, form.date);
-    const { time, minutes, location, reminders } = inputFor(workout.programId);
+    const input = inputFor(workout.programId);
+    // Only what was changed here: the other workouts may have been moved or adjusted on their own.
+    const changes = Object.fromEntries(changedKeys.filter((key) => key !== "date").map((key) => [key, input[key]]));
     await workoutsRepository.updatePlanned(
       [
-        { workout, input: inputFor(workout.programId) },
-        ...following.map((w) => ({ workout: w, input: { title: w.title, templateId: w.templateId, programId: w.programId, date: addDays(w.date, shift), time, minutes, location, reminders } })),
+        { workout, input },
+        ...following.map((w) => ({ workout: w, input: { ...timeOf(w), title: w.title, templateId: w.templateId, programId: w.programId, location: w.location, reminders: w.reminders, ...changes, date: addDays(w.date, shift) } })),
       ],
       systemTimeZone(),
     );
   };
 
-  // A new name or template belongs to one workout only.
-  const timeChanged = (["date", "time", "minutes", "location", "reminders"] as const).some((key) => JSON.stringify(form[key]) !== JSON.stringify(initial[key]));
+  // A new name or template belongs to one workout only, and so do the length and the place that come with it.
+  const shared = form.templateId === initial.templateId ? (["date", "time", "minutes", "location", "reminders"] as const) : (["date", "time", "reminders"] as const);
+  const changedKeys = shared.filter((key) => JSON.stringify(form[key]) !== JSON.stringify(initial[key]));
 
   const save = async () => {
     if (workout) {
-      if (timeChanged && following.length > 0) return setAsking("edit");
+      if (changedKeys.length > 0 && following.length > 0) return setAsking("edit");
       await saveThis();
     } else {
-      await workoutsRepository.plan(dates.map((date) => ({ ...inputFor(null), date })), systemTimeZone());
-      if (dates.length > 1) toast.show({ message: t("workouts.plannedCount", { n: dates.length }) });
+      const undo = await workoutsRepository.plan(dates.map((date) => ({ ...inputFor(null), date })), systemTimeZone());
+      if (dates.length > 1) toast.show({ message: t("workouts.plannedCount", { n: dates.length }), actionLabel: t("common.undo"), onAction: undo });
     }
     onClose();
   };
@@ -166,7 +168,8 @@ function PlanEditor({ workout, planned, draft = {}, onClose }: { workout?: Plann
           )}
           <span className="flex-1" />
           {(!workout || dirty) && <Button onClick={onClose}>{t("common.cancel")}</Button>}
-          {workout && (
+          {/* Results are for workouts that could already happen. An early one is moved to today first. */}
+          {workout && form.date <= todayDate() && (
             <Button icon={ClipboardCheck} variant={dirty ? "secondary" : "primary"} onClick={log}>
               {t("workouts.logResults")}
             </Button>

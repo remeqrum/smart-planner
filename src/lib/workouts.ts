@@ -87,6 +87,8 @@ export interface PlannedWorkout {
   date: string;
   templateId: string | null;
   programId: string | null;
+  /** Shared by the workouts that were planned together, null for a single one. */
+  seriesId: string | null;
   location: WorkoutLocation;
   /** What was logged for it. */
   sessionId: string | null;

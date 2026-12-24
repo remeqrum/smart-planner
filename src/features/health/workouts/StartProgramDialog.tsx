@@ -34,12 +34,12 @@ export function StartProgramDialog({ program, onClose }: { program: Program; onC
   const running = planned.filter((w) => w.programId === program.id && workoutStatus(w, todayDate()) === "planned");
 
   const start = async () => {
-    if (running.length > 0) await workoutsRepository.removePlanned(running);
-    await workoutsRepository.plan(
+    const undo = await workoutsRepository.plan(
       workouts.map(({ date, templateId }) => ({ ...form, date, title: templates.get(templateId)?.name ?? program.name, templateId, programId: program.id })),
       systemTimeZone(),
+      running,
     );
-    toast.show({ message: t("workouts.programStarted", { n: workouts.length }) });
+    toast.show({ message: t("workouts.programStarted", { n: workouts.length }), actionLabel: t("common.undo"), onAction: undo });
     onClose();
   };
 

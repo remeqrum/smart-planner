@@ -28,6 +28,7 @@ const planned = (date: string, sessionId: string | null = null): PlannedWorkout 
   date,
   templateId: null,
   programId: null,
+  seriesId: null,
   location: "gym",
   sessionId,
 });

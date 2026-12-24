@@ -190,6 +190,20 @@ describe("workoutsRepository", () => {
     expect(await workoutsRepository.listPlanned()).toHaveLength(1);
   });
 
+  it("marks workouts that were planned together and replaces them in one step", async () => {
+    await workoutsRepository.plan([plan("2026-12-20")], TZ);
+    await workoutsRepository.plan([plan("2026-12-28"), plan("2026-12-30")], TZ);
+    const before = await workoutsRepository.listPlanned();
+    expect(before[0].seriesId).toBeNull();
+    expect(before[1].seriesId).not.toBeNull();
+    expect(before[2].seriesId).toBe(before[1].seriesId);
+
+    const undo = await workoutsRepository.plan([plan("2027-01-04")], TZ, before.slice(1));
+    expect((await workoutsRepository.listPlanned()).map((w) => w.date)).toEqual(["2026-12-20", "2027-01-04"]);
+    await undo();
+    expect(await workoutsRepository.listPlanned()).toEqual(before);
+  });
+
   it("changes planned workouts", async () => {
     await workoutsRepository.plan([plan("2026-12-28")], TZ);
     const [workout] = await workoutsRepository.listPlanned();

@@ -453,6 +453,7 @@ const en: Translation = {
     programSpan: "Workouts: {{n}}, {{from}} - {{to}}",
     programFirst: "The first one: {{name}}",
     programRestart: "Future workouts of the last start ({{n}}) will be replaced.",
+    scheduleHint: "The calendar keeps the old schedule, workouts ahead: {{n}}. To update it, save the program and press “Start again”.",
     programStarted: "Workouts added to the calendar: {{n}}",
     presets: "Ready-made programs",
     presetsNotFound: "No programs like this",

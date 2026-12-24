@@ -84,6 +84,7 @@ CREATE TABLE planned_workouts (
     event_id     TEXT NOT NULL REFERENCES events(id),
     template_id  TEXT REFERENCES workout_templates(id),
     program_id   TEXT REFERENCES programs(id),
+    series_id    TEXT, -- shared by workouts that were planned together
     location     TEXT NOT NULL DEFAULT 'gym', -- gym, home
     created_at   TEXT NOT NULL,
     updated_at   TEXT NOT NULL,

@@ -22,12 +22,14 @@ export const emptyProgram = (): Program => ({ id: newId(), name: "", note: "", w
 interface ProgramDialogProps {
   program: Program;
   isNew?: boolean;
+  /** How many of its workouts are still ahead in the calendar. */
+  ahead?: number;
   onDelete?: () => void;
   onClose: () => void;
 }
 
 /** A program as a whole: its workouts and the schedule. */
-export function ProgramDialog({ program, isNew = false, onDelete, onClose }: ProgramDialogProps) {
+export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onClose }: ProgramDialogProps) {
   const { t } = useTranslation();
   const { language } = useSettings().settings;
   const ownTemplates = useTemplates();
@@ -39,6 +41,7 @@ export function ProgramDialog({ program, isNew = false, onDelete, onClose }: Pro
   const cycle = Math.min(MAX_PROGRAM_WEEKS, Math.max(1, form.cycleWeeks));
   const days = form.days.filter((d) => d.week <= cycle);
   const noDays = days.length === 0;
+  const scheduleChanged = ["days", "weeks", "cycleWeeks"].some((key) => JSON.stringify(form[key as keyof Program]) !== JSON.stringify(program[key as keyof Program]));
   const dirty = JSON.stringify(form) !== JSON.stringify(program);
 
   const save = async () => {
@@ -84,6 +87,9 @@ export function ProgramDialog({ program, isNew = false, onDelete, onClose }: Pro
       }
     >
       <div className="grid grid-cols-1 gap-4">
+        <div role="status" className="contents">
+          {ahead > 0 && scheduleChanged && <p className="rounded-control bg-surface-alt p-3 text-sm">{t("workouts.scheduleHint", { n: ahead })}</p>}
+        </div>
         <div className="grid items-start gap-4 sm:grid-cols-[1fr_9rem_9rem]">
           <Field label={t("common.name")} htmlFor={ids.name} error={showErrors && noName ? t("common.nameRequired") : undefined} errorId={ids.error}>
             <TextInput

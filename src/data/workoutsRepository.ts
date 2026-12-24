@@ -28,6 +28,7 @@ interface PlannedRow {
   event_id: string;
   template_id: string | null;
   program_id: string | null;
+  series_id: string | null;
   location: WorkoutLocation;
   title: string;
   all_day: number;
@@ -42,7 +43,7 @@ interface PlannedRow {
 
 // A workout is there as long as its event is: deleting and restoring the event is enough.
 const SELECT_PLANNED = `
-  SELECT p.id, p.event_id, p.template_id, p.program_id, p.location, e.title, e.all_day, e.start_at, e.end_at, e.start_date, e.end_date, e.time_zone, e.reminders,
+  SELECT p.id, p.event_id, p.template_id, p.program_id, p.series_id, p.location, e.title, e.all_day, e.start_at, e.end_at, e.start_date, e.end_date, e.time_zone, e.reminders,
     (SELECT s.id FROM workout_sessions s WHERE s.planned_id = p.id AND s.deleted_at IS NULL ORDER BY s.created_at LIMIT 1) AS session_id
   FROM planned_workouts p JOIN events e ON e.id = p.event_id AND e.deleted_at IS NULL
   WHERE p.deleted_at IS NULL`;
@@ -62,6 +63,7 @@ function plannedFromRow(r: PlannedRow): PlannedWorkout {
     date: allDay ? start : fromInstant(start).date,
     templateId: r.template_id,
     programId: r.program_id,
+    seriesId: r.series_id,
     location: r.location,
     sessionId: r.session_id,
   };
@@ -111,10 +113,11 @@ const setFromRow = (r: SetRow): WorkoutSet => ({
   planned: { reps: r.planned_reps, weight: r.planned_weight, seconds: r.planned_seconds, distance: r.planned_distance },
 });
 
-async function setEventsDeleted(eventIds: string[], deleted: boolean): Promise<void> {
-  if (eventIds.length === 0) return;
+/** Removes and restores events in one step. */
+async function switchEvents(removed: string[], restored: string[] = []): Promise<void> {
+  if (removed.length + restored.length === 0) return;
   const db = await getDb();
-  await db.transaction([setDeleted("events", eventIds, deleted)]);
+  await db.transaction([...(removed.length > 0 ? [setDeleted("events", removed, true)] : []), ...(restored.length > 0 ? [setDeleted("events", restored, false)] : [])]);
   notifyChange("events", "workouts");
 }
 
@@ -132,21 +135,24 @@ export const workoutsRepository = {
     return rows.sort((a, b) => a.date.localeCompare(b.date) || Number(b.allDay) - Number(a.allDay) || a.start.localeCompare(b.start));
   },
 
-  /** Puts workouts into the calendar. */
-  async plan(inputs: PlanInput[], timeZone: string): Promise<void> {
-    if (inputs.length === 0) return;
+  /** Puts workouts into the calendar, in place of `replaced` ones. Returns how to undo it. */
+  async plan(inputs: PlanInput[], timeZone: string, replaced: Pick<PlannedWorkout, "eventId">[] = []): Promise<() => Promise<void>> {
     const db = await getDb();
-    await db.transaction(
-      inputs.flatMap((input) => {
-        const eventId = newId();
+    const oldIds = replaced.map((w) => w.eventId);
+    const added = inputs.map((input) => ({ input, eventId: newId() }));
+    const seriesId = inputs.length > 1 ? newId() : null;
+    await db.transaction([
+      ...(oldIds.length > 0 ? [setDeleted("events", oldIds, true)] : []),
+      ...added.flatMap(({ input, eventId }) => {
         const event: EventInput = { title: input.title, description: "", location: "", categoryId: null, ...eventTime(input, timeZone), timeZone, rrule: null, reminders: input.reminders };
         return [
           insertEventStatement(eventId, event),
-          putRow("planned_workouts", { id: newId(), event_id: eventId, template_id: input.templateId, program_id: input.programId, location: input.location }),
+          putRow("planned_workouts", { id: newId(), event_id: eventId, template_id: input.templateId, program_id: input.programId, series_id: seriesId, location: input.location }),
         ];
       }),
-    );
+    ]);
     notifyChange("events", "workouts");
+    return () => switchEvents(added.map((x) => x.eventId), oldIds);
   },
 
   /** Saves new details of workouts, each with its own date. */
@@ -174,8 +180,8 @@ export const workoutsRepository = {
   /** Takes workouts out of the calendar. Returns how to undo it. */
   async removePlanned(workouts: Pick<PlannedWorkout, "eventId">[]): Promise<() => Promise<void>> {
     const ids = workouts.map((w) => w.eventId);
-    await setEventsDeleted(ids, true);
-    return () => setEventsDeleted(ids, false);
+    await switchEvents(ids);
+    return () => switchEvents([], ids);
   },
 
   /** All logged workouts, the newest first. */

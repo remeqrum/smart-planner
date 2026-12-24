@@ -200,7 +200,7 @@ export function PlansView() {
         )}
       </Card>
 
-      {open?.kind === "program" && <ProgramDialog program={open.program} isNew={open.isNew} onDelete={open.isNew ? undefined : () => removeProgram(open.program)} onClose={() => setOpen(null)} />}
+      {open?.kind === "program" && <ProgramDialog program={open.program} isNew={open.isNew} ahead={ahead.get(open.program.id)?.length ?? 0} onDelete={open.isNew ? undefined : () => removeProgram(open.program)} onClose={() => setOpen(null)} />}
       {open?.kind === "start" && <StartProgramDialog program={open.program} onClose={() => setOpen(null)} />}
       {open?.kind === "template" && (
         <TemplateDialog
