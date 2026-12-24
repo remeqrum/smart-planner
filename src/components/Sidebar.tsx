@@ -3,14 +3,14 @@ import { useTranslation } from "react-i18next";
 import { SECTIONS, type SectionId } from "../app/sections";
 import { IconTile } from "./ui/IconTile";
 
-interface SidebarProps {
+export interface NavigationProps {
   active: SectionId;
   onSelect: (id: SectionId) => void;
   onSearch: () => void;
   onQuickEntry: () => void;
 }
 
-export function Sidebar({ active, onSelect, onSearch, onQuickEntry }: SidebarProps) {
+export function Sidebar({ active, onSelect, onSearch, onQuickEntry }: NavigationProps) {
   const { t } = useTranslation();
   return (
     <aside className="ui-sidebar flex w-60 shrink-0 flex-col px-3 py-5">

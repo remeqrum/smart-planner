@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Sidebar } from "../components/Sidebar";
+import { TopBar } from "../components/TopBar";
 import { CalendarPage } from "../features/calendar/CalendarPage";
 import { HabitsPage } from "../features/habits/HabitsPage";
 import { HealthPage } from "../features/health/HealthPage";
@@ -8,6 +9,8 @@ import { SearchDialog } from "../features/search/SearchDialog";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { TasksPage } from "../features/tasks/TasksPage";
 import { TodayPage } from "../features/today/TodayPage";
+import { useSettings } from "../settings/SettingsProvider";
+import { hasTopBar } from "../theme/catalog";
 import { useEditors } from "./editors";
 import { SECTIONS, type SectionId } from "./sections";
 
@@ -18,6 +21,7 @@ const StatsPage = lazy(() => import("../features/stats/StatsPage").then((m) => (
 export function App() {
   const { t } = useTranslation();
   const editors = useEditors();
+  const topBar = hasTopBar(useSettings().settings.themeStyle);
   const [active, setActive] = useState<SectionId>("today");
   const [searching, setSearching] = useState(false);
   const [quickEntry, setQuickEntry] = useState(false);
@@ -62,16 +66,19 @@ export function App() {
     };
   }, []);
 
+  const Navigation = topBar ? TopBar : Sidebar;
+  // The calendar sheet fills the window, every other screen has margins.
+  const full = topBar && active === "today";
   return (
-    <div className="flex h-full">
+    <div className={`flex h-full ${topBar ? "flex-col" : ""}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-ink focus:shadow-control"
       >
         {t("nav.skipToContent")}
       </a>
-      <Sidebar active={active} onSelect={setActive} onSearch={() => setSearching(true)} onQuickEntry={() => setQuickEntry(true)} />
-      <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 overflow-y-auto px-10 py-8 focus:outline-none">
+      <Navigation active={active} onSelect={setActive} onSearch={() => setSearching(true)} onQuickEntry={() => setQuickEntry(true)} />
+      <main id="main" tabIndex={-1} className={`relative min-h-0 min-w-0 flex-1 focus:outline-none ${full ? "overflow-hidden" : `overflow-y-auto ${topBar ? "px-7 py-6" : "px-10 py-8"}`}`}>
         <SectionContent id={active} />
       </main>
       {searching && <SearchDialog onClose={() => setSearching(false)} />}
