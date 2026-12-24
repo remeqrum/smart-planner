@@ -1,0 +1,702 @@
+1|fruit||g|52|0.3|0.2|11.4|2.4|10.4|0|Яблоко|Apple|Jablko|piece:180|
+2|fruit||g|48|0.3|0.1|11.5|1.3|10.1|0|Яблоко без кожуры|Apple, peeled|Jablko bez šupky|piece:160|
+3|fruit||g|57|0.4|0.1|12.1|3.1|9.8|0|Груша|Pear|Hruška|piece:180|
+4|fruit||g|89|1.1|0.3|20.2|2.6|12.2|0|Банан|Banana|Banán|piece:120|
+5|fruit||g|47|0.9|0.1|9.4|2.4|9.4|0|Апельсин|Orange|Pomaranč|piece:150|
+6|fruit||g|53|0.8|0.3|11.5|1.8|10.6|0.01|Мандарин|Mandarin|Mandarínka|piece:75|
+7|fruit||g|42|0.8|0.1|9.1|1.6|6.9|0|Грейпфрут|Grapefruit|Grapefruit|piece:250|
+8|fruit||g|29|1.1|0.3|6.5|2.8|2.5|0.01|Лимон|Lemon|Citrón|piece:60 slice:8|
+9|fruit||g|30|0.7|0.2|7.7|2.8|1.7|0.01|Лайм|Lime|Limetka|piece:65|
+10|fruit||g|38|0.8|0|8.6|1||0|Помело|Pomelo|Pomelo|piece:600 slice:60|
+11|fruit||g|61|1.1|0.5|11.7|3|9|0.01|Киви|Kiwi|Kivi|piece:75|
+12|fruit||g|50|0.5|0.1|11.7|1.4|9.9|0|Ананас|Pineapple|Ananás|slice:85|
+13|fruit||g|60|0.8|0.4|13.7|1.6|13.7|0|Манго|Mango|Mango|piece:200|
+14|fruit||g|43|0.5|0.3|9.1|1.7|7.8|0.02|Папайя|Papaya|Papája|piece:300|
+15|fruit||g|39|0.9|0.3|8.4|1.5|8.4|0|Персик|Peach|Broskyňa|piece:150|
+16|fruit||g|44|1.1|0.3|8.9|1.7|7.9|0|Нектарин|Nectarine|Nektárinka|piece:140|
+17|fruit||g|48|1.4|0.4|9.2|2|9.2|0|Абрикос|Apricot|Marhuľa|piece:35|
+18|fruit||g|46|0.7|0.3|10|1.4|9.9|0|Слива|Plum|Slivka|piece:40|
+19|fruit||g|63|1.1|0.2|13.9|2.1|12.8|0|Черешня|Sweet cherries|Čerešne|piece:8 handful:80|cherry
+20|fruit||g|50|1|0.3|10.6|1.6|8.5|0.01|Вишня|Sour cherries|Višne|piece:5 handful:70|cherry
+21|fruit||g|69|0.7|0.2|17.2|0.9|15.5|0.01|Виноград|Grapes|Hrozno|handful:100|
+22|fruit||g|32|0.7|0.3|5.7|2|4.9|0|Клубника|Strawberries|Jahody|piece:15 glass:150|
+23|fruit||g|52|1.2|0.7|5.4|6.5|4.4|0|Малина|Raspberries|Maliny|handful:40 glass:130|
+24|fruit||g|57|0.7|0.3|12.1|2.4|10|0|Голубика|Blueberries|Čučoriedky|handful:50 glass:150|
+25|fruit||g|43|1.4|0.5|4.9|5.3|4.9|0|Ежевика|Blackberries|Černice|handful:50 glass:145|
+26|fruit||g|46|0.5|0.1|8.4|3.6|4.3|0.01|Клюква|Cranberries|Kľukva|handful:40 glass:105|
+27|fruit||g|63|1.4|0.4|15.4|||0.01|Чёрная смородина|Blackcurrants|Čierne ríbezle|handful:40 glass:115|
+28|fruit||g|56|1.4|0.2|9.5|4.3|7.4|0|Красная смородина|Redcurrants|Červené ríbezle|handful:40 glass:115|
+29|fruit||g|44|0.9|0.6|5.9|4.3||0|Крыжовник|Gooseberries|Egreše|handful:50 glass:150|
+30|fruit||g|30|0.6|0.2|7.2|0.4|6.2|0|Арбуз|Watermelon|Červený melón|slice:280|
+31|fruit||g|34|0.8|0.2|7.9|0.9|7.9|0.04|Дыня канталупа|Cantaloupe melon|Melón cantaloupe|slice:150|
+32|fruit||g|36|0.5|0.1|8.3|0.8|8.1|0.05|Дыня|Honeydew melon|Žltý melón|slice:150|
+33|fruit||g|160|2|14.7|1.8|6.7|0.7|0.02|Авокадо|Avocado|Avokádo|piece:150|
+34|fruit||g|83|1.7|1.2|14.7|4|13.7|0.01|Гранат|Pomegranate|Granátové jablko|piece:200|
+35|fruit||g|70|0.6|0.2|15|3.6|12.5|0|Хурма|Persimmon|Hurmikaki|piece:170|
+36|fruit||g|74|0.8|0.3|16.3|2.9|16.3|0|Инжир|Fresh figs|Figy|piece:50|
+37|fruit||g|57|0.4|0.1|13.4|1.9||0.01|Айва|Quince|Dula|piece:150|
+38|fruit||g|97|2.2|0.7|13|10.4|11.2|0.07|Маракуйя|Passion fruit|Marakuja|piece:18|
+39|fruit||g|66|0.8|0.4|15.2|1.3|15.2|0|Личи|Lychee|Liči|piece:10|
+40|fruit||g|43|1.4|0.4|8.1|1.7|8.1|0.03|Шелковица|Mulberries|Moruše|handful:40|
+41|fruit||g|73|0.7|0.5|11.4|7||0.02|Бузина|Elderberries|Baza čierna|handful:40|
+42|fruit||g|162|1.6|0.3|14.1|24.1|2.6|0.01|Шиповник|Rose hips|Šípky|handful:30|
+43|fruit||g|277|1.8|0.2|68.3|6.7|66.5|0|Финики|Medjool dates|Datle|piece:24|
+44|fruit||g|299|3.3|0.3|74.8|4.5|65.2|0.07|Изюм|Raisins|Hrozienka|tbsp:12 handful:35|
+45|fruit||g|301|3.3|0.2|76.7|3.3|65.7|0.06|Изюм светлый|Golden raisins|Svetlé hrozienka|tbsp:12 handful:35|
+46|fruit||g|240|2.2|0.4|56.8|7.1|38.1|0.01|Чернослив|Prunes|Sušené slivky|piece:10|
+47|fruit||g|241|3.4|0.5|55.3|7.3|53.4|0.03|Курага|Dried apricots|Sušené marhule|piece:8|
+48|fruit||g|249|3.3|0.9|54.1|9.8|47.9|0.03|Инжир сушёный|Dried figs|Sušené figy|piece:20|
+49|fruit||g|308|0.2|1.1|77.5|5.3|72.6|0.01|Клюква сушёная сладкая|Dried cranberries, sweetened|Sušené brusnice sladené|tbsp:10 handful:30|
+50|fruit||g|243|0.9|0.3|57.2|8.7|57.2|0.22|Яблоки сушёные|Dried apples|Sušené jablká|handful:20|
+51|fruit||g|346|3.9|1.8|78.4|9.9|47.3|0.01|Банан сушёный|Dried banana|Sušený banán|handful:30|
+52|fruit||g|42|0.2|0.1|10.2|1.1|9.4|0.01|Яблочное пюре без сахара|Applesauce, unsweetened|Jablkové pyré bez cukru|tbsp:15 glass:245|
+53|fruit||g|54|0.5|0|13.3|1.3|13.3|0.01|Персики консервированные|Canned peaches|Broskyňový kompót|piece:98|
+54|fruit||g|60|0.4|0.1|14.9|0.8|14.5|0|Ананас консервированный|Canned pineapple in juice|Ananás v konzerve|slice:47|
+55|fruit||g|116|0.8|10.9|4.4|1.6|0|1.84|Маслины|Black olives|Čierne olivy|piece:4|
+56|fruit||g|145|1|15.3|0.5|3.3|0.5|3.89|Оливки зелёные|Green olives|Zelené olivy|piece:4|
+57|vegetables||g|18|0.9|0.2|2.7|1.2|2.6|0.01|Помидор|Tomato|Paradajka|piece:120 slice:20|томат rajčina
+58|vegetables||g|16|0.8|0.3|2.6|1.9|2.6|0.29|Помидоры в собственном соку|Canned tomatoes|Paradajky v konzerve|can:400|
+59|vegetables||g|258|14.1|3|43.5|12.3|37.6|0.27|Помидоры вяленые|Sun-dried tomatoes|Sušené paradajky|piece:4|
+60|vegetables||g|15|0.7|0.1|3.1|0.5|1.7|0.01|Огурец|Cucumber|Uhorka|piece:120 slice:7|
+61|vegetables||g|12|0.5|0.3|1.4|1|1.1|2.02|Огурец солёный|Dill pickle|Nakladaná uhorka|piece:65|
+62|vegetables||g|26|1|0.3|4.2|2.1|4.2|0.01|Перец сладкий красный|Red bell pepper|Červená paprika|piece:150|
+63|vegetables||g|20|0.9|0.2|2.9|1.7|2.4|0.01|Перец сладкий зелёный|Green bell pepper|Zelená paprika|piece:150|
+64|vegetables||g|27|1|0.2|5.4|0.9||0.01|Перец сладкий жёлтый|Yellow bell pepper|Žltá paprika|piece:150|
+65|vegetables||g|40|1.9|0.4|7.3|1.5|5.3|0.02|Перец чили|Red chili pepper|Čili paprička|piece:45|
+66|vegetables||g|77|2.1|0.1|15.4|2.1|0.8|0.02|Картофель сырой|Potato, raw|Zemiaky surové|piece:150|картошка bulba krumple
+67|vegetables||g|86|1.7|0.1|18.2|1.8|0.9|0.01|Картофель варёный|Boiled potatoes|Varené zemiaky|piece:130 serving:200|картошка
+68|vegetables||g|93|2.5|0.1|19|2.2|1.2|0.03|Картофель запечённый|Baked potato with skin|Pečený zemiak v šupke|piece:170|картошка
+69|vegetables||g|113|1.9|4.2|15.3|1.5|1.4|0.79|Картофельное пюре|Mashed potatoes with milk and butter|Zemiaková kaša|serving:200 tbsp:35|пюре картошка pyré
+70|vegetables||g|158|2.8|5.5|23.6|2|0.4|0.81|Картофель фри|French fries|Hranolčeky|serving:120|картошка фри chips
+71|vegetables||g|265|3|12.5|31.9|3.2|1.5|0.86|Картофель жареный|Fried potatoes|Opekané zemiaky|serving:180|картошка
+72|vegetables||g|86|1.6|0.1|17.1|3|4.2|0.14|Батат сырой|Sweet potato, raw|Batáty surové|piece:150|
+73|vegetables||g|90|2|0.2|17.4|3.3|6.5|0.09|Батат запечённый|Baked sweet potato|Pečené batáty|piece:150|
+74|vegetables||g|41|0.9|0.2|6.8|2.8|4.7|0.17|Морковь|Carrot|Mrkva|piece:75|
+75|vegetables||g|35|0.8|0.2|5.2|3|3.5|0.14|Морковь варёная|Boiled carrots|Varená mrkva|piece:65|
+76|vegetables||g|43|1.6|0.2|6.8|2.8|6.8|0.2|Свёкла сырая|Beetroot, raw|Cvikla surová|piece:150|буряк beet repa
+77|vegetables||g|44|1.7|0.2|8|2|8|0.19|Свёкла варёная|Boiled beetroot|Varená cvikla|piece:130|буряк beet
+78|vegetables||g|40|1.1|0.1|7.6|1.7|4.2|0.01|Лук репчатый|Onion|Cibuľa|piece:100|
+79|vegetables||g|123|1|10.8|6.2|1.7||0.03|Лук жареный|Fried onions|Restovaná cibuľa|tbsp:15|
+80|vegetables||g|32|1.8|0.2|4.7|2.6|2.3|0.04|Лук зелёный|Spring onion|Jarná cibuľka|piece:15|
+81|vegetables||g|61|1.5|0.3|12.4|1.8|3.9|0.05|Лук-порей|Leek|Pór|piece:90|
+82|vegetables||g|72|2.5|0.1|13.6|3.2|7.9|0.03|Лук-шалот|Shallot|Šalotka|piece:25|
+83|vegetables||g|149|6.4|0.5|31|2.1|1|0.04|Чеснок|Garlic|Cesnak|clove:4|
+84|vegetables||g|25|1.3|0.1|3.3|2.5|3.2|0.05|Капуста белокочанная|White cabbage|Biela kapusta|serving:100|cabbage hlávková
+85|vegetables||g|23|1.3|0.1|3.6|1.9|2.8|0.02|Капуста варёная|Boiled cabbage|Varená kapusta|serving:150|
+86|vegetables||g|31|1.4|0.2|5.3|2.1|3.8|0.07|Капуста краснокочанная|Red cabbage|Červená kapusta|serving:100|
+87|vegetables||g|27|2|0.1|3|3.1|2.3|0.07|Капуста савойская|Savoy cabbage|Kel hlávkový|serving:100|
+88|vegetables||g|16|1.2|0.2|2|1.2|1.4|0.02|Капуста пекинская|Napa cabbage|Čínska kapusta|serving:80|
+89|vegetables||g|13|1.5|0.2|1.2|1|1.2|0.16|Пак-чой|Pak choi|Pak choi|serving:80|
+90|vegetables||g|19|0.9|0.1|1.8|2.9|1.8|1.65|Капуста квашеная|Sauerkraut|Kyslá kapusta|serving:100 tbsp:20|
+91|vegetables||g|34|2.8|0.4|4|2.6|1.7|0.08|Брокколи|Broccoli|Brokolica|serving:100|
+92|vegetables||g|35|2.4|0.4|3.9|3.3|1.4|0.1|Брокколи варёная|Boiled broccoli|Varená brokolica|serving:150|
+93|vegetables||g|25|1.9|0.3|3|2|1.9|0.08|Капуста цветная|Cauliflower|Karfiol|serving:100|
+94|vegetables||g|23|1.8|0.5|2.1|2.3|2.1|0.04|Капуста цветная варёная|Boiled cauliflower|Varený karfiol|serving:150|
+95|vegetables||g|43|3.4|0.3|5.1|3.8|2.2|0.06|Капуста брюссельская|Brussels sprouts|Ružičkový kel|piece:19|
+96|vegetables||g|36|2.6|0.5|4.5|2.6|1.7|0.05|Капуста брюссельская варёная|Boiled Brussels sprouts|Varený ružičkový kel|piece:21 serving:150|
+97|vegetables||g|27|1.7|0.1|2.6|3.6|2.6|0.05|Кольраби|Kohlrabi|Kaleráb|piece:150|
+98|vegetables||g|35|2.9|1.5|1|4.1|1|0.13|Капуста кале|Kale|Kučeravý kel|handful:20|
+99|vegetables||g|17|1.2|0.3|2.5|1|2.5|0.02|Кабачок цукини|Courgette|Cuketa|piece:200|zucchini
+100|vegetables||g|15|1.1|0.4|1.7|1|1.7|0.01|Кабачок варёный|Boiled courgette|Varená cuketa|serving:150|zucchini
+101|vegetables||g|25|1|0.2|3.5|3|3.5|0.01|Баклажан|Aubergine|Baklažán|piece:300|eggplant синенькие
+102|vegetables||g|35|0.8|0.2|6.2|2.5|3.2|0|Баклажан варёный|Boiled aubergine|Varený baklažán|serving:150|eggplant
+103|vegetables||g|26|1|0.1|6|0.5|2.8|0|Тыква|Pumpkin|Tekvica|serving:100|
+104|vegetables||g|20|0.7|0.1|3.8|1.1|2.1|0|Тыква варёная|Boiled pumpkin|Varená tekvica|serving:150|
+105|vegetables||g|40|0.9|0.1|7.3|3.2|2|0.01|Тыква баттернат запечённая|Baked butternut squash|Pečená maslová tekvica|serving:150|
+106|vegetables||g|15|1.4|0.2|1.6|1.3|0.8|0.07|Салат листовой|Green leaf lettuce|Listový šalát|leaf:10 handful:20|
+107|vegetables||g|14|0.9|0.1|2|1.2|2|0.03|Салат айсберг|Iceberg lettuce|Ľadový šalát|leaf:15 handful:30|
+108|vegetables||g|17|1.2|0.3|1.2|2.1|1.2|0.02|Салат романо|Romaine lettuce|Rímsky šalát|leaf:10 handful:25|
+109|vegetables||g|25|2.6|0.7|2.1|1.6|2.1|0.07|Руккола|Rocket|Rukola|handful:20|arugula
+110|vegetables||g|23|2.9|0.4|1.4|2.2|0.4|0.2|Шпинат|Spinach|Špenát|handful:30|
+111|vegetables||g|23|3|0.3|1.4|2.4|0.4|0.18|Шпинат варёный|Boiled spinach|Varený špenát|serving:150|
+112|vegetables||g|22|2|0.7|0.3|2.9||0.01|Щавель|Sorrel|Štiav|handful:20|
+113|vegetables||g|19|1.8|0.2|2.1|1.6|1.1|0.53|Мангольд|Swiss chard|Mangold|leaf:48|
+114|vegetables||g|14|0.7|0.2|1.4|1.6|1.3|0.2|Сельдерей стеблевой|Celery|Stopkový zeler|piece:40|
+115|vegetables||g|42|1.5|0.3|7.4|1.8|1.6|0.25|Сельдерей корневой|Celeriac|Zeler|serving:80|
+116|vegetables||g|16|0.7|0.1|1.9|1.6|1.9|0.1|Редис|Radishes|Reďkovky|piece:9|
+117|vegetables||g|18|0.6|0.1|2.5|1.6|2.5|0.05|Дайкон|Daikon radish|Reďkev daikon|serving:80|
+118|vegetables||g|28|0.9|0.1|4.6|1.8|3.8|0.17|Репа|Turnip|Okrúhlica|piece:120|
+119|vegetables||g|37|1.1|0.2|6.3|2.3|4.5|0.03|Брюква|Swede|Kvaka|serving:100|rutabaga
+120|vegetables||g|75|1.2|0.3|13.1|4.9|4.8|0.03|Пастернак|Parsnip|Paštrnák|piece:130|
+121|vegetables||g|20|2.2|0.1|1.9|2.1|1.9|0.01|Спаржа|Asparagus|Špargľa|piece:16|
+122|vegetables||g|22|2.4|0.2|2.1|2|1.3|0.04|Спаржа варёная|Boiled asparagus|Varená špargľa|piece:15|
+123|vegetables||g|53|2.9|0.3|6.2|5.7|1|0.15|Артишок варёный|Boiled artichoke|Varený artičok|piece:120|
+124|vegetables||g|31|1.2|0.2|4.2|3.1|3.9|0.13|Фенхель|Fennel|Fenikel|piece:230|
+125|vegetables||g|33|1.9|0.2|4.3|3.2|1.5|0.02|Бамия|Okra|Okra|piece:12|
+126|vegetables||g|31|1.8|0.2|4.3|2.7|3.3|0.02|Фасоль стручковая|Green beans|Zelená fazuľka|serving:100|
+127|vegetables||g|35|1.9|0.3|4.7|3.2|3.6|0|Фасоль стручковая варёная|Boiled green beans|Varená zelená fazuľka|serving:150|
+128|vegetables||g|81|5.4|0.4|8.8|5.7|5.7|0.01|Горошек зелёный|Green peas|Zelený hrášok|tbsp:15 serving:100|
+129|vegetables||g|78|5.2|0.3|9.8|4.5|4.4|0.18|Горошек зелёный варёный|Boiled green peas|Varený hrášok|tbsp:15 serving:100|
+130|vegetables||g|71|4.3|1|11.8|||0.58|Горошек консервированный|Canned green peas|Sterilizovaný hrášok|tbsp:15 can:240|
+131|vegetables||g|86|3.3|1.4|16.7|2|6.3|0.04|Кукуруза сладкая|Sweetcorn, raw|Kukurica surová|piece:100|
+132|vegetables||g|96|3.4|1.5|18.6|2.4|4.5|0|Кукуруза варёная|Boiled sweetcorn|Varená kukurica|piece:105|corn
+133|vegetables||g|67|2.3|1.2|12.3|2|4.4|0.51|Кукуруза консервированная|Canned sweetcorn|Sterilizovaná kukurica|tbsp:15 can:285|corn
+134|vegetables||g|22|3.1|0.3|2.3|1|2|0.01|Шампиньоны|Button mushrooms|Šampiňóny|piece:18|грибы pečiarky mushrooms
+135|vegetables||g|26|3.6|0.3|2.2|1.8|0|0.03|Шампиньоны жареные|Fried mushrooms|Restované šampiňóny|serving:100|грибы mushrooms
+136|vegetables||g|33|3.3|0.4|3.8|2.3|1.1|0.05|Вешенки|Oyster mushrooms|Hliva ustricovitá|serving:100|
+137|vegetables||g|34|2.2|0.5|4.3|2.5|2.4|0.02|Шиитаке|Shiitake mushrooms|Šitake|piece:19|
+138|vegetables||g|32|1.5|0.5|3.1|3.8|1.2|0.02|Лисички|Chanterelles|Kuriatka|serving:100|
+139|vegetables||g|22|2.1|0.4|2.6|1.3|2.5|0.02|Портобелло|Portobello mushroom|Portobello|piece:84|
+140|vegetables||g|37|2.7|0.3|5.1|2.7|0.2|0.01|Эноки|Enoki mushrooms|Enoki|serving:65|
+141|vegetables||g|65|2.9|0.2|8.7|4.4|3.1|0.09|Овощная смесь варёная|Boiled mixed vegetables|Varená zeleninová zmes|serving:150|
+142|vegetables||g|35|5.8|0.3|4.8|0.3|0.5|0.12|Нори|Nori seaweed|Riasa nori|piece:3|
+143|vegetables||g|45|3|0.6|8.6|0.5|0.7|2.18|Вакаме|Wakame seaweed|Riasa wakame|tbsp:10|
+144|vegetables||g|43|1.7|0.6|8.3|1.3|0.6|0.58|Морская капуста|Kelp|Morská kapusta|serving:80|
+145|vegetables||g|48|1.2|0.7|8|3.3|8|1.05|Хрен столовый|Prepared horseradish|Chren|tsp:5 tbsp:15|
+146|vegetables||g|36|3|0.8|3|3.3|0.9|0.14|Петрушка|Parsley|Petržlenová vňať|tbsp:4 handful:15|
+147|vegetables||g|43|3.5|1.1|4.9|2.1||0.15|Укроп|Dill|Kôpor|tbsp:3 handful:10|
+148|vegetables||g|23|3.2|0.6|1|1.6|0.3|0.01|Базилик|Basil|Bazalka|leaf:0.5 handful:10|
+149|vegetables||g|23|2.1|0.5|0.9|2.8|0.9|0.12|Кинза|Coriander leaves|Koriander|handful:10|cilantro
+150|vegetables||g|44|3.3|0.7|1.6|6.8||0.08|Мята|Mint|Mäta|handful:10|
+151|vegetables||g|30|3.3|0.7|1.9|2.5|1.9|0.01|Шнитт-лук|Chives|Pažítka|tbsp:3|
+152|vegetables||g|80|1.8|0.8|15.8|2|1.7|0.03|Имбирь|Ginger root|Zázvor|slice:2 tbsp:6|
+153|vegetables||g|31|3.1|0.6|2.3|2.8|0.6|0.05|Сморчки|Morels|Smrčky|serving:80|
+154|vegetables||g|19|1.7|0.4|1.9|1.4|1.9|0.02|Побеги бамбука консервированные|Canned bamboo shoots|Bambusové výhonky|serving:80|
+155|vegetables||g|30|3|0.2|4.1|1.8|4.1|0.02|Ростки маша|Bean sprouts|Mungo klíčky|handful:30|
+156|vegetables||g|11|2.3|0.1|0.8|0.5|0.2|0.1|Кресс водяной|Watercress|Potočnica|handful:15|
+157|vegetables||g|17|1.3|0.2|0.3|3.1|0.3|0.06|Эндивий|Endive|Endívia|handful:25|
+158|vegetables||g|23|1.4|0.3|3.6|0.9|0.6|0.06|Радиккьо|Radicchio|Radicchio|leaf:8|
+159|grains||g|346|11.7|2.7|64.7|10.3||0.03|Гречка сухая|Buckwheat groats, dry|Pohánka suchá|tbsp:20 glass:200|гречневая крупа pohanka
+160|grains||g|92|3.4|0.6|17.2|2.7|0.9|0.01|Гречка варёная|Buckwheat, cooked|Varená pohánka|tbsp:20 serving:180|гречневая каша
+161|grains||g|365|7.1|0.7|78.7|1.3|0.1|0.01|Рис белый сухой|White rice, dry|Biela ryža suchá|tbsp:18 glass:220|
+162|grains||g|130|2.7|0.3|27.8|0.4|0.1|0|Рис белый варёный|White rice, cooked|Varená biela ryža|tbsp:18 serving:180|
+163|grains||g|367|7.5|3.2|72.7|3.6|0.7|0.01|Рис бурый сухой|Brown rice, dry|Hnedá ryža suchá|tbsp:18 glass:210|
+164|grains||g|123|2.7|1|24|1.6|0.2|0.01|Рис бурый варёный|Brown rice, cooked|Varená hnedá ryža|tbsp:18 serving:180|
+165|grains||g|358|6.5|0.5|79.2|||0|Рис круглозёрный сухой|Short-grain rice, dry|Okrúhlozrnná ryža suchá|tbsp:18 glass:220|
+166|grains||g|374|7.5|1|79.1|1.8|0.3|0.01|Рис пропаренный сухой|Parboiled rice, dry|Parboiled ryža suchá|tbsp:18 glass:210|
+167|grains||g|123|2.9|0.4|25.2|0.9|0.1|0.01|Рис пропаренный варёный|Parboiled rice, cooked|Varená parboiled ryža|tbsp:18 serving:180|
+168|grains||g|101|4|0.3|19.5|1.8|0.7|0.01|Рис дикий варёный|Wild rice, cooked|Varená divoká ryža|serving:165|
+169|grains||g|379|13.2|6.5|57.6|10.1|1|0.02|Овсяные хлопья сухие|Rolled oats, dry|Ovsené vločky|tbsp:10 serving:50|овсянка геркулес oats
+170|grains||g|71|2.5|1.5|10.3|1.7|0.3|0.01|Овсянка на воде|Oatmeal, cooked with water|Ovsená kaša na vode|serving:250|овсяная каша porridge
+171|grains||g|246|17.3|7|50.8|15.4|1.5|0.01|Отруби овсяные|Oat bran|Ovsené otruby|tbsp:6|
+172|grains||g|216|15.6|4.3|21.7|42.8|0.4|0.01|Отруби пшеничные|Wheat bran|Pšeničné otruby|tbsp:4|
+173|grains||g|360|23.2|9.7|38.6|13.2||0.03|Зародыши пшеницы|Wheat germ|Pšeničné klíčky|tbsp:7|
+174|grains||g|360|12.7|1.1|68.9|3.9||0|Манка сухая|Semolina, dry|Krupica suchá|tbsp:12|манная крупа krupička
+175|grains||g|55|1.8|0.3|10.1|0.8|0.8|0.05|Манная каша на воде|Semolina porridge with water|Krupicová kaša na vode|serving:250|
+176|grains||g|378|11|4.2|64.4|8.5||0.01|Пшено сухое|Millet, dry|Pšeno suché|tbsp:18 glass:200|пшённая крупа
+177|grains||g|119|3.5|1|22.4|1.3|0.1|0.01|Пшено варёное|Millet, cooked|Varené pšeno|serving:180 tbsp:18|пшённая каша
+178|grains||g|352|9.9|1.2|62.1|15.6|0.8|0.02|Перловка сухая|Pearl barley, dry|Jačmenné krúpy suché|tbsp:18 glass:200|перловая крупа
+179|grains||g|123|2.3|0.4|24.4|3.8|0.3|0.01|Перловка варёная|Pearl barley, cooked|Varené jačmenné krúpy|serving:180 tbsp:18|перловая каша
+180|grains||g|342|12.3|1.3|63.4|12.5|0.4|0.04|Булгур сухой|Bulgur, dry|Bulgur suchý|tbsp:16 glass:190|
+181|grains||g|83|3.1|0.2|14.1|4.5|0.1|0.01|Булгур варёный|Bulgur, cooked|Varený bulgur|serving:180|
+182|grains||g|376|12.8|0.6|72.4|5||0.03|Кускус сухой|Couscous, dry|Kuskus suchý|tbsp:16 glass:190|
+183|grains||g|112|3.8|0.2|21.8|1.4|0.1|0.01|Кускус варёный|Couscous, cooked|Varený kuskus|serving:180|
+184|grains||g|368|14.1|6.1|57.2|7||0.01|Киноа сухая|Quinoa, dry|Quinoa suchá|tbsp:15 glass:180|
+185|grains||g|120|4.4|1.9|18.5|2.8|0.9|0.02|Киноа варёная|Quinoa, cooked|Varená quinoa|serving:180|
+186|grains||g|371|13.6|7|58.6|6.7|1.7|0.01|Амарант сухой|Amaranth, dry|Amarant suchý|tbsp:16|
+187|grains||g|338|14.6|2.4|59.5|10.7|6.8|0.02|Полба сухая|Spelt, dry|Špalda suchá|tbsp:16|спельта
+188|grains||g|127|5.5|0.9|22.5|3.9||0.01|Полба варёная|Spelt, cooked|Varená špalda|serving:180|спельта
+189|grains||g|362|8.1|3.6|69.6|7.3|0.6|0.09|Кукурузная крупа|Cornmeal|Kukuričná krupica|tbsp:12|
+190|grains||g|371|13|1.5|71.5|3.2|2.7|0.02|Макароны сухие|Pasta, dry|Cestoviny suché|serving:80|паста спагетти spaghetti
+191|grains||g|158|5.8|0.9|29.1|1.8|0.6|0|Макароны варёные|Pasta, cooked|Varené cestoviny|serving:200|паста спагетти spaghetti
+192|grains||g|352|13.9|2.9|64.2|9.2|2.7|0.02|Макароны цельнозерновые сухие|Whole-wheat pasta, dry|Celozrnné cestoviny suché|serving:80|
+193|grains||g|149|6|1.7|26.2|3.9|0.8|0.01|Макароны цельнозерновые варёные|Whole-wheat pasta, cooked|Varené celozrnné cestoviny|serving:200|
+194|grains||g|384|14.2|4.4|68|3.3|1.9|0.05|Лапша яичная сухая|Egg noodles, dry|Vaječné rezance suché|serving:80|
+195|grains||g|138|4.5|2.1|24|1.2|0.4|0.01|Лапша яичная варёная|Egg noodles, cooked|Varené vaječné rezance|serving:180|
+196|grains||g|364|6|0.6|78.6|1.6|0.1|0.46|Рисовая лапша сухая|Rice noodles, dry|Ryžové rezance suché|serving:60|
+197|grains||g|108|1.8|0.2|23|1|0|0.05|Рисовая лапша варёная|Rice noodles, cooked|Varené ryžové rezance|serving:180|
+198|grains||g|99|5.1|0.1|21.4|||0.15|Соба варёная|Soba noodles, cooked|Varené rezance soba|serving:180|
+199|grains||g|364|10.3|1|73.6|2.7|0.3|0.01|Мука пшеничная|White wheat flour|Pšeničná múka hladká|tbsp:10 glass:130|
+200|grains||g|332|9.6|2|61.4|13.1|1|0.01|Мука пшеничная цельнозерновая|Whole-wheat flour|Celozrnná pšeničná múka|tbsp:10 glass:125|
+201|grains||g|349|10.9|1.5|63.6|11.8|1.1|0.01|Мука ржаная|Rye flour|Ražná múka|tbsp:10 glass:115|
+202|grains||g|366|6|1.4|77.7|2.4|0.1|0|Мука рисовая|Rice flour|Ryžová múka|tbsp:10|
+203|grains||g|335|12.6|3.1|60.6|10|2.6|0.03|Мука гречневая|Buckwheat flour|Pohánková múka|tbsp:10|
+204|grains||g|404|14.7|9.1|59.2|6.5|0.8|0.05|Мука овсяная|Oat flour|Ovsená múka|tbsp:8|
+205|grains||g|361|6.9|3.9|69.6|7.3|0.6|0.01|Мука кукурузная|Corn flour|Kukuričná múka|tbsp:9|
+206|grains||g|381|0.3|0.1|90.4|0.9|0|0.02|Крахмал кукурузный|Cornstarch|Kukuričný škrob|tbsp:8 tsp:3|
+207|grains||g|358|0.2|0|87.8|0.9|3.4|0|Тапиока|Tapioca|Tapioka|tbsp:12|
+208|grains||g|489|13.7|24.3|45|8.9|19.8|0.07|Гранола|Granola|Granola|tbsp:12 serving:50|
+209|grains|~|g|370|10|7|64|8|22|0.2|Мюсли с фруктами и орехами|Muesli with fruit and nuts|Müsli s ovocím a orechmi|tbsp:12 serving:50|
+210|grains||g|384|5.9|0.9|85.3|2.7|7.8|1.43|Кукурузные хлопья|Corn flakes|Kukuričné lupienky|serving:30|
+211|grains||g|402|6.3|0.5|88.1|1.7||0.01|Рис воздушный|Puffed rice|Pukaná ryža|serving:15|
+212|grains||g|387|12.9|4.5|63.3|14.5|0.9|0.02|Попкорн без масла|Popcorn, air-popped|Popcorn bez oleja|glass:8|
+213|grains||g|583|7.3|43.6|37|8.1|0.5|2.27|Попкорн с маслом|Popcorn, popped in oil|Popcorn s olejom|glass:10|
+214|bread||g|266|8.9|3.3|46.7|2.7|5.7|1.23|Хлеб белый|White bread|Biely chlieb|slice:28|
+215|bread||g|274|10.7|4.5|43.5|4|5.7|1.18|Хлеб пшеничный|Wheat bread|Pšeničný chlieb|slice:28|
+216|bread||g|252|12.5|3.5|36.7|6|4.3|1.14|Хлеб цельнозерновой|Whole-wheat bread|Celozrnný chlieb|slice:32|
+217|bread||g|259|8.5|3.3|42.5|5.8|3.9|1.51|Хлеб ржаной|Rye bread|Ražný chlieb|slice:32|
+218|bread||g|250|8.7|3.1|41|6.5|0.5|1.49|Хлеб чёрный|Pumpernickel bread|Čierny chlieb|slice:32|бородинский
+219|bread||g|265|13.4|4.2|35.9|7.4|6.4|0.95|Хлеб многозерновой|Multigrain bread|Viaczrnný chlieb|slice:30|
+220|bread||g|272|10.8|2.4|49.7|2.2|4.6|1.51|Багет|Baguette|Bageta|slice:25 piece:250|
+221|bread||g|259|9.5|2.7|46|2.1|4.7|1.55|Чиабатта|Italian bread|Talianský chlieb|slice:30|
+222|bread||g|269|8.4|4.4|44.5|4|8.1|1.12|Хлеб овсяный|Oat bread|Ovsený chlieb|slice:27|
+223|bread||g|275|9.1|1.2|53.5|2.2||1.34|Пита|Pita bread|Pita chlieb|piece:60|
+224|bread||g|262|9.8|1.7|49.8|6.1|2.9|1.05|Пита цельнозерновая|Whole-wheat pita|Celozrnná pita|piece:64|
+225|bread||g|291|9.6|5.7|48.2|2.2|3.6|1.16|Наан|Naan|Naan|piece:90|
+226|bread||g|290|9|4|51.6|2.9|6.2|1.34|Тост белый|White toast|Biely toast|slice:25|
+227|bread||g|310|10.9|6.5|50|2|5.6|1.17|Булочка|Bread roll|Žemľa|piece:40|rožok žemlička
+228|bread||g|279|9.8|3.9|48.3|1.8|7.3|1.24|Булочка для бургера|Burger bun|Žemľa na hamburger|piece:45|
+229|bread||g|266|8.7|4.7|43.6|7.5|8.5|1.3|Булочка цельнозерновая|Whole-wheat roll|Celozrnná žemľa|piece:40|
+230|bread||g|264|10.6|1.3|50.8|1.6|8.4|1.06|Бейгл|Bagel|Bagel|piece:100|бублик
+231|bread||g|406|8.2|21|43.2|2.6|11.3|0.96|Круассан|Croissant|Croissant|piece:57|
+232|bread||g|306|8.2|8|45.9|3.5|3.7|1.84|Тортилья пшеничная|Flour tortilla|Pšeničná tortilla|piece:45|
+233|bread||g|218|5.7|2.9|38.3|6.3|0.9|0.11|Тортилья кукурузная|Corn tortilla|Kukuričná tortilla|piece:25|
+234|bread||g|395|13.4|5.3|67.5|4.5|6.2|1.83|Панировочные сухари|Breadcrumbs|Strúhanka|tbsp:7|
+235|bread||g|407|13.5|7.2|72.3|||0.63|Сухари|Rusks|Sucháre|piece:10|
+236|bread||g|366|7.9|1.3|65.7|16.5|1.1|1.02|Хлебцы ржаные|Rye crispbread|Ražný knäckebrot|piece:10|
+237|bread||g|387|8.2|2.8|77.3|4.2|0.9|0.07|Хлебцы рисовые|Rice cakes|Ryžové chlebíčky|piece:9|rice cakes
+238|bread||g|418|9.5|8.6|71.3|2.8|1.3|2.35|Крекеры солёные|Salted crackers|Slané krekry|piece:3|
+239|bread||g|427|10.6|14.1|59.3|10.3|1.2|2|Крекеры цельнозерновые|Whole-wheat crackers|Celozrnné krekry|piece:4|
+240|bread||g|395|10|1.4|80.7|3|0.3|0|Маца|Matzo|Maces|piece:28|
+241|bread||g|227|6.4|9.7|28.3|||1.1|Оладьи|Pancakes|Lievance|piece:40|панкейки
+242|bread||g|291|7.9|14.1|32.9|||1.28|Вафли венские|Waffles|Wafle|piece:75|
+243|bread||g|299|7.1|6|50.7|1.9|0.2|1.21|Тесто фило|Filo pastry|Filo cesto|slice:19|
+244|bread||g|551|7.3|38.1|43.6|1.5|0.7|0.62|Тесто слоёное|Puff pastry|Lístkové cesto|serving:100|
+245|bread||g|325|40.4|7.6|14.3|26.9|0|0.13|Дрожжи сухие|Dry yeast|Sušené droždie|tsp:4|
+246|bread||g|0|0|0|0|0|0|68.4|Сода пищевая|Baking soda|Sóda bikarbóna|tsp:5|
+247|bread|~|g|262|7.7|2.4|48.1|2.7|3|1.2|Лаваш тонкий|Lavash flatbread|Lavaš|piece:200 serving:50|
+248|bread|~|g|290|8.5|3.5|55|3|3|1.6|Рожок|Slovak bread roll (rožok)|Rožok|piece:40|
+249|bread|~|g|336|10.7|1.2|71|2|5|1.2|Сушки|Sushki (small bagel crackers)|Sušky (malé praclíky)|piece:5|
+250|meat||g|120|22.5|2.6|0|0|0|0.11|Куриная грудка сырая|Chicken breast, raw|Kuracie prsia surové|piece:180|филе курица
+251|meat||g|165|31|3.6|0|0|0|0.19|Куриная грудка запечённая|Chicken breast, roasted|Pečené kuracie prsia|piece:140 serving:120|филе курица
+252|meat||g|151|29|3|0|0|0|0.16|Куриная грудка варёная|Chicken breast, boiled|Varené kuracie prsia|piece:140 serving:120|филе курица
+253|meat||g|187|33.4|4.7|0.5|0|0|0.2|Куриная грудка жареная|Chicken breast, fried|Vyprážané kuracie prsia bez obalu|piece:140 serving:120|
+254|meat||g|121|19.7|4.1|0|0|0|0.24|Куриное бедро без кожи сырое|Chicken thigh without skin, raw|Kuracie stehno bez kože surové|piece:100|
+255|meat||g|179|24.8|8.2|0|0|0|0.27|Куриное бедро без кожи запечённое|Chicken thigh without skin, roasted|Pečené kuracie stehno bez kože|piece:75|
+256|meat||g|232|23.3|14.7|0|0|0|0.26|Куриное бедро с кожей запечённое|Chicken thigh with skin, roasted|Pečené kuracie stehno s kožou|piece:85|
+257|meat||g|191|23.4|10.2|0|0|0|0.31|Куриная голень с кожей запечённая|Chicken drumstick with skin, roasted|Pečené kuracie paličky s kožou|piece:70|ножка
+258|meat||g|254|23.8|16.9|0|0|0|0.25|Куриные крылья запечённые|Chicken wings, roasted|Pečené kuracie krídla|piece:34|
+259|meat||g|215|18.6|15.1|0|0|0|0.18|Курица с кожей сырая|Chicken with skin, raw|Kurča s kožou surové|serving:150|
+260|meat||g|239|27.3|13.6|0|0|0|0.21|Курица с кожей запечённая|Chicken with skin, roasted|Pečené kurča s kožou|serving:120|
+261|meat||g|143|17.4|8.1|0|0|0|0.15|Куриный фарш сырой|Ground chicken, raw|Mleté kuracie mäso surové|serving:120|
+262|meat||g|189|23.3|10.9|0|0|0|0.19|Куриный фарш жареный|Ground chicken, cooked|Mleté kuracie mäso restované|serving:100|
+263|meat||g|119|16.9|4.8|0.7|0|0|0.18|Куриная печень сырая|Chicken liver, raw|Kuracia pečeň surová|serving:120|
+264|meat||g|167|24.5|6.5|0.9|0|0|0.19|Куриная печень тушёная|Chicken liver, simmered|Dusená kuracia pečeň|serving:100|
+265|meat||g|185|26.4|7.9|0.1|0|0|0.12|Куриные сердечки варёные|Chicken hearts, simmered|Varené kuracie srdcia|serving:100|
+266|meat||g|154|30.4|2.7|0|0|0|0.14|Куриные желудки варёные|Chicken gizzards, simmered|Varené kuracie žalúdky|serving:100|
+267|meat||g|114|23.7|1.5|0.1|0|0.1|0.28|Грудка индейки сырая|Turkey breast, raw|Morčacie prsia surové|serving:150|
+268|meat||g|147|30.1|2.1|0|0|0|0.25|Грудка индейки запечённая|Turkey breast, roasted|Pečené morčacie prsia|serving:120|
+269|meat||g|173|27.7|6|0|0|0|0.26|Бедро индейки запечённое|Turkey dark meat, roasted|Pečené morčacie stehno|serving:120|
+270|meat||g|148|19.7|7.7|0|0|0|0.14|Фарш из индейки сырой|Ground turkey, raw|Mleté morčacie mäso surové|serving:120|
+271|meat||g|203|27.4|10.4|0|0|0|0.2|Фарш из индейки жареный|Ground turkey, cooked|Mleté morčacie mäso restované|serving:100|
+272|meat||g|337|19|28.4|0|0|0|0.15|Утка с кожей запечённая|Duck with skin, roasted|Pečená kačica s kožou|serving:120|
+273|meat||g|201|23.5|11.2|0|0|0|0.16|Утка без кожи запечённая|Duck without skin, roasted|Pečená kačica bez kože|serving:120|
+274|meat||g|305|25.2|21.9|0|0|0|0.18|Гусь запечённый|Goose with skin, roasted|Pečená hus s kožou|serving:120|
+275|meat||g|227|25.1|14.1|0|0|0|0.13|Перепёлка запечённая|Quail, cooked|Pečená prepelica|piece:77|
+276|meat||g|254|17.2|20|0|0|0|0.17|Фарш говяжий 20% сырой|Ground beef 20% fat, raw|Mleté hovädzie 20 % surové|serving:120|minced
+277|meat||g|246|24|15.9|0|0|0|0.21|Говяжья котлета жареная|Beef patty, fried|Hovädzia fašírka bez prísad|piece:85|
+278|meat||g|176|20|10|0|0|0|0.17|Фарш говяжий 10% сырой|Ground beef 10% fat, raw|Mleté hovädzie 10 % surové|serving:120|minced
+279|meat||g|230|28.5|12|0|0|0|0.22|Фарш говяжий 10% жареный|Ground beef 10% fat, cooked|Mleté hovädzie 10 % restované|serving:100|
+280|meat||g|153|22.1|6.5|0|0|0|0.14|Говяжья вырезка сырая|Beef tenderloin, raw|Hovädzia sviečkovica surová|serving:150|
+281|meat||g|200|29|8.4|0|0|0|0.15|Говяжья вырезка на гриле|Beef tenderloin, grilled|Grilovaná hovädzia sviečkovica|serving:120|
+282|meat||g|249|27.3|14.7|0|0|0|0.14|Стейк рибай|Ribeye steak, grilled|Rib-eye steak grilovaný|serving:200|говядина antrekot
+283|meat||g|183|30.6|5.8|0|0|0|0.16|Стейк сирлойн|Sirloin steak, grilled|Sirloin steak grilovaný|serving:180|
+284|meat||g|214|34.7|7.4|0|0|0|0.14|Говядина тушёная|Braised beef, lean|Dusené hovädzie chudé|serving:120|
+285|meat||g|331|25.9|24.5|0|0|0|0.16|Говяжья грудинка тушёная|Beef brisket, braised|Dusené hovädzie hrudie|serving:120|
+286|meat||g|177|27.8|6.5|0|0|0|0.09|Говядина запечённая постная|Roast beef, lean|Pečené hovädzie chudé|serving:120|
+287|meat||g|124|22.6|3|0|0|0|0.15|Говядина постная сырая|Lean beef, raw|Hovädzie chudé surové|serving:150|
+288|meat||g|135|20.4|3.6|3.9|0|0|0.17|Говяжья печень сырая|Beef liver, raw|Hovädzia pečeň surová|serving:120|
+289|meat||g|175|26.5|4.7|5.2|0|0|0.19|Говяжья печень жареная|Beef liver, fried|Vyprážaná hovädzia pečeň|serving:100|
+290|meat||g|284|19.3|22.3|0|0|0|0.16|Говяжий язык варёный|Beef tongue, boiled|Varený hovädzí jazyk|serving:100|
+291|meat||g|165|28.5|4.7|0.2|0|0|0.15|Говяжье сердце варёное|Beef heart, boiled|Varené hovädzie srdce|serving:100|
+292|meat||g|112|20.2|2.9|0|0|0|0.22|Телятина сырая|Veal, raw|Teľacie mäso surové|serving:150|
+293|meat||g|196|31.9|6.6|0|0|0|0.22|Телятина приготовленная|Veal, cooked|Teľacie mäso pripravené|serving:120|
+294|meat||g|109|21|2.2|0|0|0|0.13|Свиная вырезка сырая|Pork tenderloin, raw|Bravčová panenka surová|serving:150|
+295|meat||g|143|26.2|3.5|0|0|0|0.14|Свиная вырезка запечённая|Pork tenderloin, roasted|Pečená bravčová panenka|serving:120|
+296|meat||g|198|19.7|12.6|0|0|0|0.13|Свиная корейка сырая|Pork loin, raw|Bravčové karé surové|serving:150|
+297|meat||g|248|27.1|14.7|0|0|0|0.15|Свиная корейка запечённая|Pork loin, roasted|Pečené bravčové karé|serving:120|
+298|meat||g|238|27.6|13.3|0|0|0|0.24|Свиная отбивная жареная|Pork chop, fried|Vyprážaná bravčová kotleta bez obalu|piece:130|
+299|meat||g|236|17.2|18|0|0|0|0.16|Свиная лопатка сырая|Pork shoulder, raw|Bravčové pliecko surové|serving:150|
+300|meat||g|292|23.3|21.4|0|0|0|0.17|Свиная лопатка запечённая|Pork shoulder, roasted|Pečené bravčové pliecko|serving:120|
+301|meat||g|269|23.1|18.9|0|0|0|0.17|Свиная шейка запечённая|Pork neck, roasted|Pečená bravčová krkovička|serving:120|
+302|meat||g|518|9.3|53|0|0|0|0.08|Свиная грудинка сырая|Pork belly, raw|Bravčový bôčik surový|serving:100|
+303|meat||g|361|20.9|30.9|0|0|0|0.23|Свиные рёбра запечённые|Pork ribs, roasted|Pečené bravčové rebrá|serving:150|
+304|meat||g|263|16.9|21.2|0|0|0|0.14|Фарш свиной сырой|Ground pork, raw|Mleté bravčové surové|serving:120|minced
+305|meat||g|297|25.7|20.8|0|0|0|0.18|Фарш свиной жареный|Ground pork, cooked|Mleté bravčové restované|serving:100|
+306|meat||g|165|26|4.4|3.8|0|0|0.12|Свиная печень тушёная|Pork liver, braised|Dusená bravčová pečeň|serving:100|
+307|meat||g|258|25.6|16.5|0|0|0|0.17|Баранья нога запечённая|Leg of lamb, roasted|Pečené jahňacie stehno|serving:120|
+308|meat||g|316|25.2|23.1|0|0|0|0.19|Баранина на гриле|Lamb chops, grilled|Grilované jahňacie kotlety|piece:64|
+309|meat||g|282|16.6|23.4|0|0|0|0.15|Фарш из баранины сырой|Ground lamb, raw|Mleté jahňacie surové|serving:120|
+310|meat||g|206|30.4|8.4|0|0|0|0.09|Кролик тушёный|Rabbit, stewed|Dusený králik|serving:120|
+311|meat||g|158|30.2|3.2|0|0|0|0.14|Оленина запечённая|Venison, roasted|Pečená jelenina|serving:120|
+312|meat||g|160|28.3|4.4|0|0|0|0.15|Дикий кабан запечённый|Wild boar, roasted|Pečený diviak|serving:120|
+313|meat||g|175|28.1|6.1|0|0|0|0.14|Конина запечённая|Horse meat, roasted|Pečené konské mäso|serving:120|
+314|meat||g|145|20.9|5.5|1.5|0|0|3.01|Ветчина постная|Lean ham|Chudá šunka|slice:28|
+315|meat||g|164|16.6|8.8|2.3|1.3|1|2.04|Ветчина|Ham|Šunka|slice:28|
+316|meat||g|393|13.7|37.1|0|0|0|1.88|Бекон сырой|Bacon, raw|Slanina surová|slice:28|
+317|meat||g|548|35.7|43.3|1.4|0|0|5.48|Бекон жареный|Bacon, cooked|Vypečená slanina|slice:8|
+318|meat||g|748|5.1|80.5|0|0|0|6.71|Сало солёное|Salt pork fat|Solená slanina|slice:15|
+319|meat||g|308|15.2|24.6|5.5|0|4.4|2.4|Колбаса варёная|Bologna sausage|Varená saláma|slice:28|докторская sausage
+320|meat||g|298|10.3|26.3|5|0|2.7|2.29|Сосиски|Frankfurters|Párky|piece:50|hot dog sausage
+321|meat||g|223|15.5|16.2|2.7|0|2.7|2.57|Сосиски куриные|Chicken frankfurters|Kuracie párky|piece:45|
+322|meat||g|407|22.6|33.7|1.6|0|0|5.65|Салями|Salami|Saláma trvanlivá|slice:10|
+323|meat||g|336|21.9|25.9|2.4|0|1|4.35|Колбаса полукопчёная|Cooked salami|Mäkká saláma|slice:25|
+324|meat||g|504|19.3|46.3|1.2|0|0|3.96|Пепперони|Pepperoni|Pepperoni|slice:2|
+325|meat||g|325|10.8|29.6|3.7|0|2.1|2.32|Колбаска копчёная|Kielbasa sausage|Klobása|piece:80|
+326|meat||g|333|13.7|29.2|2.9|0|0|2.12|Братвурст|Bratwurst|Bratwurst|piece:85|
+327|meat||g|324|18.4|26.4|1.9|0|1.4|2|Колбаски свиные жареные|Pork sausages, cooked|Pečené bravčové klobásky|piece:75|
+328|meat|~|g|455|24|38|2|0|0|3.1|Чоризо|Chorizo|Chorizo|piece:60|
+329|meat||g|379|14.6|34.5|1.3|0|1.3|1.7|Кровяная колбаса|Blood sausage|Jaternica krvavá|slice:25|
+330|meat||g|305|12.4|25.5|3.4|2.5|1.7|1.75|Ливерная колбаса|Liverwurst|Pečeňová nátierka|tbsp:15|
+331|meat||g|319|14.2|28|1.5|0|0|1.74|Паштет печёночный|Liver pâté|Pečeňová paštéta|tbsp:13|
+332|meat||g|95|19.6|1.2|1.5|0|0|2.53|Пастрами|Pastrami|Pastrami|slice:9|
+333|meat||g|106|14.8|3.8|2.2|0|0.9|2.25|Нарезка из индейки|Sliced turkey breast|Morčacia šunka|slice:15|
+334|meat||g|250|27.1|14.9|0|0|0|2.24|Тушёнка говяжья|Canned corned beef|Hovädzie v konzerve|serving:85|
+335|meat||g|410|33.2|25.6|9.2|1.8|9|4.46|Вяленая говядина|Beef jerky|Sušené hovädzie mäso|piece:20|
+336|fish||g|208|20.4|13.4|0|0|0|0.15|Лосось сырой|Salmon, raw|Losos surový|serving:150|сёмга семга
+337|fish||g|206|22.1|12.4|0|0|0|0.15|Лосось запечённый|Salmon, baked|Pečený losos|serving:140|сёмга
+338|fish||g|117|18.3|4.3|0|0|0|1.68|Лосось копчёный|Smoked salmon|Údený losos|slice:15|сёмга
+339|fish||g|127|20.5|4.4|0|0|0|0.19|Горбуша сырая|Pink salmon, raw|Losos gorbuša surový|serving:150|
+340|fish||g|153|24.6|5.3|0|0|0|0.23|Горбуша запечённая|Pink salmon, baked|Pečený losos gorbuša|serving:130|
+341|fish||g|136|24.6|4.2|0|0|0|0.95|Горбуша консервированная|Canned pink salmon|Losos v konzerve|can:150|
+342|fish||g|141|19.9|6.2|0|0|0|0.13|Форель сырая|Trout, raw|Pstruh surový|serving:150|
+343|fish||g|168|23.8|7.4|0|0|0|0.15|Форель запечённая|Trout, baked|Pečený pstruh|serving:140|
+344|fish||g|82|17.8|0.7|0|0|0|0.14|Треска сырая|Cod, raw|Treska surová|serving:150|
+345|fish||g|105|22.8|0.9|0|0|0|0.2|Треска запечённая|Cod, baked|Pečená treska|serving:150|
+346|fish||g|76|17.2|0.8|0|0|0|0.4|Минтай сырой|Alaska pollock, raw|Aljašská treska surová|serving:150|
+347|fish||g|87|19.4|1|0|0|0|0.42|Минтай запечённый|Alaska pollock, baked|Pečená aljašská treska|serving:150|
+348|fish||g|90|20|0.6|0|0|0|0.65|Пикша запечённая|Haddock, baked|Pečená treska jednoškvrnná|serving:150|
+349|fish||g|111|22.5|1.6|0|0|0|0.21|Палтус запечённый|Halibut, baked|Pečený halibut|serving:150|
+350|fish||g|86|15.2|2.4|0|0|0|0.91|Камбала запечённая|Flounder, baked|Pečený platýz|serving:130|
+351|fish||g|205|18.6|13.9|0|0|0|0.23|Скумбрия сырая|Mackerel, raw|Makrela surová|serving:150|
+352|fish||g|262|23.9|17.8|0|0|0|0.21|Скумбрия запечённая|Mackerel, baked|Pečená makrela|serving:120|
+353|fish||g|158|18|9|0|0|0|0.23|Сельдь сырая|Herring, raw|Sleď surový|serving:120|селёдка
+354|fish||g|262|14.2|18|9.6|0|7.7|2.18|Сельдь маринованная|Pickled herring|Marinovaný sleď|piece:20|селёдка
+355|fish||g|217|24.6|12.4|0|0|0|2.3|Сельдь копчёная|Smoked herring|Údený sleď|piece:40|селёдка
+356|fish||g|86|19.4|1|0|0|0|0.62|Тунец в собственном соку|Tuna in water, drained|Tuniak vo vlastnej šťave|can:120|
+357|fish||g|198|29.1|8.2|0|0|0|1.04|Тунец в масле|Tuna in oil, drained|Tuniak v oleji|can:120|
+358|fish||g|109|24.4|0.5|0|0|0|0.11|Тунец сырой|Tuna, raw|Tuniak surový|serving:150|
+359|fish||g|184|29.9|6.3|0|0|0|0.13|Тунец запечённый|Tuna, baked|Pečený tuniak|serving:130|
+360|fish||g|208|24.6|11.5|0|0|0|0.77|Сардины в масле|Sardines in oil|Sardinky v oleji|piece:12 can:90|
+361|fish||g|210|28.9|9.7|0|0|0|9.17|Анчоусы в масле|Anchovies in oil|Ančovičky v oleji|piece:4|
+362|fish||g|162|22.9|7.2|0|0|0|0.16|Карп запечённый|Carp, baked|Pečený kapor|serving:150|
+363|fish||g|113|24.7|0.9|0|0|0|0.12|Щука запечённая|Pike, baked|Pečená šťuka|serving:150|
+364|fish||g|119|24.5|1.6|0|0|0|0.16|Судак запечённый|Walleye (zander), baked|Pečený zubáč|serving:150|
+365|fish||g|117|24.9|1.2|0|0|0|0.2|Окунь запечённый|Perch, baked|Pečený ostriež|serving:120|
+366|fish||g|124|23.6|2.6|0|0|0|0.22|Сибас запечённый|Sea bass, baked|Pečený morský vlk|serving:140|
+367|fish||g|144|18.4|7.2|0|0|0|0.3|Сом запечённый|Catfish, baked|Pečený sumec|serving:140|
+368|fish||g|96|20.1|1.7|0|0|0|0.13|Тилапия сырая|Tilapia, raw|Tilapia surová|serving:150|
+369|fish||g|128|26.2|2.7|0|0|0|0.14|Тилапия запечённая|Tilapia, baked|Pečená tilapia|serving:130|
+370|fish||g|236|23.7|15|0|0|0|0.16|Угорь запечённый|Eel, baked|Pečený úhor|serving:120|
+371|fish||g|135|20.7|5.2|0|0|0|0.17|Осётр запечённый|Sturgeon, baked|Pečený jeseter|serving:130|
+372|fish||g|108|23.4|0.9|0|0|0|2.55|Сиг копчёный|Smoked whitefish|Údený síh|serving:80|
+373|fish||g|143|22.3|6.4|1.5|0|0|0.23|Икра рыбная сырая|Fish roe, raw|Rybie ikry surové|tbsp:14|
+374|fish||g|264|24.6|17.9|4|0|0|3.75|Икра зернистая солёная|Caviar|Kaviár|tbsp:16 tsp:6|
+375|fish||g|277|11|16.2|20.2|1.5|1.7|1.01|Рыбные палочки|Fish fingers|Rybie prsty|piece:28|fish sticks
+376|fish||g|99|15.2|0.9|6.9|0|0|0.36|Сурими|Surimi|Surimi|piece:20|
+377|fish||g|85|20.1|0.5|0|0|0|0.3|Креветки сырые|Shrimp, raw|Krevety surové|serving:120|prawns
+378|fish||g|99|24|0.3|0.2|0|0|0.28|Креветки варёные|Shrimp, cooked|Varené krevety|serving:100 piece:8|prawns
+379|fish||g|83|17.9|0.7|0|0|0|0.99|Краб варёный|Crab, cooked|Varený krab|serving:100|
+380|fish||g|82|16.8|1.2|0|0|0|0.24|Раки варёные|Crayfish, cooked|Varené raky|serving:100|
+381|fish||g|89|19|0.9|0|0|0|1.22|Омар варёный|Lobster, cooked|Varený homár|serving:120|
+382|fish||g|92|15.6|1.4|3.1|0|0|0.11|Кальмар сырой|Squid, raw|Kalamáre surové|serving:120|
+383|fish||g|175|17.9|7.5|7.8|0|0|0.77|Кальмар жареный в панировке|Fried breaded squid|Vyprážané kalamáre|serving:120|
+384|fish||g|172|23.8|4.5|7.4|0|0|0.92|Мидии варёные|Mussels, cooked|Varené mušle|serving:100|
+385|fish||g|164|29.8|2.1|4.4|0|0|1.15|Осьминог варёный|Octopus, cooked|Varená chobotnica|serving:100|
+386|fish||g|51|5.7|1.7|2.7|0|0.6|0.21|Устрицы|Oysters, raw|Ustrice|piece:14|
+387|fish||g|69|12.1|0.5|3.2|0|0|0.98|Гребешки сырые|Scallops, raw|Hrebenatky surové|piece:15|
+388|dairy||ml|63|3.2|3.3|4.9|0|4.9|0.11|Молоко 3,2%|Whole milk 3.2%|Mlieko plnotučné 3,2 %|glass:250 tbsp:15|
+389|dairy||ml|52|3.4|2|4.9|0|4.9|0.12|Молоко 2%|Milk 2%|Mlieko polotučné 2 %|glass:250 tbsp:15|
+390|dairy||ml|43|3.5|1|5.1|0|5.1|0.11|Молоко 1%|Milk 1%|Mlieko nízkotučné 1 %|glass:250 tbsp:15|
+391|dairy||ml|35|3.5|0.1|5.1|0|5.1|0.11|Молоко обезжиренное|Skimmed milk|Mlieko odtučnené|glass:250 tbsp:15|
+392|dairy||ml|71|3.7|4.3|4.6|0|4.6|0.13|Молоко козье|Goat milk|Kozie mlieko|glass:250|
+393|dairy||g|496|26.3|26.7|38.4|0|38.4|0.93|Молоко сухое цельное|Whole milk powder|Sušené plnotučné mlieko|tbsp:8|
+394|dairy||g|321|7.9|8.7|54.4|0|54.4|0.32|Сгущённое молоко|Sweetened condensed milk|Kondenzované sladené mlieko|tbsp:19 tsp:6|
+395|dairy||ml|143|7.3|8.1|10.7|0|10.7|0.28|Молоко концентрированное|Evaporated milk|Zahustené mlieko|tbsp:15|
+396|dairy||ml|41|3.4|1.1|4.9|0|4.9|0.38|Пахта|Buttermilk|Cmar|glass:250|
+397|dairy||ml|44|3.9|1.1|4.9|0|4.7|0.1|Кефир 1%|Low-fat kefir|Kefír nízkotučný|glass:250|
+398|dairy|~|ml|56|2.9|3.2|4|0|4|0.1|Кефир 3,2%|Whole kefir 3.2%|Kefír plnotučný|glass:250|
+399|dairy|~|ml|54|2.9|2.5|4.2|0|4.2|0.1|Ряженка 2,5%|Ryazhenka (baked fermented milk)|Riaženka 2,5 %|glass:250|
+400|dairy|~|ml|62|3|3.3|4|0|4|0.1|Кислое молоко|Soured milk|Kyslé mlieko|glass:250|
+401|dairy||g|61|3.5|3.3|4.7|0|4.7|0.12|Йогурт натуральный|Plain whole-milk yogurt|Biely jogurt|tbsp:16 pack:150|
+402|dairy||g|63|5.3|1.6|7|0|7|0.18|Йогурт натуральный нежирный|Plain low-fat yogurt|Biely jogurt nízkotučný|tbsp:16 pack:150|
+403|dairy||g|97|9|5|4|0|4|0.09|Йогурт греческий|Greek yogurt|Grécky jogurt|tbsp:18 pack:140|
+404|dairy||g|54|9.5|0.2|3.2|0.2||0.09|Йогурт греческий обезжиренный|Non-fat Greek yogurt|Grécky jogurt 0 %|tbsp:18 pack:140|
+405|dairy||g|102|4.4|1.1|19.1|0|19.1|0.14|Йогурт фруктовый|Fruit yogurt|Ovocný jogurt|tbsp:16 pack:150|
+406|dairy|~|g|159|16.7|9|2|0|2|0.1|Творог 9%|Tvorog (farmer cheese) 9%|Tvaroh ruský 9 %|tbsp:20 pack:200|quark cottage
+407|dairy|~|g|121|17.2|5|1.8|0|1.8|0.1|Творог 5%|Tvorog (farmer cheese) 5%|Tvaroh polotučný 5 %|tbsp:20 pack:200|quark cottage
+408|dairy|~|g|71|16.5|0.2|1.3|0|1.3|0.1|Творог обезжиренный|Non-fat tvorog (farmer cheese)|Tvaroh odtučnený|tbsp:20 pack:250|quark cottage
+409|dairy||g|98|11.1|4.3|3.4|0|2.7|0.79|Зернёный творог 4%|Cottage cheese 4%|Cottage cheese 4 %|tbsp:18 pack:180|коттедж домашний
+410|dairy||g|81|10.5|2.3|4.8|0|4|0.77|Зернёный творог 2%|Cottage cheese 2%|Cottage cheese 2 %|tbsp:18 pack:180|коттедж домашний
+411|dairy||g|198|2.4|19.4|4.6|0|3.4|0.08|Сметана 20%|Sour cream 20%|Kyslá smotana 20 %|tbsp:15 pack:200|
+412|dairy|~|g|119|2.7|10|3.9|0|3.9|0.1|Сметана 10%|Sour cream 10%|Kyslá smotana 10 %|tbsp:15 pack:200|
+413|dairy||ml|131|3.1|11.5|4.3|0|4.1|0.15|Сливки 10%|Half cream 10%|Smotana na varenie 10 %|tbsp:15 glass:250|
+414|dairy||ml|195|3|19.1|3.7|0|3.7|0.18|Сливки 20%|Single cream 20%|Smotana 20 %|tbsp:15|
+415|dairy||ml|340|2.8|36.1|2.8|0|2.8|0.07|Сливки 35%|Whipping cream 35%|Smotana na šľahanie|tbsp:15|
+416|dairy||g|717|0.9|81.1|0.1|0|0.1|0.03|Масло сливочное|Butter|Maslo|tsp:5 tbsp:14 slice:10|čerstvé maslo
+417|dairy||g|717|0.9|81.1|0.1|0|0.1|1.61|Масло сливочное солёное|Salted butter|Slané maslo|tsp:5 tbsp:14 slice:10|
+418|dairy||g|356|24.9|27.4|2.2|0|2.2|2.05|Сыр гауда|Gouda cheese|Gouda|slice:20|
+419|dairy||g|357|25|28.6|1.4|0|0|2.43|Сыр эдам|Edam cheese|Eidam|slice:20|
+420|dairy||g|403|22.9|33.3|3.4|0|0.5|1.63|Сыр чеддер|Cheddar cheese|Čedar|slice:20|
+421|dairy||g|393|27|31|1.4|0|0|0.47|Сыр швейцарский|Swiss cheese|Ementál|slice:20|
+422|dairy||g|413|29.8|32.3|0.4|0|0.4|1.79|Сыр грюйер|Gruyère cheese|Gruyère|slice:20|
+423|dairy||g|340|24.4|26|1.9|0||1.88|Сыр тильзитер|Tilsit cheese|Tilsitský syr|slice:20|
+424|dairy||g|351|25.6|26.6|2.1|0|0.6|1.82|Сыр проволоне|Provolone cheese|Provolone|slice:20|
+425|dairy||g|392|35.8|25|3.2|0|0.1|2.94|Пармезан|Parmesan cheese|Parmezán|tbsp:7 slice:10|
+426|dairy||g|299|22.2|22.1|2.4|0|0|1.22|Моцарелла|Mozzarella|Mozzarella|piece:125 slice:25|
+427|dairy||g|265|14.2|21.5|3.9|0|0|2.85|Фета|Feta|Feta|slice:30|
+428|dairy||g|334|20.8|27.7|0.5|0|0.5|1.57|Бри|Brie|Brie|slice:28|
+429|dairy||g|300|19.8|24.3|0.5|0|0.5|2.11|Камамбер|Camembert|Camembert|piece:120 slice:28|
+430|dairy||g|353|21.4|28.7|2.3|0|0.5|2.87|Сыр с голубой плесенью|Blue cheese|Niva (modrý syr)|slice:25|
+431|dairy||g|264|18.5|21.1|0|0|0|1.15|Козий сыр мягкий|Soft goat cheese|Mäkký kozí syr|slice:25|
+432|dairy||g|150|7.5|10.2|7.3|0|0.3|0.28|Рикотта|Ricotta|Ricotta|tbsp:18|
+433|dairy||g|350|6.2|34.4|5.5|0|3.8|0.79|Сливочный сыр|Cream cheese|Krémový syr|tbsp:15|филадельфия творожный
+434|dairy||g|334|24.7|25|2.1|0|1.2|3.43|Сыр плавленый|Processed cheese|Tavený syr|slice:20 piece:17|
+435|dairy|~|g|285|16|24|1|0|0.5|2.5|Брынза|Bryndza sheep cheese|Bryndza|tbsp:20 slice:30|
+436|dairy|~|g|310|23|24|1|0|1|3.5|Сыр косичка|String cheese (parenica, korbáčik)|Parenica a korbáčik|piece:50|
+437|dairy||g|143|12.6|9.5|0.7|0|0.4|0.36|Яйцо сырое|Egg, raw|Vajce surové|piece:55|
+438|dairy||g|155|12.6|10.6|1.1|0|1.1|0.31|Яйцо варёное|Boiled egg|Varené vajce|piece:50|
+439|dairy||g|196|13.6|14.8|0.8|0|0.4|0.52|Яичница глазунья|Fried egg|Volské oko|piece:46|яйцо жареное
+440|dairy||g|149|10|11|1.6|0|1.4|0.36|Яичница-болтунья|Scrambled eggs|Praženica|serving:120|
+441|dairy||g|154|10.6|11.7|0.6|0|0.3|0.39|Омлет|Omelette|Omeleta|serving:120|
+442|dairy||g|52|10.9|0.2|0.7|0|0.7|0.42|Яичный белок|Egg white|Vaječný bielok|piece:33|
+443|dairy||g|322|15.9|26.5|3.6|0|0.6|0.12|Яичный желток|Egg yolk|Vaječný žĺtok|piece:17|
+444|dairy||g|158|13.1|11.1|0.4|0|0.4|0.35|Перепелиное яйцо|Quail egg|Prepeličie vajce|piece:9|
+445|dairy||g|207|3.5|11|22.9|0.7|21.2|0.2|Мороженое ванильное|Vanilla ice cream|Vanilková zmrzlina|piece:70 serving:100|пломбир
+446|dairy||g|216|3.8|11|27|1.2|25.4|0.19|Мороженое шоколадное|Chocolate ice cream|Čokoládová zmrzlina|serving:100|
+447|dairy||g|159|4|5.6|24.2|0|24|0.22|Замороженный йогурт|Frozen yogurt|Mrazený jogurt|serving:100|
+448|dairy||g|353|12.9|1.1|74.5|0|74.5|2.7|Сыворотка сухая|Dried whey|Sušená srvátka|tbsp:8|
+449|dairy||g|359|58.1|1.2|29.1|0|1.2|0.93|Протеин сывороточный|Whey protein isolate|Srvátkový proteín|serving:30|whey
+450|legumes||g|337|22.5|1.1|46.1|15.2|2.1|0.03|Фасоль красная сухая|Red kidney beans, dry|Červená fazuľa suchá|glass:200|
+451|legumes||g|127|8.7|0.5|15.4|7.4|0.3|0.01|Фасоль красная варёная|Red kidney beans, boiled|Varená červená fazuľa|tbsp:20 serving:150|
+452|legumes||g|121|8.1|0.9|14.8|6||0.52|Фасоль консервированная|Canned kidney beans|Sterilizovaná fazuľa|tbsp:20 can:240|
+453|legumes||g|139|9.7|0.4|18.8|6.3|0.3|0.02|Фасоль белая варёная|White beans, boiled|Varená biela fazuľa|tbsp:20 serving:150|
+454|legumes||g|132|8.9|0.5|15|8.7|0.3|0|Фасоль чёрная варёная|Black beans, boiled|Varená čierna fazuľa|tbsp:20 serving:150|
+455|legumes||g|94|4.8|0.4|17|4.1|8|0.86|Фасоль в томатном соусе|Baked beans in tomato sauce|Fazuľa v paradajkovej omáčke|can:400 serving:150|
+456|legumes||g|352|24.6|1.1|52.7|10.7|2|0.02|Чечевица сухая|Lentils, dry|Šošovica suchá|tbsp:18 glass:200|
+457|legumes||g|116|9|0.4|12.2|7.9|1.8|0.01|Чечевица варёная|Lentils, boiled|Varená šošovica|tbsp:18 serving:180|
+458|legumes||g|358|23.9|2.2|52.3|10.8||0.02|Чечевица красная сухая|Red lentils, dry|Červená šošovica suchá|tbsp:18 glass:200|
+459|legumes||g|378|20.5|6|50.8|12.2|10.7|0.06|Нут сухой|Chickpeas, dry|Cícer suchý|tbsp:18 glass:200|
+460|legumes||g|164|8.9|2.6|19.8|7.6|4.8|0.02|Нут варёный|Chickpeas, boiled|Varený cícer|tbsp:18 serving:150|
+461|legumes||g|364|23.1|3.9|39.4|22.2|3.1|0.01|Горох сухой|Split peas, dry|Hrach suchý|tbsp:18 glass:200|
+462|legumes||g|118|8.3|0.4|12.8|8.3|2.9|0.01|Горох варёный|Split peas, boiled|Varený hrach|tbsp:20 serving:180|
+463|legumes||g|347|23.9|1.2|46.3|16.3|6.6|0.04|Маш сухой|Mung beans, dry|Mungo suché|tbsp:18|
+464|legumes||g|105|7|0.4|11.5|7.6|2|0.01|Маш варёный|Mung beans, boiled|Varené mungo|serving:180|
+465|legumes||g|172|18.2|9|3|6|3|0|Соя варёная|Soybeans, boiled|Varená sója|serving:150|
+466|legumes||g|121|11.9|5.2|3.7|5.2|2.2|0.02|Эдамаме|Edamame|Edamame|serving:100|
+467|legumes||g|144|17.3|8.7|0.5|2.3||0.04|Тофу твёрдый|Firm tofu|Tofu tuhé|slice:40 pack:180|
+468|legumes||g|76|8.1|4.8|1.6|0.3|0.6|0.02|Тофу мягкий|Soft tofu|Tofu mäkké|serving:100|
+469|legumes||g|192|20.3|10.8|7.6|||0.02|Темпе|Tempeh|Tempeh|serving:100|
+470|legumes||g|237|7.8|17.8|9.5|5.5|0.6|1.07|Хумус|Hummus|Hummus|tbsp:15|
+471|legumes||g|327|51.5|1.2|16.4|17.5|16.4|0.05|Мука соевая обезжиренная|Defatted soy flour|Odtučnená sójová múka|tbsp:8|
+472|legumes||g|333|13.3|17.8|31.8|||0.74|Фалафель|Falafel|Falafel|piece:17|
+473|nuts||g|654|15.2|65.2|7|6.7|2.6|0.01|Грецкий орех|Walnuts|Vlašské orechy|piece:4 handful:30|
+474|nuts||g|579|21.2|49.9|9.1|12.5|4.4|0|Миндаль|Almonds|Mandle|piece:1.2 handful:30|
+475|nuts||g|628|15|60.8|7|9.7|4.3|0|Фундук|Hazelnuts|Lieskové orechy|piece:1.4 handful:30|
+476|nuts||g|553|18.2|43.9|26.9|3.3|5.9|0.03|Кешью|Cashew nuts|Kešu|piece:1.6 handful:30|
+477|nuts||g|560|20.2|45.3|16.6|10.6|7.7|0|Фисташки|Pistachios|Pistácie|handful:30|
+478|nuts||g|691|9.2|72|4.3|9.6|4|0|Пекан|Pecans|Pekanové orechy|piece:1.5 handful:30|
+479|nuts||g|659|14.3|67.1|4.2|7.5|2.3|0.01|Бразильский орех|Brazil nuts|Para orechy|piece:5|
+480|nuts||g|718|7.9|75.8|5.2|8.6|4.6|0.01|Макадамия|Macadamia nuts|Makadamové orechy|piece:2.5 handful:30|
+481|nuts||g|673|13.7|68.4|9.4|3.7|3.6|0.01|Кедровые орехи|Pine nuts|Píniové oriešky|tbsp:9 handful:30|
+482|nuts||g|245|3.2|2.2|47.9|5.1|10.6|0.01|Каштаны жареные|Roasted chestnuts|Pečené gaštany|piece:8|
+483|nuts||g|354|3.3|33.5|6.2|9|6.2|0.05|Кокос|Coconut|Kokos|piece:45|
+484|nuts||g|660|6.9|64.5|7.4|16.3|7.4|0.09|Кокосовая стружка|Desiccated coconut|Strúhaný kokos|tbsp:5|
+485|nuts||g|567|25.8|49.2|7.6|8.5|4.7|0.05|Арахис сырой|Peanuts, raw|Arašidy surové|handful:30|búrske oriešky
+486|nuts||g|599|28|52.5|5.9|9.4|4.2|0.8|Арахис жареный солёный|Salted roasted peanuts|Pražené solené arašidy|handful:30|búrske oriešky
+487|nuts||g|598|22.2|51.4|17.3|5|10.5|1.07|Арахисовая паста|Peanut butter|Arašidové maslo|tbsp:16 tsp:6|arašidová nátierka
+488|nuts||g|614|21|55.5|8.5|10.3|4.4|0.02|Миндальная паста|Almond butter|Mandľové maslo|tbsp:16|
+489|nuts||g|584|20.8|51.5|11.4|8.6|2.6|0.02|Семечки подсолнечника|Sunflower seeds|Slnečnicové semienka|tbsp:9 handful:30|
+490|nuts||g|582|19.3|49.8|13|11.1|2.7|0.01|Семечки жареные|Roasted sunflower seeds|Pražené slnečnicové semienka|tbsp:9 handful:30|
+491|nuts||g|559|30.2|49.1|4.7|6|1.4|0.02|Семечки тыквенные|Pumpkin seeds|Tekvicové semienka|tbsp:9 handful:30|
+492|nuts||g|573|17.7|49.7|11.6|11.8|0.3|0.03|Кунжут|Sesame seeds|Sezam|tbsp:9 tsp:3|
+493|nuts||g|534|18.3|42.2|1.6|27.3|1.6|0.08|Семена льна|Flaxseed|Ľanové semienka|tbsp:10 tsp:3|
+494|nuts||g|486|16.5|30.7|7.7|34.4||0.04|Семена чиа|Chia seeds|Chia semienka|tbsp:12 tsp:4|
+495|nuts||g|553|31.6|48.8|4.7|4|1.5|0.01|Семена конопли|Hulled hemp seeds|Lúpané konopné semienka|tbsp:10|
+496|nuts||g|525|18|41.6|8.6|19.5|3|0.07|Мак|Poppy seeds|Mak|tbsp:9 tsp:3|
+497|nuts||g|595|17|53.8|11.9|9.3|0.5|0.29|Тахини|Tahini|Tahini|tbsp:15|
+498|nuts||g|607|19.5|53.5|16|6.4|5|0.01|Смесь орехов|Mixed nuts|Zmes orechov|handful:30|
+499|fats||g|884|0|100|0|0|0|0|Масло подсолнечное|Sunflower oil|Slnečnicový olej|tbsp:14 tsp:4.5|
+500|fats||g|884|0|100|0|0|0|0.01|Масло оливковое|Olive oil|Olivový olej|tbsp:14 tsp:4.5|
+501|fats||g|884|0|100|0|0|0|0|Масло рапсовое|Rapeseed oil|Repkový olej|tbsp:14 tsp:4.5|canola
+502|fats||g|900|0|100|0|0|0|0|Масло кукурузное|Corn oil|Kukuričný olej|tbsp:14 tsp:4.5|
+503|fats||g|892|0|99.1|0|0|0|0|Масло кокосовое|Coconut oil|Kokosový olej|tbsp:14 tsp:4.5|
+504|fats||g|884|0|100|0|0|0|0|Масло кунжутное|Sesame oil|Sezamový olej|tbsp:14 tsp:4.5|
+505|fats||g|884|0.1|100|0|0|0|0|Масло льняное|Flaxseed oil|Ľanový olej|tbsp:14 tsp:4.5|
+506|fats||g|884|0|100|0|0||0|Масло авокадо|Avocado oil|Avokádový olej|tbsp:14 tsp:4.5|
+507|fats||g|884|0|100|0|0|0|0|Масло грецкого ореха|Walnut oil|Orechový olej|tbsp:14 tsp:4.5|
+508|fats||g|884|0|100|0|0|0|0|Масло пальмовое|Palm oil|Palmový olej|tbsp:14|
+509|fats||g|900|0|100|0|0|0|0|Масло топлёное|Ghee|Prepustené maslo (ghí)|tbsp:13 tsp:4.5|
+510|fats||g|717|0.2|80.7|0.7|0|0|1.88|Маргарин|Margarine|Margarín|tbsp:14 tsp:5|
+511|fats||g|902|0|100|0|0|0|0|Смалец|Lard|Bravčová masť|tbsp:13 tsp:4.5|
+512|fats||g|900|0|99.8|0|0||0|Гусиный жир|Goose fat|Husacia masť|tbsp:13|
+513|fats||g|902|0|100|0|0||0|Рыбий жир|Cod liver oil|Rybí olej|tsp:4.5|
+514|fats||g|680|1|74.9|0.6|0|0.6|1.59|Майонез|Mayonnaise|Majonéza|tbsp:14 tsp:5|
+515|fats||g|238|0.4|22.2|9.2|0|3.6|2.07|Майонез лёгкий|Light mayonnaise|Ľahká majonéza|tbsp:15|
+516|sweets||g|387|0|0|100|0|99.8|0|Сахар|Sugar|Cukor|tsp:4 tbsp:12 piece:4|
+517|sweets||g|380|0.1|0|98.1|0|97|0.07|Сахар коричневый|Brown sugar|Hnedý cukor|tsp:4 tbsp:12|
+518|sweets||g|389|0|0|99.8|0|97.8|0.01|Сахарная пудра|Icing sugar|Práškový cukor|tbsp:8|
+519|sweets||g|304|0.3|0|82.2|0.2|82.1|0.01|Мёд|Honey|Med|tsp:7 tbsp:21|
+520|sweets||g|260|0|0.1|67|0|60.5|0.03|Кленовый сироп|Maple syrup|Javorový sirup|tbsp:20|
+521|sweets||g|278|0.4|0.1|67.8|1.1|48.5|0.08|Варенье|Jam|Džem|tsp:7 tbsp:20|джем lekvár
+522|sweets||g|246|0.3|0|65.6|0.7|60|0.14|Апельсиновый джем|Orange marmalade|Pomarančová marmeláda|tbsp:20|
+523|sweets||g|535|7.7|29.7|56|3.4|51.5|0.2|Шоколад молочный|Milk chocolate|Mliečna čokoláda|square:5 piece:100|
+524|sweets||g|598|7.8|42.6|35|10.9|24|0.05|Шоколад горький 70-85%|Dark chocolate 70-85%|Horká čokoláda 70-85 %|square:5 piece:100|
+525|sweets||g|579|6.1|38.3|44.4|8|36.7|0.03|Шоколад тёмный 60-69%|Dark chocolate 60-69%|Horká čokoláda 60-69 %|square:5 piece:100|
+526|sweets||g|546|4.9|31.3|54.2|7|47.9|0.06|Шоколад тёмный 45-59%|Dark chocolate 45-59%|Tmavá čokoláda 45-59 %|square:5 piece:100|
+527|sweets||g|539|5.9|32.1|59|0.2|59|0.23|Шоколад белый|White chocolate|Biela čokoláda|square:5 piece:100|
+528|sweets||g|228|19.6|13.7|20.9|37|1.8|0.05|Какао-порошок|Cocoa powder|Kakao|tsp:2.5 tbsp:7|
+529|sweets||g|539|5.4|29.7|57|5.4|54.1|0.1|Шоколадно-ореховая паста|Chocolate hazelnut spread|Čokoládovo-oriešková nátierka|tsp:7 tbsp:18|
+530|sweets||g|382|4.6|8.1|77|0|65.5|0.61|Карамель мягкая|Soft caramels|Mäkké karamelky|piece:10|
+531|sweets||g|394|0|0.2|98|0|62.9|0.1|Леденцы|Hard candies|Tvrdé cukríky|piece:6|
+532|sweets||g|318|1.8|0.2|81.2|0.1|57.6|0.2|Маршмеллоу|Marshmallows|Marshmallow|piece:7|
+533|sweets||g|396|0|0|98.8|0.1|59|0.11|Мармелад жевательный|Jelly sweets|Želé cukríky|piece:4|
+534|sweets||g|469|12.5|21.5|56|4.5||0.49|Халва|Halva|Chalva|piece:30|
+535|sweets||g|398|3.3|1.7|89.1|3.3|45|0.08|Нуга с миндалём|Almond nougat|Nugát s mandľami|piece:14|nougat
+536|sweets||g|516|11.6|33.3|42.6|7.7|31.2|0.42|Козинаки кунжутные|Sesame brittle|Sezamová tyčinka|piece:20|
+537|sweets||g|486|7.6|19|68.7|2.5|51.3|1.11|Козинаки арахисовые|Peanut brittle|Arašidový grilias|piece:20|
+538|sweets||g|491|7.5|23.9|59.2|2.3|50.5|0.6|Шоколадный батончик с арахисом|Chocolate bar with peanuts|Čokoládová tyčinka s arašidmi|piece:50|
+539|sweets||g|471|10.1|19.8|59.1|5.3|28.6|0.74|Батончик из мюсли|Granola bar|Müsli tyčinka|piece:25|
+540|sweets||g|450|6.2|18.1|65.9|2.8|24.7|1.3|Печенье овсяное|Oatmeal cookies|Ovsené sušienky|piece:18|biscuits
+541|sweets||g|492|5.1|24.7|63.4|2|32.9|0.78|Печенье с шоколадом|Chocolate chip cookies|Sušienky s čokoládou|piece:12|
+542|sweets||g|467|6.1|18.8|68.1|0.8|20.2|0.71|Печенье сдобное|Butter cookies|Maslové sušienky|piece:8|
+543|sweets||g|514|5.4|26.2|62.5|1.3|21.7|0.88|Печенье песочное|Shortbread|Linecké sušienky|piece:8|
+544|sweets||g|416|5.6|9.8|74.7|2.2|19.9|1.39|Печенье имбирное|Ginger biscuits|Zázvorové sušienky|piece:7|
+545|sweets||g|363|10.6|9.1|58.7|1||0.37|Савоярди|Ladyfingers|Cukrárske piškóty|piece:11|
+546|sweets||g|502|3.8|23.2|69|1.6|43|0.26|Вафли с начинкой|Cream wafers|Plnené oblátky|piece:9|
+547|sweets||g|464|5.2|19.1|68.1|2.9|40.7|0.97|Печенье с кремовой начинкой|Cream sandwich cookies|Sušienky s krémom|piece:12|
+548|sweets||g|290|5.4|2.7|60.5|0.5|36.7|1.56|Бисквит|Sponge cake|Piškótová torta|slice:38|
+549|sweets||g|389|3.5|20.1|50.6|2.2|40|0.87|Торт шоколадный|Chocolate cake|Čokoládová torta|slice:100|
+550|sweets||g|353|5|14|53|0.6|33.4|0.94|Кекс|Pound cake|Trená bábovka|slice:40|
+551|sweets||g|324|2.9|9.1|57.9|3.7|27.4|0.25|Кекс с сухофруктами|Fruitcake|Ovocný koláč (biskupský chlebík)|slice:43|
+552|sweets||g|321|5.5|22.5|25.1|0.4|21.8|1.1|Чизкейк|Cheesecake|Cheesecake|slice:100|
+553|sweets||g|356|3.9|16.4|49.2|||0.82|Коврижка|Gingerbread cake|Perník|slice:70|
+554|sweets||g|334|4.4|18.5|36.5|0.9|22.1|0.66|Эклер|Eclair|Veterník|piece:90|
+555|sweets||g|421|6.1|22.7|45.8|2.1|22.8|0.79|Пончик глазированный|Glazed doughnut|Donut s polevou|piece:60|
+556|sweets||g|340|5.9|18.7|38.1|0.9|21.1|1.14|Берлинер с джемом|Jam doughnut|Šiška s džemom|piece:85|
+557|sweets||g|375|4.5|16.1|51.9|1.1|31.5|0.84|Маффин с черникой|Blueberry muffin|Čučoriedkový muffin|piece:110|
+558|sweets||g|405|4.8|16.3|61.8|2.1|36.6|0.72|Брауни|Brownie|Brownie|piece:56|
+559|sweets||g|237|1.9|11|32.4|1.6|15.7|0.5|Пирог яблочный|Apple pie|Jablkový koláč|slice:125|
+560|sweets||g|274|3.3|11.2|38.9|2.2|25.8|0.34|Штрудель яблочный|Apple strudel|Jablková štrúdľa|piece:70|
+561|sweets||g|372|6.2|16.4|48.5|2.4|31.7|0.76|Булочка с корицей|Cinnamon roll|Škoricový slimák|piece:60|
+562|sweets||g|374|8|21.9|36.2|1|7|1.04|Слойка с творогом|Cheese Danish|Tvarohový koláč z lístkového cesta|piece:70|
+563|sweets||g|60|1.2|0|14.2|0|13.5|0.19|Желе|Jelly dessert|Želé|serving:135|
+564|sweets||g|142|2.1|4.6|23|0|17.2|0.38|Пудинг шоколадный|Chocolate pudding|Čokoládový puding|serving:110|
+565|sweets||g|130|1.5|3.8|22.6|0|17|0.43|Пудинг ванильный|Vanilla pudding|Vanilkový puding|serving:110|
+566|sweets||g|144|1.1|2|29.1|1.3|24.3|0.12|Щербет|Sherbet|Šerbet|serving:75|
+567|sweets|~|g|326|0.8|0.1|79.8|0|75|0.1|Зефир|Zefir (fruit marshmallow)|Zefír|piece:35|
+568|sweets|~|g|366|5.9|4.7|75|1.5|40|0.5|Пряник|Gingerbread cookie|Medovník|piece:40|
+569|drinks||ml|1|0.1|0|0|0|0|0.01|Кофе чёрный|Black coffee|Čierna káva|cup:200|
+570|drinks||ml|9|0.1|0.2|1.7|0|0|0.04|Эспрессо|Espresso|Espresso|piece:30|
+571|drinks||ml|1|0|0|0.3|0|0|0.01|Чай чёрный|Black tea|Čierny čaj|cup:200|
+572|drinks||ml|1|0.2|0|0|0|0|0|Чай зелёный|Green tea|Zelený čaj|cup:200|
+573|drinks||ml|1|0|0|0.2|0|0|0|Чай травяной|Herbal tea|Bylinkový čaj|cup:200|
+574|drinks||ml|47|0.7|0.2|10.7|0.2|8.8|0|Сок апельсиновый свежевыжатый|Fresh orange juice|Čerstvá pomarančová šťava|glass:250|
+575|drinks||ml|51|0.7|0.1|11.7|0.3|8.7|0.01|Сок апельсиновый|Orange juice|Pomarančový džús|glass:250|
+576|drinks||ml|48|0.1|0.1|11.6|0.2|10.1|0.01|Сок яблочный|Apple juice|Jablkový džús|glass:250|
+577|drinks||ml|63|0.4|0.1|15.2|0.2|14.8|0.01|Сок виноградный|Grape juice|Hroznový džús|glass:250|
+578|drinks||ml|39|0.6|0.7|7.9|0.6|7.9|0.01|Сок грейпфрутовый|Grapefruit juice|Grapefruitový džús|glass:250|
+579|drinks||ml|55|0.4|0.1|13.2|0.2|10.4|0.01|Сок ананасовый|Pineapple juice|Ananásový džús|glass:250|
+580|drinks||ml|18|0.9|0.3|3.3|0.4|2.7|0.66|Сок томатный|Tomato juice|Paradajkový džús|glass:250|
+581|drinks||ml|42|1|0.2|8.9|0.8|4.1|0.17|Сок морковный|Carrot juice|Mrkvová šťava|glass:250|
+582|drinks||ml|22|0.4|0.2|6.6|0.3|2.5|0|Сок лимонный|Lemon juice|Citrónová šťava|tbsp:15 tsp:5|
+583|drinks||ml|56|0.2|0.3|13.6|0.1|13.2|0.02|Сок гранатовый|Pomegranate juice|Džús z granátového jablka|glass:250|
+584|drinks||ml|56|0|0.1|14.1|0|12.4|0.01|Морс клюквенный|Cranberry drink|Brusnicový nápoj|glass:250|
+585|drinks||ml|44|0|0.3|10.8|0|10.3|0.01|Кола|Cola|Kola|glass:250 can:330 bottle:500|кока пепси coca pepsi
+586|drinks||ml|2|0.1|0|0.3|0|0|0.02|Кола без сахара|Diet cola|Kola bez cukru|glass:250 can:330 bottle:500|кока пепси zero
+587|drinks||ml|43|0.1|0|10.8|0|10.8|0.03|Лимонад лимон-лайм|Lemon-lime soda|Citrónová limonáda|glass:250 can:330 bottle:500|
+588|drinks||ml|50|0|0|12.8|0||0.03|Лимонад апельсиновый|Orange soda|Pomarančová limonáda|glass:250 can:330 bottle:500|
+589|drinks||ml|35|0|0|9.2|0|9.2|0.03|Тоник|Tonic water|Tonik|glass:250|
+590|drinks||ml|35|0|0|9.1|0|9.1|0.02|Имбирный эль|Ginger ale|Zázvorová limonáda|glass:250 can:330|
+591|drinks||ml|46|0|0.2|11|0|9.7|0.01|Чай холодный с лимоном|Iced tea with lemon|Ľadový čaj s citrónom|glass:250 bottle:500|
+592|drinks||ml|45|0.5|0|10.6|0|10.6|0.1|Энергетик|Energy drink|Energetický nápoj|can:250|
+593|drinks||ml|85|3.3|3.5|9.8|0.8|9.8|0.15|Какао с молоком|Chocolate milk|Kakao s mliekom|cup:200 glass:250|cocoa
+594|drinks||ml|15|0.4|1|1.1|0.2|0.8|0.18|Напиток миндальный без сахара|Unsweetened almond drink|Mandľový nápoj bez cukru|glass:250|миндальное молоко almond milk
+595|drinks||ml|54|3.3|1.8|5.7|0.6|4|0.13|Напиток соевый|Soy drink|Sójový nápoj|glass:250|соевое молоко soy milk
+596|drinks||ml|47|0.3|1|8.9|0.3|5.3|0.1|Напиток рисовый|Rice drink|Ryžový nápoj|glass:250|рисовое молоко rice milk
+597|drinks||ml|197|2|21.3|2.8|||0.03|Кокосовое молоко|Coconut milk|Kokosové mlieko|tbsp:15 can:400|
+598|drinks||ml|19|0.7|0.2|2.6|1.1|2.6|0.26|Кокосовая вода|Coconut water|Kokosová voda|glass:250|
+599|drinks||ml|43|0.5|0|3.6|0|0|0.01|Пиво светлое|Beer|Pivo|glass:300 bottle:500|
+600|drinks||ml|29|0.2|0|1.6|0|0.1|0.01|Пиво лёгкое|Light beer|Ľahké pivo|bottle:500|
+601|drinks||ml|85|0.1|0|2.6|0|0.6|0.01|Вино красное сухое|Red wine|Červené víno|glass:150|
+602|drinks||ml|82|0.1|0|2.6|0|1|0.01|Вино белое сухое|White wine|Biele víno|glass:150|
+603|drinks||ml|163|0.2|0|14|0|7.9|0.02|Вино десертное|Dessert wine|Dezertné víno|glass:100|
+604|drinks||ml|219|0|0|0|0|0|0|Водка|Vodka|Vodka|shot:50|
+605|drinks||ml|238|0|0|0.1|0|0.1|0|Виски|Whisky|Whisky|shot:50|whiskey
+606|drinks||ml|219|0|0|0|0|0|0|Ром|Rum|Rum|shot:50|
+607|drinks||ml|250|0|0|0|0|0|0|Джин|Gin|Gin|shot:50|
+608|drinks||ml|380|0.1|0.3|52.9|0|43.3|0.02|Ликёр кофейный|Coffee liqueur|Kávový likér|shot:50|
+609|drinks|~|ml|27|0.2|0|5.2|0|5|0|Квас|Kvass|Kvas|glass:250 bottle:500|
+610|drinks|~|ml|45|0.1|0.1|11|0.2|10.5|0|Компот|Stewed fruit drink|Kompótová šťava|glass:250|
+611|drinks|~|ml|26|0.3|0.3|4.6|0|4.5|0|Чай с сахаром|Tea with sugar|Čaj s cukrom|cup:200|
+612|drinks|~|ml|40|2|2|3.5|0|3.5|0.1|Капучино|Cappuccino|Cappuccino|cup:200|
+613|drinks|~|ml|52|2.7|2.7|4.2|0|4.2|0.1|Латте|Caffè latte|Latte|cup:300|
+614|sauces||g|0|0|0|0|0|0|96.9|Соль|Salt|Soľ|tsp:6|
+615|sauces||g|101|1|0.1|27.1|0.3|21.3|2.27|Кетчуп|Ketchup|Kečup|tbsp:17|catsup
+616|sauces||g|60|3.7|3.3|1.8|4|0.9|2.76|Горчица|Mustard|Horčica|tsp:5 tbsp:15|
+617|sauces||g|53|8.1|0.6|4.1|0.8|0.4|13.73|Соевый соус|Soy sauce|Sójová omáčka|tbsp:16 tsp:5|
+618|sauces||g|82|4.3|0.5|14.8|4.1|12.2|0.15|Томатная паста|Tomato paste|Paradajkový pretlak|tbsp:16|
+619|sauces||g|38|1.7|0.2|7.1|1.9|4.8|0.07|Томатное пюре|Tomato purée|Paradajkové pyré|tbsp:16 glass:250|
+620|sauces||g|50|1.4|1.6|5.6|1.8|4.9|1.09|Соус томатный для пасты|Marinara sauce|Paradajková omáčka na cestoviny|tbsp:16 serving:125|
+621|sauces||g|172|0.8|0.6|39.9|0.9|33.2|2.57|Соус барбекю|Barbecue sauce|BBQ omáčka|tbsp:17|
+622|sauces||g|12|1.3|0.8|0.2|0.6|0.1|1.58|Соус острый перечный|Hot pepper sauce|Štipľavá omáčka|tsp:5|
+623|sauces||g|93|1.9|0.9|17|2.2|15.1|5.31|Соус шрирача|Sriracha sauce|Sriracha|tsp:6|
+624|sauces||g|29|1.5|0.2|4.7|1.9|4|1.78|Сальса|Salsa|Salsa|tbsp:16|
+625|sauces||g|418|9.8|37.6|8.3|1.8|6.3|1.51|Песто|Pesto|Pesto|tbsp:16|
+626|sauces||g|211|1|16.7|12.8|0.5|4.3|1.67|Соус тартар|Tartar sauce|Tatárska omáčka|tbsp:15|
+627|sauces||g|89|5.9|0|15.5|0.1|14.1|9.58|Соус терияки|Teriyaki sauce|Teriyaki omáčka|tbsp:18|
+628|sauces||g|35|5.1|0|3.6|0|3.6|19.63|Рыбный соус|Fish sauce|Rybacia omáčka|tbsp:18|
+629|sauces||g|51|1.4|0.3|10.6|0.3|0|6.83|Устричный соус|Oyster sauce|Ustricová omáčka|tbsp:18|
+630|sauces||g|77|0|0|19.2|0|10|3.25|Вустерский соус|Worcestershire sauce|Worčestrová omáčka|tsp:6|
+631|sauces||g|542|2.2|57.9|2.8|0.5|2.8|3.02|Соус цезарь|Caesar dressing|Dresing Caesar|tbsp:15|
+632|sauces||g|430|1.3|44.5|5.9|0|4.7|2.25|Соус ранч|Ranch dressing|Dresing ranch|tbsp:15|
+633|sauces||g|240|0.4|21.1|12.1|0|10.8|2.48|Заправка итальянская|Italian dressing|Taliansky dresing|tbsp:15|
+634|sauces||g|18|0|0|0|0|0|0.01|Уксус столовый|White vinegar|Ocot|tbsp:15|
+635|sauces||g|21|0|0|0.9|0|0.4|0.01|Уксус яблочный|Cider vinegar|Jablčný ocot|tbsp:15|
+636|sauces||g|88|0.5|0|17||15|0.06|Уксус бальзамический|Balsamic vinegar|Balzamikový ocot|tbsp:16|
+637|sauces||g|23|2.4|0.9|1.7|3.2|0.4|5.87|Каперсы|Capers|Kapary|tbsp:9|
+638|sauces||g|251|10.4|3.3|38.7|25.3|0.6|0.05|Перец чёрный молотый|Black pepper|Čierne korenie|tsp:2.3|
+639|sauces||g|282|14.1|12.9|19.1|34.9|10.3|0.17|Паприка молотая|Paprika powder|Mletá paprika|tsp:2.3|
+640|sauces||g|247|4|1.2|27.5|53.1|2.2|0.03|Корица молотая|Cinnamon|Škorica mletá|tsp:2.6|
+641|sauces||g|325|14.3|14|2.8|53.2|2.8|0.13|Карри|Curry powder|Karí korenie|tsp:2|
+642|sauces||g|312|9.7|3.3|44.4|22.7|3.2|0.07|Куркума|Turmeric|Kurkuma|tsp:3|
+643|sauces||g|331|16.6|0.7|63.7|9|2.4|0.15|Чеснок сушёный молотый|Garlic powder|Sušený cesnak|tsp:3|
+644|sauces||g|341|10.4|1|63.9|15.2|6.6|0.18|Лук сушёный молотый|Onion powder|Sušená cibuľa|tsp:2.4|
+645|sauces||g|313|7.6|8.4|48.7|26.3||0.06|Лавровый лист|Bay leaf|Bobkový list|leaf:0.2|
+646|sauces||g|265|9|4.3|26.4|42.5|4.1|0.06|Орегано сушёный|Dried oregano|Sušené oregano|tsp:1|
+647|sauces||g|375|17.8|22.3|33.7|10.5|2.3|0.42|Зира|Cumin|Rasca rímska|tsp:2|
+648|sauces||g|333|19.8|14.6|11.9|38|0.6|0.04|Тмин|Caraway seeds|Rasca|tsp:2|
+649|sauces||g|298|12.4|17.8|13.1|41.9||0.09|Кориандр|Coriander seeds|Koriandrové semienka|tsp:1.8|
+650|sauces||g|288|0.1|0.1|12.7|0|12.7|0.02|Ванильный экстракт|Vanilla extract|Vanilkový extrakt|tsp:4|
+651|sauces||ml|36|2.5|1.2|3.5|0|1.6|0.36|Бульон куриный|Chicken stock|Kurací vývar|bowl:300|
+652|sauces||ml|13|2|0.1|1.2|0|0.5|0.5|Бульон говяжий|Beef stock|Hovädzí vývar|bowl:300|
+653|sauces||g|198|12.8|6|20|5.4|6.2|9.32|Мисо-паста|Miso paste|Miso pasta|tbsp:17|
+654|dishes||g|24|1.2|0.8|2.5|0.5|0|0.84|Суп куриный с лапшой|Chicken noodle soup|Slepačia polievka s rezancami|bowl:300|
+655|dishes||g|32|0.7|0.2|7|0.5|4|0.47|Суп томатный|Tomato soup|Paradajková polievka|bowl:300|
+656|dishes||g|28|0.9|0.8|4.6|0.3|1.6|0.85|Суп овощной|Vegetable soup|Zeleninová polievka|bowl:300|
+657|dishes||g|65|2.4|3.6|5.5|0.3|2.8|0.89|Суп-крем грибной|Cream of mushroom soup|Hubová krémová polievka|bowl:300|
+658|dishes||g|34|1.8|1|4.3|0.4||0.64|Минестроне|Minestrone|Minestrone|bowl:300|
+659|dishes||g|75|4.1|1.7|10.2|0.9||1|Суп гороховый с ветчиной|Split pea soup with ham|Hrachová polievka so šunkou|bowl:300|
+660|dishes||g|56|3.7|1.1|8.2|||1.33|Суп чечевичный с ветчиной|Lentil soup with ham|Šošovicová polievka so šunkou|bowl:300|
+661|dishes||g|440|10.2|17.6|57.4|2.9|2|4.64|Лапша быстрого приготовления сухая|Instant noodles, dry|Instantné rezance suché|pack:80|
+662|dishes||g|266|11.4|9.7|31|2.3|3.6|1.5|Пицца с сыром|Cheese pizza|Syrová pizza|slice:107|
+663|dishes||g|282|11.7|11.9|29.7|2.3|3.3|1.71|Пицца пепперони|Pepperoni pizza|Pizza pepperoni|slice:111|
+664|dishes||g|297|16.5|12|29.8|1.7|4.9|0.83|Гамбургер|Hamburger|Hamburger|piece:90|
+665|dishes||g|308|16.5|14.7|26|2|4.9|1.29|Чизбургер|Cheeseburger|Cheeseburger|piece:100|
+666|dishes|~|g|255|10.5|14.5|20|1|4|1.9|Хот-дог|Hot dog|Hotdog|piece:98|
+667|dishes||g|312|3.4|14.7|37.6|3.8|0.3|0.53|Картофель фри из кафе|Fast-food French fries|Hranolčeky z rýchleho občerstvenia|serving:115|
+668|dishes||g|307|15.9|20.4|14|0.9|0.1|1.49|Куриные наггетсы|Chicken nuggets|Kuracie nugetky|piece:16|
+669|dishes||g|124|6.6|4.4|13|1.4|3|0.87|Лазанья с мясом|Meat lasagne|Lasagne s mäsom|serving:250|
+670|dishes||g|90|5.1|1|13.4|1.8|2.6|0.6|Спагетти с мясным соусом|Spaghetti with meat sauce|Špagety s mäsovou omáčkou|serving:300|
+671|dishes||g|82|3.4|2.5|11|0.5|0.5|0.76|Макароны с сыром|Macaroni and cheese|Cestoviny so syrom|serving:250|
+672|dishes||g|143|2.7|8.2|9.9|1.3||1.32|Салат картофельный|Potato salad|Zemiakový šalát|serving:200|
+673|dishes||g|159|0.9|11.8|10.5|1.9|9.5|0.55|Салат из капусты коул-слоу|Coleslaw|Šalát coleslaw|serving:120|
+674|dishes||g|268|6.1|14.8|24.5|3.3|1.8|1.91|Драники|Potato pancakes|Zemiakové placky|piece:50|
+675|dishes||g|532|6.4|34|50.7|3.1|0.3|1.32|Чипсы картофельные|Potato crisps|Zemiakové lupienky|handful:20 pack:80|potato chips
+676|dishes||g|472|7.1|20.7|62.4|5.4|0.8|0.82|Чипсы кукурузные|Tortilla chips|Kukuričné lupienky nachos|handful:20|
+677|dishes||g|384|10|2.9|77|3.4|2.2|3.1|Крендельки солёные|Salted pretzels|Slané praclíky|handful:25|
+678|dishes||g|567|5.5|36.5|53.7|0.8|3.6|2.32|Кукурузные палочки сырные|Cheese puffs|Syrové chrumky|handful:15|
+679|dishes||g|174|4.1|3|31.7|1.1|0.6|0.97|Рис жареный|Fried rice|Smažená ryža|serving:200|
+680|dishes||g|250|10.1|12.7|22.9|1|11.5|0.62|Курица в кисло-сладком соусе|Sweet and sour chicken|Kurča v sladkokyslej omáčke|serving:250|
+681|dishes||g|197|10.4|4.5|26.1|2.4|5.6|1.2|Спринг-роллы с курицей|Chicken egg rolls|Jarné rolky s kuracím mäsom|piece:80|
+682|dishes||g|99|4.4|5.5|7|0.9|1.8|0.97|Рагу говяжье|Beef stew|Hovädzí guláš so zeleninou|serving:250|
+683|dishes||g|107|5.8|3.5|9.8|3.3|1.9|1.12|Чили кон карне|Chilli con carne|Chilli con carne|serving:250|
+684|dishes|~|g|248|11|12|24|1.2|1.5|1.2|Пельмени|Pelmeni (meat dumplings)|Pelmene|piece:12 serving:200|
+685|dishes|~|g|160|5|3|28|2|2|0.8|Вареники с картофелем|Potato dumplings (vareniki, pirohy)|Zemiakové pirohy|piece:20 serving:200|
+686|dishes|~|g|200|12|7|22|0.8|8|0.4|Сырники|Syrniki (cheese pancakes)|Tvarohové placky|piece:60|
+687|dishes|~|g|190|6|7|26|1|4|0.8|Блины|Blini (thin pancakes)|Palacinky|piece:50|crepes блинчики
+688|dishes|~|g|49|2|2.2|5.5|1.2|2.8|0.8|Борщ с мясом|Borscht with meat|Boršč s mäsom|bowl:300|
+689|dishes|~|g|32|1.8|1.7|2.6|0.9|1.5|0.8|Щи|Cabbage soup|Kapustová polievka|bowl:300|
+690|dishes|~|g|60|4|3.5|3.2|0.6|1.8|1|Солянка|Solyanka (meat and pickle soup)|Soľanka|bowl:300|
+691|dishes|~|g|60|3|3.2|5|0.8|2.5|0.7|Окрошка|Okroshka (cold kvass soup)|Okroška|bowl:300|
+692|dishes|~|g|198|5.5|16.5|7.5|1.5|1.8|1|Салат оливье|Olivier salad|Šalát Olivier|serving:150 tbsp:25|
+693|dishes|~|g|76|1.6|4.6|7.2|2|3.5|0.9|Винегрет|Vinaigrette beet salad|Cviklový šalát vinegret|serving:150 tbsp:25|
+694|dishes|~|g|195|6.5|15.5|8|1.5|3|1.2|Селёдка под шубой|Herring under a fur coat|Sleď pod kožuchom|serving:150|
+695|dishes|~|g|180|8|10|14.5|0.8|1|0.7|Плов|Pilaf with meat|Plov s mäsom|serving:250|
+696|dishes|~|g|130|8|7.5|8|1.2|2.5|0.8|Голубцы|Stuffed cabbage rolls|Plnené kapustné listy|piece:150|
+697|dishes|~|g|220|14|14|9.5|0.6|1|1.2|Котлета домашняя|Homemade meat patty|Fašírka|piece:80|
+698|dishes|~|g|165|5.5|6|22|1.8|1|1|Брынзовые галушки|Bryndzové halušky|Bryndzové halušky|serving:300|
+699|dishes|~|g|225|7|1.2|46|2|1.5|0.9|Кнедлики|Steamed bread dumplings|Parená knedľa|slice:35|
+700|dishes|~|g|255|15|14|17|0.8|0.8|1.1|Шницель в панировке|Breaded schnitzel|Vyprážaný rezeň|piece:150|rezeň schnitzel
+701|dishes|~|g|310|14|21|17|0.7|1|1.6|Жареный сыр|Fried breaded cheese|Vyprážaný syr|piece:120|
+702|dishes|~|g|45|2.3|2.2|4.3|1.3|1.8|0.9|Капустница|Kapustnica (sauerkraut soup)|Kapustnica|bowl:300|
