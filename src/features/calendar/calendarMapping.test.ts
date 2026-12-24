@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EventInput } from "../../data/eventsRepository";
-import { colorsFor, movedEvent, rangeOf, toCalendarItem } from "./calendarMapping";
+import type { Task } from "../../data/tasksRepository";
+import { colorsFor, itemRef, movedEvent, rangeOf, toBlockItem, toCalendarItem, toDueItem } from "./calendarMapping";
 
 const TZ = "Europe/Bratislava";
 const categories = new Map([["c1", { id: "c1", name: "Work", color: "#3b82f6" }]]);
@@ -27,6 +28,18 @@ describe("calendar mapping", () => {
   it("uses the category color with readable text", () => {
     expect(colorsFor("c1", categories)).toEqual({ color: "#3b82f6", contrastColor: "#1c1712" });
     expect(colorsFor("missing", categories).color).toBe("var(--color-primary)");
+  });
+
+  it("tells time blocks and deadlines from events", () => {
+    const block = { id: "b1", taskId: "t1", title: "Report", done: false, projectId: "c1", start: timed.start, end: timed.end, timeZone: TZ };
+    const blockItem = toBlockItem(block, categories);
+    expect(blockItem).toMatchObject({ start: timed.start, allDay: false, color: "#3b82f6", extendedProps: { block } });
+    expect(itemRef(blockItem.id)).toEqual({ kind: "block", id: "b1" });
+
+    const due = toDueItem({ id: "t1", title: "Report", dueDate: "2026-12-24", completedAt: null, projectId: null } as Task & { dueDate: string }, categories);
+    expect(due).toMatchObject({ start: "2026-12-24", end: "2026-12-25", allDay: true, editable: false });
+    expect(itemRef(due.id)).toEqual({ kind: "due", id: "t1" });
+    expect(itemRef("e1")).toEqual({ kind: "event", id: "e1" });
   });
 
   it("turns the visible range into instants and inclusive dates", () => {

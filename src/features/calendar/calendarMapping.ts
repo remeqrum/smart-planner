@@ -2,6 +2,8 @@ import type { DayLabel } from "../../data/dayLabelsRepository";
 import { occurrenceKey } from "../../data/eventSeries";
 import type { EventInput, EventOccurrence, EventRange } from "../../data/eventsRepository";
 import type { ColorItem } from "../../data/colorListRepository";
+import type { Task } from "../../data/tasksRepository";
+import type { TaskBlock } from "../../data/timeBlocksRepository";
 import { addDays, addMinutesToInstant, dateOf, instantOf } from "../../lib/time";
 import { readableOn } from "../../theme/tokens";
 
@@ -16,6 +18,9 @@ export interface CalendarItem {
   color: string;
   contrastColor: string;
   display?: "background";
+  className?: string;
+  editable?: boolean;
+  extendedProps?: { block?: TaskBlock; dueTask?: { done: boolean } };
 }
 
 const DEFAULT_COLORS = {
@@ -41,12 +46,55 @@ export function toCalendarItem(e: EventOccurrence, categories: Map<string, Color
   };
 }
 
-const LABEL_PREFIX = "label:";
+// Everything that is not an event has a prefix in its calendar id.
+const PREFIXES = { label: "label:", block: "block:", due: "due:" } as const;
+
+/** What is behind a calendar item. */
+export function itemRef(itemId: string): { kind: "event" | keyof typeof PREFIXES; id: string } {
+  for (const kind of ["label", "block", "due"] as const) {
+    if (itemId.startsWith(PREFIXES[kind])) return { kind, id: itemId.slice(PREFIXES[kind].length) };
+  }
+  return { kind: "event", id: itemId };
+}
+
+const projectColor = (projectId: string | null, projects: Map<string, ColorItem>) =>
+  (projectId && projects.get(projectId)?.color) || "var(--color-primary)";
+
+/** Time planned for a task: tinted and hatched, so it does not look like an event. */
+export function toBlockItem(block: TaskBlock, projects: Map<string, ColorItem>): CalendarItem {
+  return {
+    id: PREFIXES.block + block.id,
+    title: block.title,
+    start: block.start,
+    end: block.end,
+    allDay: false,
+    color: projectColor(block.projectId, projects),
+    contrastColor: "var(--color-ink)",
+    className: "ui-fc-block",
+    extendedProps: { block },
+  };
+}
+
+/** A marker on the day a task is due. */
+export function toDueItem(task: Task & { dueDate: string }, projects: Map<string, ColorItem>): CalendarItem {
+  return {
+    id: PREFIXES.due + task.id,
+    title: task.title,
+    start: task.dueDate,
+    end: addDays(task.dueDate, 1),
+    allDay: true,
+    color: projectColor(task.projectId, projects),
+    contrastColor: "var(--color-ink)",
+    className: "ui-fc-due",
+    editable: false,
+    extendedProps: { dueTask: { done: task.completedAt !== null } },
+  };
+}
 
 /** Day labels are shown as background events. */
 export function toLabelItem(label: DayLabel): CalendarItem {
   return {
-    id: LABEL_PREFIX + label.id,
+    id: PREFIXES.label + label.id,
     title: label.name,
     start: label.startDate,
     end: addDays(label.endDate, 1),
@@ -56,9 +104,6 @@ export function toLabelItem(label: DayLabel): CalendarItem {
     display: "background",
   };
 }
-
-/** Id of the day label behind a calendar item, or null for an event. */
-export const labelIdOf = (itemId: string) => (itemId.startsWith(LABEL_PREFIX) ? itemId.slice(LABEL_PREFIX.length) : null);
 
 /** Range to load for the dates FullCalendar shows (end exclusive). */
 export function rangeOf(start: Date, end: Date, timeZone: string): EventRange {

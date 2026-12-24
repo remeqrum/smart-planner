@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import FullCalendar, { useCalendarController, type DateSelectInfo, type EventChangeInfo } from "@fullcalendar/react";
+import FullCalendar, { useCalendarController, type DateSelectInfo, type EventChangeInfo, type EventReceiveInfo } from "@fullcalendar/react";
 import classicTheme from "@fullcalendar/react/themes/classic";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import multiMonthPlugin from "@fullcalendar/react/multimonth";
@@ -8,7 +8,7 @@ import interactionPlugin from "@fullcalendar/react/interaction";
 import ruLocale from "@fullcalendar/react/locales/ru";
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
-import { ChevronLeft, ChevronRight, Plus, Tag } from "lucide-react";
+import { ChevronLeft, ChevronRight, ListChecks, Plus, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEditors } from "../../app/editors";
 import { Button, IconButton } from "../../components/ui/Button";
@@ -16,12 +16,18 @@ import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { dayLabelsRepository, type DayLabel } from "../../data/dayLabelsRepository";
 import { parseOccurrenceKey } from "../../data/eventSeries";
 import { eventsRepository, type EditScope, type EventEdit, type EventOccurrence, type EventRange } from "../../data/eventsRepository";
-import { useEventCategories, useQuery } from "../../data/useQuery";
+import { tasksRepository, type Task } from "../../data/tasksRepository";
+import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
+import { useEventCategories, useProjects, useQuery } from "../../data/useQuery";
 import { addDays, dateOf, instantOf, minutesBetween, addMinutesToInstant, systemTimeZone, todayDate } from "../../lib/time";
 import { useSettings } from "../../settings/SettingsProvider";
-import { labelIdOf, movedEvent, rangeOf, toCalendarItem, toLabelItem } from "./calendarMapping";
+import { DEFAULT_BLOCK_MINUTES } from "../tasks/blockForm";
+import { BlockDialog, type BlockTarget } from "./BlockDialog";
+import { BlockContent, DueContent } from "./CalendarItemContent";
+import { itemRef, movedEvent, rangeOf, toBlockItem, toCalendarItem, toDueItem, toLabelItem, type CalendarItem } from "./calendarMapping";
 import { DayLabelDialog } from "./DayLabelDialog";
 import { ScopeDialog } from "./ScopeDialog";
+import { TaskPanel } from "./TaskPanel";
 
 const VIEWS = [
   { id: "timeGridDay", key: "day", shortcut: "KeyD" },
@@ -42,6 +48,10 @@ let lastDate: Date | undefined;
 
 const NO_EVENTS: EventOccurrence[] = [];
 const NO_LABELS: DayLabel[] = [];
+const NO_BLOCKS: TaskBlock[] = [];
+const NO_TASKS: Task[] = [];
+
+const PANEL_KEY = "smart-planner.task-panel";
 
 /** A dragged occurrence of a recurring event, waiting for the user to say what the move applies to. */
 interface PendingMove {
@@ -76,6 +86,8 @@ export function CalendarPage() {
 
   const [pendingMove, setPendingMove] = useState<PendingMove | null>(null);
   const [labelDialog, setLabelDialog] = useState<{ label?: DayLabel; date: string } | null>(null);
+  const [blockDialog, setBlockDialog] = useState<BlockTarget | null>(null);
+  const [panelOpen, setPanelOpen] = useState(() => localStorage.getItem(PANEL_KEY) !== "closed");
   const rangeKey = range ? `${range.startInstant}/${range.endInstant}` : "";
 
   const events = useQuery(
@@ -91,10 +103,34 @@ export function CalendarPage() {
     rangeKey,
   );
 
+  const blocks = useQuery(
+    () => (range ? timeBlocksRepository.listInRange(range.startInstant, range.endInstant) : Promise.resolve(NO_BLOCKS)),
+    NO_BLOCKS,
+    ["timeBlocks", "tasks"],
+    rangeKey,
+  );
+  const tasks = useQuery(() => tasksRepository.list(), NO_TASKS, ["tasks", "projects"]);
+  const projects = useProjects();
+
   const items = useMemo(() => {
-    const byId = new Map(categories.map((c) => [c.id, c]));
-    return [...labels.map(toLabelItem), ...events.map((e) => toCalendarItem(e, byId))];
-  }, [events, labels, categories]);
+    const categoryMap = new Map(categories.map((c) => [c.id, c]));
+    const projectMap = new Map(projects.map((p) => [p.id, p]));
+    const isDue = (task: Task): task is Task & { dueDate: string } =>
+      range !== null && task.dueDate !== null && range.startDate <= task.dueDate && task.dueDate <= range.endDate;
+    return [
+      ...labels.map(toLabelItem),
+      ...events.map((e) => toCalendarItem(e, categoryMap)),
+      ...tasks.filter(isDue).map((task) => toDueItem(task, projectMap)),
+      // A year of blocks would hide everything else.
+      ...(view === "multiMonthYear" ? [] : blocks.map((b) => toBlockItem(b, projectMap))),
+    ];
+  }, [events, labels, categories, tasks, blocks, projects, range, view]);
+
+  const canPlan = view === "timeGridDay" || view === "timeGridWeek";
+  const togglePanel = () => {
+    localStorage.setItem(PANEL_KEY, panelOpen ? "closed" : "open");
+    setPanelOpen(!panelOpen);
+  };
 
   const changeView = (id: ViewId) => {
     // If today is on screen, keep it on screen in the new view (like most calendars do).
@@ -139,6 +175,13 @@ export function CalendarPage() {
   };
 
   const onChange = async (info: EventChangeInfo) => {
+    const ref = itemRef(info.event.id);
+    if (ref.kind === "block") {
+      const { start, end } = info.event;
+      if (!start) return info.revert();
+      const from = instantOf(start);
+      return timeBlocksRepository.move(ref.id, { start: from, end: end ? instantOf(end) : addMinutesToInstant(from, DEFAULT_BLOCK_MINUTES), timeZone });
+    }
     const { id, occurrenceDate } = parseOccurrenceKey(info.event.id);
     const original = await eventsRepository.get(id, occurrenceDate);
     if (!original) return info.revert();
@@ -149,6 +192,16 @@ export function CalendarPage() {
     setPendingMove({ id, occurrenceDate, edit, revert: info.revert });
   };
 
+  /** A task was dropped from the side panel. FullCalendar's own copy of it is replaced by a saved block. */
+  const onReceive = async (info: EventReceiveInfo) => {
+    const { start, extendedProps } = info.event;
+    const taskId = extendedProps.taskId as string | undefined;
+    info.revert();
+    if (!start || !taskId) return;
+    const from = instantOf(start);
+    await timeBlocksRepository.create({ taskId, start: from, end: addMinutesToInstant(from, DEFAULT_BLOCK_MINUTES), timeZone });
+  };
+
   const applyMove = async (scope: EditScope) => {
     if (!pendingMove) return;
     setPendingMove(null);
@@ -156,18 +209,24 @@ export function CalendarPage() {
   };
 
   const openItem = (itemId: string) => {
-    const labelId = labelIdOf(itemId);
-    if (labelId) {
-      const label = labels.find((l) => l.id === labelId);
+    const ref = itemRef(itemId);
+    if (ref.kind === "label") {
+      const label = labels.find((l) => l.id === ref.id);
       if (label) setLabelDialog({ label, date: label.startDate });
       return;
     }
+    if (ref.kind === "block") {
+      const block = blocks.find((b) => b.id === ref.id);
+      if (block) setBlockDialog({ block });
+      return;
+    }
+    if (ref.kind === "due") return editors.openTask(ref.id);
     const { id, occurrenceDate } = parseOccurrenceKey(itemId);
     editors.openEvent(id, occurrenceDate);
   };
 
-  // A new label starts on today when it is on screen, otherwise on the first day shown.
-  const newLabelDate = () => {
+  // A new label or block starts on today when it is on screen, otherwise on the first day shown.
+  const firstUsefulDate = () => {
     const today = todayDate(timeZone);
     const current = controller.view;
     if (!current) return today;
@@ -198,66 +257,99 @@ export function CalendarPage() {
           onChange={changeView}
           options={VIEWS.map((v) => ({ value: v.id, label: t(`calendar.views.${v.key}`) }))}
         />
-        <Button icon={Tag} title={t("dayLabels.add")} className="text-sm" onClick={() => setLabelDialog({ date: newLabelDate() })}>
-          {t("dayLabels.button")}
+        {canPlan && (
+          <Button
+            icon={ListChecks}
+            aria-pressed={panelOpen}
+            title={t("calendar.taskPanel")}
+            className={`px-3! text-sm ${panelOpen ? "bg-surface-alt!" : ""}`}
+            onClick={togglePanel}
+          >
+            <span className="max-2xl:sr-only">{t("nav.tasks")}</span>
+          </Button>
+        )}
+        <Button icon={Tag} title={t("dayLabels.add")} className="px-3! text-sm" onClick={() => setLabelDialog({ date: firstUsefulDate() })}>
+          <span className="max-2xl:sr-only">{t("dayLabels.button")}</span>
         </Button>
         <Button variant="primary" icon={Plus} title={t("calendar.newEvent")} className="text-sm" onClick={() => editors.newEvent()}>
           {t("calendar.event")}
         </Button>
       </header>
-      <div className="ui-card min-h-0 flex-1 overflow-hidden p-0">
-        <FullCalendar
-          controller={controller}
-          plugins={PLUGINS}
-          initialView={lastView}
-          initialDate={lastDate}
-          headerToolbar={false}
-          locale={settings.language === "ru" ? ruLocale : "en"}
-          firstDay={settings.weekStart}
-          height="100%"
-          borderless
-          nowIndicator
-          selectable
-          selectMirror
-          editable
-          dayMaxEvents
-          navLinks
-          navLinkDayClick={(date) => {
-            changeView("timeGridDay");
-            controller.gotoDate(date);
-          }}
-          multiMonthMaxColumns={3}
-          singleMonthMinWidth={260}
-          views={YEAR_OPTIONS}
-          backgroundEventContent={(info) =>
-            // No room for names in the year view: the color is enough there.
-            info.view.type === "multiMonthYear" ? null : (
-              <span data-label-item={info.event.id} className="pointer-events-auto block max-w-full cursor-pointer truncate px-1.5 py-0.5 text-xs font-bold text-ink hover:underline">
-                {info.event.title}
-              </span>
-            )
-          }
-          scrollTime="07:00:00"
-          slotHeaderFormat={timeFormat}
-          eventTimeFormat={timeFormat}
-          events={items}
-          datesSet={(info) => {
-            lastDate = info.view.currentStart;
-            setRange(rangeOf(info.start, info.end, timeZone));
-          }}
-          select={onSelect}
-          eventClick={(info) => openItem(info.event.id)}
-          eventDrop={onChange}
-          eventResize={onChange}
-        />
+      <div className="flex min-h-0 flex-1 gap-4">
+        <div className="ui-card min-w-0 flex-1 overflow-hidden p-0">
+          <FullCalendar
+            controller={controller}
+            plugins={PLUGINS}
+            initialView={lastView}
+            initialDate={lastDate}
+            headerToolbar={false}
+            locale={settings.language === "ru" ? ruLocale : "en"}
+            firstDay={settings.weekStart}
+            height="100%"
+            borderless
+            nowIndicator
+            selectable
+            selectMirror
+            editable
+            dayMaxEvents
+            navLinks
+            navLinkDayClick={(date) => {
+              changeView("timeGridDay");
+              controller.gotoDate(date);
+            }}
+            multiMonthMaxColumns={3}
+            singleMonthMinWidth={260}
+            views={YEAR_OPTIONS}
+            backgroundEventContent={(info) =>
+              // No room for names in the year view: the color is enough there.
+              info.view.type === "multiMonthYear" ? null : (
+                <span data-label-item={info.event.id} className="pointer-events-auto block max-w-full cursor-pointer truncate px-1.5 py-0.5 text-xs font-bold text-ink hover:underline">
+                  {info.event.title}
+                </span>
+              )
+            }
+            scrollTime="07:00:00"
+            slotHeaderFormat={timeFormat}
+            eventTimeFormat={timeFormat}
+            events={items}
+            datesSet={(info) => {
+              lastDate = info.view.currentStart;
+              setRange(rangeOf(info.start, info.end, timeZone));
+            }}
+            select={onSelect}
+            eventClick={(info) => {
+              // The checkbox of a time block works on its own.
+              if (!(info.jsEvent.target instanceof HTMLInputElement)) openItem(info.event.id);
+            }}
+            eventDrop={onChange}
+            eventResize={onChange}
+            eventReceive={onReceive}
+            // Time blocks need a time of day and are shorter than a day.
+            eventAllow={(span, event) => {
+              const isBlock = event?.extendedProps.taskId || event?.extendedProps.block;
+              return !isBlock || (!span.allDay && minutesBetween(instantOf(span.start), instantOf(span.end)) < 24 * 60);
+            }}
+            eventContent={(info) => {
+              const { block, dueTask } = info.event.extendedProps as NonNullable<CalendarItem["extendedProps"]>;
+              if (block) return <BlockContent block={block} timeText={info.timeText} short={info.isShort || !canPlan} />;
+              if (dueTask) return <DueContent title={info.event.title} done={dueTask.done} />;
+              return true;
+            }}
+          />
+        </div>
+        {canPlan && panelOpen && <TaskPanel tasks={tasks} projects={projects} onSchedule={(task) => setBlockDialog({ task, date: firstUsefulDate() })} />}
       </div>
-      {labelDialog && <DayLabelDialog
+      {blockDialog && <BlockDialog target={blockDialog} onClose={() => setBlockDialog(null)} />}
+      {labelDialog && (
+        <DayLabelDialog
           key={labelDialog.label?.id ?? "new"}
           label={labelDialog.label}
           date={labelDialog.date}
           visible={labels}
           onEdit={(label) => setLabelDialog({ label, date: label.startDate })}
-          onClose={() => setLabelDialog(null)} />}
+          onClose={() => setLabelDialog(null)}
+        />
+      )}
       {pendingMove && (
         <ScopeDialog
           action="edit"
