@@ -12,11 +12,14 @@ import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { Select, TextInput } from "../../components/ui/fields";
 import { projectsRepository, tagsRepository, type ColorItem, type ColorListRepository } from "../../data/colorListRepository";
 import { tasksRepository, type Priority, type Task } from "../../data/tasksRepository";
-import { useProjects, useQuery, useTags } from "../../data/useQuery";
+import { isDoneStatus } from "../../data/taskStatusesRepository";
+import { useProjects, useQuery, useTags, useTaskStatuses } from "../../data/useQuery";
 import { systemTimeZone } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
+import { TaskBoard } from "./TaskBoard";
 import { TaskRow } from "./TaskRow";
+import { useStatusName } from "./useStatusName";
 import {
   DEFAULT_FILTER,
   filterTasks,
@@ -30,6 +33,8 @@ import {
   type TaskFilter,
 } from "./taskFilters";
 
+type View = "list" | "board";
+const VIEWS: View[] = ["list", "board"];
 const STATUSES: StatusFilter[] = ["active", "completed", "all"];
 const DUE_FILTERS: DueFilter[] = ["any", "overdue", "today", "week", "none"];
 const GROUPINGS: Grouping[] = ["due", "project", "priority", "none"];
@@ -40,6 +45,7 @@ const NO_TASKS: Task[] = [];
 let lastFilter: TaskFilter = DEFAULT_FILTER;
 let lastGrouping: Grouping = "due";
 let lastSorting: Sorting = "due";
+let lastView: View = "list";
 
 type EditingList = { kind: "project" | "tag"; item?: ColorItem } | null;
 
@@ -51,6 +57,9 @@ export function TasksPage() {
   const tasks = useQuery(() => tasksRepository.list(), NO_TASKS, ["tasks", "projects", "tags"]);
   const projects = useProjects();
   const tags = useTags();
+  const statuses = useTaskStatuses();
+  const statusName = useStatusName();
+  const [view, setViewState] = useState(lastView);
   const [filter, setFilterState] = useState(lastFilter);
   const [grouping, setGroupingState] = useState(lastGrouping);
   const [sorting, setSortingState] = useState(lastSorting);
@@ -62,6 +71,7 @@ export function TasksPage() {
     lastFilter = { ...filter, ...patch };
     setFilterState(lastFilter);
   };
+  const setView = (v: View) => setViewState((lastView = v));
   const setGrouping = (g: Grouping) => setGroupingState((lastGrouping = g));
   const setSorting = (s: Sorting) => setSortingState((lastSorting = s));
 
@@ -72,14 +82,32 @@ export function TasksPage() {
   const scope: Scope = filter.scope.kind === "project" && !projectMap.has(filter.scope.id) ? { kind: "all" } : filter.scope;
   const tagId = filter.tagId && tagMap.has(filter.tagId) ? filter.tagId : null;
 
-  const groups = useMemo(() => {
-    const effective = { ...filter, scope, tagId };
-    const visible = sortTasks(filterTasks(tasks, effective, today), sorting, settings.language);
-    return groupTasks(visible, grouping, today, projects.map((p) => p.id));
+  const openStatuses = statuses.filter((s) => !isDoneStatus(s));
+  // Completed tasks are all in one column, so the column filter is only for open ones.
+  const statusId = filter.status !== "completed" && openStatuses.some((s) => s.id === filter.statusId) ? filter.statusId : null;
+
+  // The board shows every column, so there only the other filters apply.
+  const filtered = useMemo(() => {
+    const byView: Partial<TaskFilter> = view === "board" ? { status: "all", statusId: null } : { statusId };
+    return filterTasks(tasks, { ...filter, scope, tagId, ...byView }, today, statuses);
     // scope is derived from filter and projectMap, both listed.
-  }, [tasks, filter, projectMap, tagId, today, sorting, grouping, settings.language, projects]);
+  }, [tasks, filter, projectMap, tagId, today, view, statusId, statuses]);
+
+  const groups = useMemo(() => {
+    if (view === "board") return [];
+    return groupTasks(sortTasks(filtered, sorting, settings.language), grouping, today, projects.map((p) => p.id));
+  }, [view, filtered, sorting, grouping, today, settings.language, projects]);
 
   const activeCount = (match: (task: Task) => boolean) => tasks.filter((task) => task.completedAt === null && match(task)).length;
+
+  /** A new task gets the properties the list is filtered by. */
+  const newTask = (statusId?: string) =>
+    editors.newTask({
+      projectId: scope.kind === "project" ? scope.id : null,
+      tagIds: tagId ? [tagId] : [],
+      dueDate: filter.due === "today" ? today : undefined,
+      statusId,
+    });
 
   const quickAdd = async (e: FormEvent) => {
     e.preventDefault();
@@ -126,19 +154,12 @@ export function TasksPage() {
       <PageHeader
         title={t("nav.tasks")}
         actions={
-          <Button
-            variant="primary"
-            icon={Plus}
-            onClick={() =>
-              editors.newTask({
-                projectId: scope.kind === "project" ? scope.id : null,
-                tagIds: tagId ? [tagId] : [],
-                dueDate: filter.due === "today" ? today : undefined,
-              })
-            }
-          >
-            {t("tasks.newTask")}
-          </Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <SegmentedControl size="sm" label={t("tasks.view")} value={view} onChange={setView} options={VIEWS.map((v) => ({ value: v, label: t(`tasks.views.${v}`) }))} />
+            <Button variant="primary" icon={Plus} onClick={() => newTask()}>
+              {t("tasks.newTask")}
+            </Button>
+          </div>
         }
       />
       <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -177,7 +198,7 @@ export function TasksPage() {
           </ListSection>
         </nav>
 
-        <section aria-label={scopeTitle} className="ui-card grid gap-4 p-5">
+        <section aria-label={scopeTitle} className="ui-card grid grid-cols-1 gap-4 p-5">
           <form onSubmit={quickAdd} className="flex gap-2">
             <TextInput
               name="quick-task"
@@ -191,8 +212,17 @@ export function TasksPage() {
             </Button>
           </form>
 
-          <SegmentedControl label={t("tasks.status")} value={filter.status} onChange={(status) => setFilter({ status })} options={STATUSES.map((s) => ({ value: s, label: t(`tasks.statuses.${s}`) }))} />
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          {view === "list" && <SegmentedControl label={t("tasks.status")} value={filter.status} onChange={(status) => setFilter({ status })} options={STATUSES.map((s) => ({ value: s, label: t(`tasks.statuses.${s}`) }))} />}
+          <div className={`grid grid-cols-2 gap-3 ${view === "list" ? "xl:grid-cols-5" : ""}`}>
+            {view === "list" && (
+              <LabeledSelect
+                label={t("board.column")}
+                value={statusId ?? ""}
+                disabled={filter.status === "completed"}
+                onChange={(id) => setFilter({ statusId: id || null })}
+                options={[["", t("board.anyColumn")], ...openStatuses.map((s): [string, string] => [s.id, statusName(s)])]}
+              />
+            )}
             <LabeledSelect label={t("tasks.due")} value={filter.due} onChange={(due) => setFilter({ due: due as DueFilter })} options={DUE_FILTERS.map((d) => [d, t(`tasks.dueFilters.${d}`)])} />
             <LabeledSelect
               label={t("tasks.priority")}
@@ -200,11 +230,13 @@ export function TasksPage() {
               onChange={(p) => setFilter({ priority: p === "" ? null : (Number(p) as Priority) })}
               options={[["", t("tasks.anyPriority")], ...([3, 2, 1, 0] as const).map((p): [string, string] => [String(p), t(`tasks.priorities.${p}`)])]}
             />
-            <LabeledSelect label={t("tasks.groupBy")} value={grouping} onChange={(g) => setGrouping(g as Grouping)} options={GROUPINGS.map((g) => [g, t(`tasks.groupings.${g}`)])} />
-            <LabeledSelect label={t("tasks.sortBy")} value={sorting} onChange={(s) => setSorting(s as Sorting)} options={SORTINGS.map((s) => [s, t(`tasks.sortings.${s}`)])} />
+            {view === "list" && <LabeledSelect label={t("tasks.groupBy")} value={grouping} onChange={(g) => setGrouping(g as Grouping)} options={GROUPINGS.map((g) => [g, t(`tasks.groupings.${g}`)])} />}
+            {view === "list" && <LabeledSelect label={t("tasks.sortBy")} value={sorting} onChange={(s) => setSorting(s as Sorting)} options={SORTINGS.map((s) => [s, t(`tasks.sortings.${s}`)])} />}
           </div>
 
-          {groups.length === 0 ? (
+          {view === "board" ? (
+            <TaskBoard tasks={filtered} statuses={statuses} projects={projectMap} tags={tagMap} today={today} hideProject={scope.kind === "project"} onOpen={editors.openTask} onAdd={newTask} />
+          ) : groups.length === 0 ? (
             <EmptyState text={tasks.length === 0 ? t("tasks.emptyAll") : t("tasks.emptyFiltered")} />
           ) : (
             <div className="grid gap-4">
@@ -216,7 +248,7 @@ export function TasksPage() {
                       <span className="tabular-nums">{group.tasks.length}</span>
                     </h2>
                   )}
-                  <ul className="grid">
+                  <ul className="grid grid-cols-1">
                     {group.tasks.map((task) => (
                       <TaskRow key={task.id} task={task} today={today} projects={projectMap} tags={tagMap} onOpen={editors.openTask} hideProject={scope.kind === "project" || grouping === "project"} />
                     ))}
@@ -309,14 +341,14 @@ function ListSection({ title, addLabel, onAdd, children }: { title: string; addL
   );
 }
 
-function LabeledSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
+function LabeledSelect({ label, value, disabled, onChange, options }: { label: string; value: string; disabled?: boolean; onChange: (v: string) => void; options: [string, string][] }) {
   const id = useId();
   return (
     <div className="grid gap-1">
       <label htmlFor={id} className="text-xs font-bold text-ink-muted">
         {label}
       </label>
-      <Select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="w-full py-1.5 text-sm">
+      <Select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="w-full py-1.5 text-sm">
         {options.map(([v, text]) => (
           <option key={v} value={v}>
             {text}

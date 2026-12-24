@@ -1,19 +1,28 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Plus, Trash2, X } from "lucide-react";
+import { CalendarPlus, Plus, Trash2, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ColorItemPicker } from "../../components/ColorItemPicker";
 import { RecurrenceFields } from "../../components/RecurrenceFields";
+import { RichTextEditor } from "../../components/RichTextEditor";
 import { useToast } from "../../components/toast/ToastProvider";
 import { Button, IconButton } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
-import { Field, TextArea, TextInput } from "../../components/ui/fields";
+import { Field, Select, TextInput } from "../../components/ui/fields";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
+import { attachmentsRepository, type Attachment } from "../../data/attachmentsRepository";
 import { projectsRepository, tagsRepository } from "../../data/colorListRepository";
+import { isDoneStatus, statusIdOf } from "../../data/taskStatusesRepository";
 import { tasksRepository, type ChecklistItem, type Priority, type Task } from "../../data/tasksRepository";
-import { useProjects, useTags } from "../../data/useQuery";
+import { timeBlocksRepository, type TimeBlock } from "../../data/timeBlocksRepository";
+import { useProjects, useTags, useTaskStatuses } from "../../data/useQuery";
+import { saveAttachment } from "../../lib/desktop";
 import { buildRule, defaultRecurrence, moveRecurrence, occurrenceOnOrAfter } from "../../lib/recurrence";
 import { systemTimeZone } from "../../lib/time";
+import { AttachmentFields, type DraftAttachment } from "./AttachmentFields";
+import { BlockFields } from "./BlockFields";
+import { blockFormFrom, blockTimes, isValidBlock, newBlockForm, type BlockForm } from "./blockForm";
 import { useCompleteTask } from "./useCompleteTask";
+import { useStatusName } from "./useStatusName";
 import { formFromDraft, formFromTask, taskInputFromForm, type TaskDraft, type TaskForm } from "./taskForm";
 
 interface TaskDialogProps {
@@ -31,6 +40,15 @@ interface DraftItem {
   done: boolean;
 }
 
+/** A time block in the dialog: `id` is set for blocks already saved. */
+interface DraftBlock extends BlockForm {
+  key: string;
+  id?: string;
+}
+
+const attachmentDraft = (a: Attachment): DraftAttachment => ({ key: a.id, ...a });
+const blockDraft = (b: TimeBlock, timeZone: string): DraftBlock => ({ key: b.id, id: b.id, ...blockFormFrom(b, timeZone) });
+
 const PRIORITIES: readonly Priority[] = [0, 1, 2, 3];
 
 export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
@@ -38,22 +56,36 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
   const toast = useToast();
   const projects = useProjects();
   const tags = useTags();
+  const statuses = useTaskStatuses();
+  const statusName = useStatusName();
   const timeZone = systemTimeZone();
   const [form, setForm] = useState<TaskForm | null>(() => (taskId ? null : formFromDraft(draft)));
   const initial = useRef(form);
   const [items, setItems] = useState<DraftItem[]>([]);
   const savedItems = useRef<ChecklistItem[]>([]);
+  const [files, setFiles] = useState<DraftAttachment[]>([]);
+  const savedFiles = useRef(files);
+  const [fileError, setFileError] = useState("");
+  const [blocks, setBlocks] = useState<DraftBlock[]>([]);
+  const savedBlocks = useRef(blocks);
   const savedCompleted = useRef(false);
+  // Set once a new task is in the database, so saving again after an error does not add it twice.
+  const createdId = useRef<string | undefined>(undefined);
   const completeTask = useCompleteTask();
   const [original, setOriginal] = useState<Task | null>(null);
   const [ruleTouched, setRuleTouched] = useState(false);
   const [newItem, setNewItem] = useState("");
   const [showError, setShowError] = useState(false);
-  const ids = { title: useId(), description: useId(), due: useId(), error: useId(), newItem: useId() };
+  const ids = { title: useId(), status: useId(), due: useId(), error: useId(), newItem: useId() };
 
   useEffect(() => {
     if (!taskId) return;
-    Promise.all([tasksRepository.get(taskId), tasksRepository.listChecklist(taskId)]).then(([task, checklist]) => {
+    Promise.all([
+      tasksRepository.get(taskId),
+      tasksRepository.listChecklist(taskId),
+      attachmentsRepository.listForTask(taskId),
+      timeBlocksRepository.listForTask(taskId),
+    ]).then(([task, checklist, attachments, timeBlocks]) => {
       if (!task) return onClose();
       const loaded = formFromTask(task, timeZone);
       initial.current = loaded;
@@ -62,6 +94,10 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
       savedCompleted.current = loaded.completed;
       savedItems.current = checklist;
       setItems(checklist.map((c) => ({ key: c.id, id: c.id, title: c.title, done: c.done })));
+      savedFiles.current = attachments.map(attachmentDraft);
+      setFiles(savedFiles.current);
+      savedBlocks.current = timeBlocks.map((b) => blockDraft(b, timeZone));
+      setBlocks(savedBlocks.current);
     });
   }, [taskId, timeZone, onClose]);
 
@@ -84,7 +120,9 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
     setNewItem("");
   };
 
+  // New items and blocks get their id as soon as they are stored: saving again after an error must not add them twice.
   const saveChecklist = async (id: string, items: DraftItem[]) => {
+    let current = items;
     const keep = new Set(items.filter((i) => i.id).map((i) => i.id));
     for (const old of savedItems.current) {
       if (!keep.has(old.id)) await tasksRepository.removeChecklistItem(old.id);
@@ -96,6 +134,9 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
       }
       if (!item.id) {
         const created = await tasksRepository.addChecklistItem(id, item.title);
+        current = current.map((i) => (i.key === item.key ? { ...i, id: created.id } : i));
+        savedItems.current = [...savedItems.current, created];
+        setItems(current);
         if (item.done) await tasksRepository.updateChecklistItem(created.id, { done: true });
         continue;
       }
@@ -106,24 +147,65 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
     }
   };
 
+  const saveFiles = async (id: string) => {
+    setFileError("");
+    for (const old of savedFiles.current) {
+      if (!files.some((f) => f.id === old.id)) await attachmentsRepository.remove(old.id!);
+    }
+    let current = files;
+    for (const draft of files) {
+      if (!draft.file) continue;
+      try {
+        const stored = attachmentDraft(await attachmentsRepository.add(id, draft.file, saveAttachment));
+        current = current.map((f) => (f.key === draft.key ? stored : f));
+        savedFiles.current = [...savedFiles.current, stored];
+      } catch (err) {
+        setFileError(t("attachments.saveFailed", { name: draft.name }));
+        throw err;
+      } finally {
+        setFiles(current);
+      }
+    }
+  };
+
+  const saveBlocks = async (taskId: string) => {
+    let current = blocks;
+    for (const old of savedBlocks.current) {
+      if (!blocks.some((b) => b.id === old.id)) await timeBlocksRepository.remove(old.id!);
+    }
+    for (const block of blocks) {
+      const old = savedBlocks.current.find((b) => b.id === block.id);
+      if (!block.id) {
+        const stored = { ...block, id: await timeBlocksRepository.create({ taskId, ...blockTimes(block, timeZone) }) };
+        current = current.map((b) => (b.key === block.key ? stored : b));
+        savedBlocks.current = [...savedBlocks.current, stored];
+        setBlocks(current);
+      } else if (JSON.stringify(old) !== JSON.stringify(block)) await timeBlocksRepository.move(block.id, blockTimes(block, timeZone));
+    }
+  };
+
   const save = async () => {
     if (titleInvalid) {
       setShowError(true);
       document.getElementById(ids.title)?.focus();
       return;
     }
-    if (neverHappens) return setShowError(true);
+    if (neverHappens || !blocks.every(isValidBlock)) return setShowError(true);
     const input = taskInputFromForm(form, timeZone, original, ruleTouched);
-    let id = taskId;
+    let id = taskId ?? createdId.current;
     if (id) {
       await tasksRepository.update(id, input);
       await tasksRepository.setTags(id, form.tagIds);
     } else {
-      id = (await tasksRepository.create(input, form.tagIds)).id;
+      id = createdId.current = (await tasksRepository.create(input, form.tagIds)).id;
     }
+    await saveFiles(id);
     // A typed but not yet added checklist item is kept too.
-    const pending = newItem.trim() ? [{ key: "pending", title: newItem.trim(), done: false }] : [];
-    await saveChecklist(id, [...items, ...pending]);
+    const allItems = newItem.trim() ? [...items, { key: crypto.randomUUID(), title: newItem.trim(), done: false }] : items;
+    setItems(allItems);
+    setNewItem("");
+    await saveChecklist(id, allItems);
+    await saveBlocks(id);
     if (form.completed !== savedCompleted.current) await completeTask(id, form.completed);
     onClose();
   };
@@ -138,7 +220,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
   const showTitleError = showError && titleInvalid;
   const checklistKey = (list: { id?: string; title: string; done: boolean }[]) => JSON.stringify(list.map((i) => [i.id, i.title, i.done]));
   const dirty =
-    JSON.stringify(form) !== JSON.stringify(initial.current) || checklistKey(items) !== checklistKey(savedItems.current) || newItem.trim() !== "";
+    JSON.stringify(form) !== JSON.stringify(initial.current) || checklistKey(items) !== checklistKey(savedItems.current) || newItem.trim() !== "" || files !== savedFiles.current || blocks !== savedBlocks.current;
 
   return (
     <Dialog
@@ -176,12 +258,36 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
           />
         </Field>
 
-        {taskId && (
-          <label className="flex w-fit cursor-pointer items-center gap-2 font-bold">
-            <input type="checkbox" className="ui-checkbox" checked={form.completed} onChange={(e) => update({ completed: e.target.checked })} />
-            {t("tasks.completed")}
-          </label>
-        )}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex items-center gap-2">
+            <label htmlFor={ids.status} className="text-sm font-bold">
+              {t("board.column")}
+            </label>
+            <Select
+              id={ids.status}
+              className="py-1.5"
+              value={statusIdOf({ statusId: form.statusId, completedAt: form.completed ? "" : null }, statuses) ?? ""}
+              onChange={(e) => {
+                const status = statuses.find((s) => s.id === e.target.value);
+                if (status) update(isDoneStatus(status) ? { completed: true } : { completed: false, statusId: status.id });
+              }}
+            >
+              {statuses
+                .filter((s) => taskId || !isDoneStatus(s))
+                .map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {statusName(s)}
+                  </option>
+                ))}
+            </Select>
+          </div>
+          {taskId && (
+            <label className="flex w-fit cursor-pointer items-center gap-2 font-bold">
+              <input type="checkbox" className="ui-checkbox" checked={form.completed} onChange={(e) => update({ completed: e.target.checked })} />
+              {t("tasks.completed")}
+            </label>
+          )}
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("tasks.due")} htmlFor={ids.due}>
@@ -242,6 +348,11 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
           />
         </div>
 
+        <div className="grid grid-cols-1 gap-1.5">
+          <span className="text-sm font-bold">{t("common.description")}</span>
+          <RichTextEditor label={t("common.description")} value={form.description} placeholder={t("tasks.descriptionPlaceholder")} onChange={(description) => update({ description })} />
+        </div>
+
         <fieldset className="grid gap-2">
           <legend className="mb-1.5 text-sm font-bold">{t("tasks.checklist")}</legend>
           {items.map((item, index) => (
@@ -281,9 +392,30 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
           </div>
         </fieldset>
 
-        <Field label={t("common.description")} htmlFor={ids.description}>
-          <TextArea id={ids.description} name="description" value={form.description} onChange={(e) => update({ description: e.target.value })} />
-        </Field>
+        <fieldset className="grid grid-cols-1 gap-2">
+          <legend className="mb-1.5 text-sm font-bold">{t("blocks.title")}</legend>
+          {blocks.map((block) => (
+            <div key={block.key} className="flex items-start gap-2">
+              <BlockFields value={block} showError={showError} onChange={(value) => setBlocks(blocks.map((b) => (b.key === block.key ? { ...b, ...value } : b)))} />
+              <IconButton icon={X} label={t("blocks.remove")} onClick={() => setBlocks(blocks.filter((b) => b.key !== block.key))} />
+            </div>
+          ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm" icon={CalendarPlus} onClick={() => setBlocks([...blocks, { key: crypto.randomUUID(), ...newBlockForm(timeZone) }])}>
+              {t("blocks.add")}
+            </Button>
+            {blocks.length === 0 && <span className="text-sm text-ink-muted">{t("blocks.hint")}</span>}
+          </div>
+        </fieldset>
+
+        <div>
+          <AttachmentFields value={files} onChange={setFiles} />
+          {fileError && (
+            <p role="alert" className="mt-2 text-sm font-bold text-danger">
+              {fileError}
+            </p>
+          )}
+        </div>
       </div>
     </Dialog>
   );

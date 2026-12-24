@@ -15,10 +15,13 @@ const task = (patch: Partial<Task>): Task => ({
   timeZone: "Europe/Bratislava",
   rrule: null,
   completedAt: null,
+  statusId: null,
+  boardOrder: 0,
   createdAt: `2026-12-01T00:00:0${n % 10}Z`,
   tagIds: [],
   checklistTotal: 0,
   checklistDone: 0,
+  attachments: 0,
   ...patch,
 });
 

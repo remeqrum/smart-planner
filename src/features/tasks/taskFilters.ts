@@ -1,3 +1,4 @@
+import { statusIdOf, type TaskStatus } from "../../data/taskStatusesRepository";
 import type { Priority, Task } from "../../data/tasksRepository";
 import { addDays } from "../../lib/time";
 
@@ -11,15 +12,17 @@ export interface TaskFilter {
   scope: Scope;
   tagId: string | null;
   status: StatusFilter;
+  /** Board column, null for any. */
+  statusId: string | null;
   priority: Priority | null;
   due: DueFilter;
 }
 
-export const DEFAULT_FILTER: TaskFilter = { scope: { kind: "all" }, tagId: null, status: "active", priority: null, due: "any" };
+export const DEFAULT_FILTER: TaskFilter = { scope: { kind: "all" }, tagId: null, status: "active", statusId: null, priority: null, due: "any" };
 
 export const isOverdue = (task: Task, today: string) => task.completedAt === null && task.dueDate !== null && task.dueDate < today;
 
-export function filterTasks(tasks: Task[], f: TaskFilter, today: string): Task[] {
+export function filterTasks(tasks: Task[], f: TaskFilter, today: string, statuses: TaskStatus[] = []): Task[] {
   const weekEnd = addDays(today, 6);
   return tasks.filter((task) => {
     if (f.scope.kind === "inbox" && task.projectId !== null) return false;
@@ -27,6 +30,7 @@ export function filterTasks(tasks: Task[], f: TaskFilter, today: string): Task[]
     if (f.tagId && !task.tagIds.includes(f.tagId)) return false;
     if (f.status === "active" && task.completedAt !== null) return false;
     if (f.status === "completed" && task.completedAt === null) return false;
+    if (f.statusId !== null && statusIdOf(task, statuses) !== f.statusId) return false;
     if (f.priority !== null && task.priority !== f.priority) return false;
     switch (f.due) {
       case "overdue":

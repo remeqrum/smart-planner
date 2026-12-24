@@ -12,6 +12,8 @@ export interface TaskForm {
   /** HH:MM or "" for a date-only deadline. */
   dueTime: string;
   tagIds: string[];
+  /** Board column of an open task, null for the first one. */
+  statusId: string | null;
   completed: boolean;
   /** Used only when there is a due date. */
   recurrence: RecurrenceForm;
@@ -23,6 +25,7 @@ export interface TaskDraft {
   dueDate?: string;
   priority?: Priority;
   tagIds?: string[];
+  statusId?: string;
 }
 
 export function formFromDraft(draft: TaskDraft = {}): TaskForm {
@@ -34,6 +37,7 @@ export function formFromDraft(draft: TaskDraft = {}): TaskForm {
     dueDate: draft.dueDate ?? "",
     dueTime: "",
     tagIds: draft.tagIds ?? [],
+    statusId: draft.statusId ?? null,
     completed: false,
     recurrence: defaultRecurrence(draft.dueDate ?? todayDate()),
   };
@@ -49,6 +53,7 @@ export function formFromTask(task: Task, timeZone: string): TaskForm {
     dueDate: due?.date ?? task.dueDate ?? "",
     dueTime: due?.time ?? "",
     tagIds: task.tagIds,
+    statusId: task.statusId,
     completed: task.completedAt !== null,
     recurrence: formFromRule(task.rrule, due?.date ?? task.dueDate ?? todayDate(timeZone)),
   };
@@ -74,5 +79,6 @@ export function taskInputFromForm(f: TaskForm, timeZone: string, original: Task 
     dueAt: dueDate && f.dueTime ? toInstant(dueDate, f.dueTime, timeZone) : null,
     timeZone,
     rrule,
+    statusId: f.statusId,
   };
 }
