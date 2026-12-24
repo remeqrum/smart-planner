@@ -2,31 +2,24 @@
 <!-- Pictures of the installer: sidebar 164x314 at x=0, header 150x57 at x=200. images.ps1 turns them into bitmaps. -->
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: Nunito; src: url("../../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2"); font-weight: 200 1000; }
+  @font-face { font-family: Condensed; src: url("../../node_modules/@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2"); font-weight: 1 1000; }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 800px; height: 400px; background: #888; font-family: Nunito; position: relative; }
-  .side { position: absolute; left: 0; top: 0; width: 164px; height: 314px; overflow: hidden; background: #f59e0b; color: #292018; }
-  .side svg.logo { position: absolute; left: 18px; top: 20px; width: 52px; height: 52px; }
-  .name { position: absolute; left: 18px; top: 82px; font-size: 25px; line-height: 26px; font-weight: 800; letter-spacing: -0.2px; }
-  .page { position: absolute; left: 18px; top: 160px; width: 190px; height: 200px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 3px #292018; }
-  .page i { position: absolute; display: block; border-radius: 6px; }
-  .head { position: absolute; left: 200px; top: 0; width: 150px; height: 57px; background: #fff; color: #292018; }
-  .head svg { position: absolute; left: 12px; top: 11px; width: 35px; height: 35px; }
-  .head b { position: absolute; left: 55px; top: 11px; font-size: 16px; line-height: 17px; font-weight: 800; }
+  body { width: 800px; height: 400px; background: #888; font-family: Condensed; font-weight: 800; position: relative; color: #1c1c1c; }
+  .side { position: absolute; left: 0; top: 0; width: 164px; height: 314px; overflow: hidden; background: #efefef; }
+  .bar { height: 48px; padding-left: 16px; background: #1c1c1c; color: #fff; font-size: 26px; line-height: 48px; }
+  .day { position: absolute; left: 0; top: 48px; width: 164px; color: #c8161d; font-size: 176px; line-height: 150px; text-align: center; }
+  .month { position: absolute; left: 16px; top: 204px; width: 132px; padding-top: 5px; border-top: 3px solid #1c1c1c; display: grid; grid-template-columns: repeat(7, 1fr); font-size: 16px; line-height: 19px; text-align: center; }
+  .month .off { color: #c8161d; }
+  .head { position: absolute; left: 200px; top: 0; width: 150px; height: 57px; background: #fff; }
+  .head img { position: absolute; left: 12px; top: 10px; width: 37px; height: 37px; }
+  .head b { position: absolute; left: 58px; top: 10px; font-size: 21px; line-height: 18px; font-weight: 800; }
 </style>
 <body>
-<div class="side"></div>
-<div class="head"></div>
+<div class="side"><div class="bar">Smart Planner</div><div class="day">1</div><div class="month"></div></div>
+<div class="head"><img src="../icons/icon.svg" alt=""><b>Smart<br>Planner</b></div>
 <script>
-  // The app icon. On the amber sidebar its square would melt into the background, so the calendar stands alone there.
-  const calendar = `<rect x="208" y="256" width="608" height="568" rx="112" fill="#fff"/><path d="M320 256h384a112 112 0 0 1 112 112v56H208v-56a112 112 0 0 1 112-112z" fill="#292018"/><path d="M384 624l92 92 172-184" fill="none" stroke="#d97706" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const rings = `<path d="M368 188v124M656 188v124" stroke="#fff" stroke-width="72" stroke-linecap="round"/>`;
-  const full = `<rect x="40" y="40" width="944" height="944" rx="232" fill="#f59e0b"/>${calendar}${rings}`;
-  // A week of the planner: day dots on top, then blocks in the colors of the sections.
-  const C = { cal: "#2f80ff", task: "#7c5cf5", habit: "#14b86a", health: "#ff4d8d", today: "#ff7a1a", stats: "#00a9bd" };
-  const blocks = [[0, 34, 30, C.cal], [0, 92, 44, C.health], [1, 48, 46, C.task], [1, 100, 30, C.habit], [2, 34, 24, C.today], [2, 64, 58, C.cal], [3, 48, 36, C.stats], [3, 90, 60, C.task]];
-  const week = [0, 1, 2, 3].map((d) => `<i style="left:${14 + d * 38}px;top:14px;width:30px;height:8px;background:${d === 1 ? "#f59e0b" : "#eadfd2"};border-radius:4px"></i>`).join("")
-    + blocks.map(([d, y, h, c]) => `<i style="left:${14 + d * 38}px;top:${y}px;width:30px;height:${h}px;background:${c}"></i>`).join("");
-  document.querySelector(".side").innerHTML = `<svg class="logo" viewBox="152 152 720 720">${calendar}${rings}</svg><div class="name">Smart<br>Planner</div><div class="page">${week}</div>`;
-  document.querySelector(".head").innerHTML = `<svg viewBox="40 40 944 944">${full}</svg><b>Smart<br>Planner</b>`;
+  // January 2027 starts on a Friday. Days off are red, as in the app, and so is the first of January.
+  const start = 4;
+  document.querySelector(".month").innerHTML = "<i></i>".repeat(start)
+    + Array.from({ length: 31 }, (_, i) => `<span class="${i === 0 || (i + start) % 7 > 4 ? "off" : ""}">${i + 1}</span>`).join("");
 </script>
