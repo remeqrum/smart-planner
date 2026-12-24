@@ -1,3 +1,4 @@
+mod attachments;
 mod background;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
@@ -27,6 +28,12 @@ fn migrations() -> Vec<Migration> {
             sql: include_str!("../migrations/0003_full_calendar.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 4,
+            description: "boards, blocks, habits",
+            sql: include_str!("../migrations/0004_boards_blocks_habits.sql"),
+            kind: MigrationKind::Up,
+        },
     ]
 }
 
@@ -49,7 +56,11 @@ pub fn run() {
                 .add_migrations(DB_URL, migrations())
                 .build(),
         )
-        .invoke_handler(tauri::generate_handler![background::configure_background])
+        .invoke_handler(tauri::generate_handler![
+            attachments::open_attachment,
+            attachments::save_attachment,
+            background::configure_background,
+        ])
         .on_window_event(background::on_window_event)
         .setup(|app| {
             background::setup(app);

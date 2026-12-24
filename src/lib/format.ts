@@ -25,6 +25,18 @@ export function formatTime(date: Date, format: TimeFormat): string {
   return `${h12}:${min} ${suffix}`;
 }
 
+/** File size with a unit in the UI language, e.g. "1,2 MB". */
+export function formatFileSize(bytes: number, language: string): string {
+  const units = ["byte", "kilobyte", "megabyte", "gigabyte"] as const;
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1000 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return new Intl.NumberFormat(language, { style: "unit", unit: units[unit], unitDisplay: "short", maximumFractionDigits: value < 10 && unit > 0 ? 1 : 0 }).format(value);
+}
+
 /** Long weekday + day + month in the UI language, e.g. "среда, 3 декабря". */
 export function formatLongDay(date: Date, language: string): string {
   return new Intl.DateTimeFormat(language, {

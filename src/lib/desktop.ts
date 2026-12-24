@@ -28,6 +28,36 @@ export function onHiddenToTray(callback: () => void): () => void {
   return isDesktop ? onDesktopEvent("hidden-to-tray", callback) : () => undefined;
 }
 
+/** Opens a web, mail or phone link outside the app. */
+export async function openLink(url: string): Promise<void> {
+  if (!isDesktop) return void window.open(url, "_blank", "noopener");
+  await (await import("@tauri-apps/plugin-opener")).openUrl(url);
+}
+
+/** In a plain browser attached files are kept in memory until the page is reloaded. */
+const browserFiles = new Map<string, File>();
+
+/** Copies a file into the app data folder (src-tauri/src/attachments.rs). Returns the name it got there. */
+export async function saveAttachment(id: string, file: File): Promise<string> {
+  if (!isDesktop) {
+    browserFiles.set(id, file);
+    return file.name;
+  }
+  return invoke<string>("save_attachment", new Uint8Array(await file.arrayBuffer()), {
+    headers: { "x-id": id, "x-name": encodeURIComponent(file.name) },
+  });
+}
+
+/** Opens a stored file in its default app. Throws when the file is not there. */
+export async function openAttachment(id: string, name: string): Promise<void> {
+  if (isDesktop) return invoke("open_attachment", { id, name });
+  const file = browserFiles.get(id);
+  if (!file) throw new Error("the file is missing");
+  const url = URL.createObjectURL(file);
+  window.open(url, "_blank");
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 function onDesktopEvent(name: string, callback: () => void): () => void {
   const unlisten = listen(name, callback);
   return () => void unlisten.then((stop) => stop());

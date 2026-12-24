@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useDataVersion, type ChangeTopic } from "./changes";
 import { dayLabelTypesRepository } from "./dayLabelsRepository";
+import { habitsRepository, type Habit, type HabitLogs } from "./habitsRepository";
+import { taskStatusesRepository, type TaskStatus } from "./taskStatusesRepository";
 import { eventCategoriesRepository, projectsRepository, tagsRepository, type ColorItem } from "./colorListRepository";
 
 /**
@@ -29,3 +31,14 @@ export const useEventCategories = () => useQuery(() => eventCategoriesRepository
 export const useDayLabelTypes = () => useQuery(() => dayLabelTypesRepository.list(), NONE, ["dayLabels"]);
 export const useProjects = () => useQuery(() => projectsRepository.list(), NONE, ["projects"]);
 export const useTags = () => useQuery(() => tagsRepository.list(), NONE, ["tags"]);
+
+const NO_STATUSES: TaskStatus[] = [];
+export const useTaskStatuses = () => useQuery(() => taskStatusesRepository.list(), NO_STATUSES, ["taskStatuses"]);
+
+const NO_HABITS: { habits: Habit[]; logs: HabitLogs } = { habits: [], logs: new Map() };
+const loadHabits = async () => {
+  const [habits, logs] = await Promise.all([habitsRepository.list(), habitsRepository.listLogs()]);
+  return { habits, logs };
+};
+/** Habits with the dates they were done on. */
+export const useHabits = () => useQuery(loadHabits, NO_HABITS, ["habits"]);
