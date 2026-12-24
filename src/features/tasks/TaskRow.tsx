@@ -5,7 +5,7 @@ import { useToast } from "../../components/toast/ToastProvider";
 import { IconButton } from "../../components/ui/Button";
 import type { ColorItem } from "../../data/colorListRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
-import { PriorityFlag, TaskMeta } from "./TaskMeta";
+import { PlainTaskMeta, PriorityFlag, TaskMeta } from "./TaskMeta";
 import { useCompleteTask } from "./useCompleteTask";
 
 interface TaskRowProps {
@@ -16,9 +16,11 @@ interface TaskRowProps {
   onOpen: (id: string) => void;
   /** Hide the project chip when the list is already one project. */
   hideProject?: boolean;
+  /** A ruled line with the details in words, for the calendar sheet. */
+  plain?: boolean;
 }
 
-export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOpen, hideProject = false }: TaskRowProps) {
+export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOpen, hideProject = false, plain = false }: TaskRowProps) {
   const { t } = useTranslation();
   const toast = useToast();
   const completeTask = useCompleteTask();
@@ -30,7 +32,7 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
   };
 
   return (
-    <li className="group flex items-start gap-3 rounded-control px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
+    <li className={`group flex items-start gap-3 py-2.5 ${plain ? "ui-sheet-row" : "rounded-control px-3 transition-[background-color] duration-150 ease-out hover:bg-surface-alt"}`}>
       <input
         type="checkbox"
         className="ui-checkbox mt-0.5"
@@ -42,11 +44,15 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
         <button
           type="button"
           onClick={() => onOpen(task.id)}
-          className={`block max-w-full cursor-pointer truncate text-left font-medium ${done ? "text-ink-muted line-through" : ""}`}
+          className={`block max-w-full cursor-pointer truncate text-left ${plain ? "text-base/[21px] font-semibold underline-offset-3 hover:underline" : "font-medium"} ${done ? "text-ink-muted line-through" : ""}`}
         >
           {task.title}
         </button>
-        <TaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} />
+        {plain ? (
+          <PlainTaskMeta task={task} today={today} projects={projects} tags={tags} />
+        ) : (
+          <TaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} />
+        )}
       </div>
       <IconButton
         icon={Trash2}
@@ -57,7 +63,7 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
       />
       {/* As wide as an icon button, so flags stand in line with the one in the card header. */}
       <span className="grid w-7.5 shrink-0 justify-items-center">
-        <PriorityFlag priority={task.priority} />
+        <PriorityFlag priority={task.priority} plain={plain} />
       </span>
     </li>
   );

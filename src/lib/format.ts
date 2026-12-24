@@ -51,6 +51,13 @@ export function formatLongDay(date: Date, language: string): string {
   }).format(date);
 }
 
+/** Day and month in words, with the year only when it is not the current one, e.g. "22 декабря". */
+export function formatDayMonth(date: string, today: string, language: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const year = date.slice(0, 4) === today.slice(0, 4) ? undefined : "numeric";
+  return new Intl.DateTimeFormat(language, { day: "numeric", month: "long", year }).format(new Date(y, m - 1, d));
+}
+
 /** Formats a YYYY-MM-DD string with the user's date format. */
 export function formatDateString(date: string, format: DateFormat): string {
   const [y, m, d] = date.split("-");

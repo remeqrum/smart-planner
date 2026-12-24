@@ -8,15 +8,23 @@ import { useSettings } from "../../settings/SettingsProvider";
 
 const NOTHING_DONE: ReadonlySet<string> = new Set();
 
-/** Habits to do today, with their streaks. */
-export function TodayHabits({ today }: { today: string }) {
+/** Habits planned for today, and the text for when there are none. */
+export function useTodayHabits(today: string) {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const { habits, logs } = useHabits();
   const doneOf = (habit: Habit) => logs.get(habit.id) ?? NOTHING_DONE;
   const due = habits.filter((h) => isDueToday(h, doneOf(h), today, settings.weekStart));
+  return { due, doneOf, emptyText: t(habits.length === 0 ? "today.habitsEmpty" : "today.habitsNone") };
+}
 
-  if (due.length === 0) return <EmptyState text={t(habits.length === 0 ? "today.habitsEmpty" : "today.habitsNone")} />;
+/** Habits to do today, with their streaks. */
+export function TodayHabits({ today }: { today: string }) {
+  const { t } = useTranslation();
+  const { settings } = useSettings();
+  const { due, doneOf, emptyText } = useTodayHabits(today);
+
+  if (due.length === 0) return <EmptyState text={emptyText} />;
   return (
     <ul className="-mx-3 grid grid-cols-1">
       {due.map((habit) => {

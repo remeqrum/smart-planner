@@ -17,7 +17,7 @@ import { useNutritionText } from "./useNutritionText";
 const WATER_COLOR = "var(--color-chart-events)";
 
 /** One click adds a glass. */
-export function WaterButtons({ date }: { date: string }) {
+export function WaterButtons({ date, plain = false }: { date: string; plain?: boolean }) {
   const { t } = useTranslation();
   const text = useNutritionText();
   const toast = useToast();
@@ -28,7 +28,7 @@ export function WaterButtons({ date }: { date: string }) {
     toast.show({ message: t("nutrition.waterAdded", { amount: text.amount(amount, "ml") }), actionLabel: t("common.undo"), onAction: () => foodLogRepository.removeWater(entry.id) });
   };
   return waterAmounts.map((amount, i) => (
-    <Button key={i} size="sm" icon={Droplet} aria-label={t("nutrition.addWater", { amount: text.amount(amount, "ml") })} onClick={() => add(amount)}>
+    <Button key={i} size="sm" icon={plain ? undefined : Droplet} aria-label={t("nutrition.addWater", { amount: text.amount(amount, "ml") })} onClick={() => add(amount)}>
       {`+${text.amount(amount, "ml")}`}
     </Button>
   ));

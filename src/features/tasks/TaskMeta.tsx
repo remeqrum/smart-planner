@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ColorDot } from "../../components/ui/ColorSwatches";
 import type { ColorItem } from "../../data/colorListRepository";
 import type { Priority, Task } from "../../data/tasksRepository";
-import { formatDateString, formatInstantTime, relativeDayKey } from "../../lib/format";
+import { formatDateString, formatDayMonth, formatInstantTime, relativeDayKey } from "../../lib/format";
 import { addDays } from "../../lib/time";
 import { useSettings } from "../../settings/SettingsProvider";
 import { isOverdue } from "./taskFilters";
@@ -12,6 +12,14 @@ export const PRIORITY_COLORS: Record<Priority, string> = {
   0: "var(--color-ink-muted)",
   1: "var(--color-info)",
   2: "var(--color-section-today)",
+  3: "var(--color-danger)",
+};
+
+/** On the calendar sheet red means only what is late or urgent. */
+const PLAIN_PRIORITY_COLORS: Record<Priority, string> = {
+  0: "var(--color-ink-muted)",
+  1: "var(--color-ink-muted)",
+  2: "var(--color-ink)",
   3: "var(--color-danger)",
 };
 
@@ -86,10 +94,34 @@ export function TaskMeta({ task, today, projects, tags, hideProject = false }: T
   );
 }
 
-export function PriorityFlag({ priority }: { priority: Priority }) {
+/** The same details as one line of words. The date is left out for today, the group already says it. */
+export function PlainTaskMeta({ task, today, projects, tags }: Omit<TaskMetaProps, "hideProject">) {
+  const { t } = useTranslation();
+  const { settings } = useSettings();
+  const time = task.dueAt ? formatInstantTime(task.dueAt, settings.timeFormat) : "";
+  const late = task.dueDate !== null && task.dueDate < today;
+  const due = late ? [formatDayMonth(task.dueDate!, today, settings.language), time].filter(Boolean).join(", ") : time && t("today.until", { time });
+  const rest = [
+    task.projectId && projects.get(task.projectId)?.name,
+    ...task.tagIds.map((id) => tags.get(id)?.name),
+    task.rrule && t("tasks.repeats"),
+    task.checklistTotal > 0 && t("tasks.checklistProgress", { done: task.checklistDone, total: task.checklistTotal }),
+    task.attachments > 0 && `${t("attachments.title")}: ${task.attachments}`,
+  ].filter(Boolean);
+  if (!due && rest.length === 0) return null;
+  return (
+    <p className="text-sm text-ink-muted">
+      {due && <span className={isOverdue(task, today) ? "font-semibold text-danger" : ""}>{due}</span>}
+      {due && rest.length > 0 && ", "}
+      {rest.join(", ")}
+    </p>
+  );
+}
+
+export function PriorityFlag({ priority, plain = false }: { priority: Priority; plain?: boolean }) {
   const { t } = useTranslation();
   if (priority === 0) return null;
-  const color = PRIORITY_COLORS[priority];
+  const color = (plain ? PLAIN_PRIORITY_COLORS : PRIORITY_COLORS)[priority];
   return (
     <span className="mt-0.5 shrink-0" title={t(`tasks.priorities.${priority}`)}>
       <Flag size={16} strokeWidth={2.6} aria-hidden="true" style={{ color, fill: color }} />
