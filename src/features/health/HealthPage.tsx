@@ -1,8 +1,8 @@
 import { lazy, Suspense, useId, useState, type KeyboardEvent } from "react";
 import { Dumbbell, Ruler, Salad, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ComingSoon } from "../../components/ComingSoon";
 import { PageHeader } from "../../components/ui/PageHeader";
+import { NutritionTab } from "./nutrition/NutritionTab";
 import { WorkoutsTab } from "./workouts/WorkoutsTab";
 
 // It draws charts, so it is only loaded when it is opened.
@@ -56,7 +56,7 @@ export function HealthPage() {
       </div>
       <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${active}`}>
         {active === "workouts" && <WorkoutsTab />}
-        {active === "nutrition" && <ComingSoon description={t("sections.nutrition")} stage={6} color="var(--color-section-health)" />}
+        {active === "nutrition" && <NutritionTab />}
         {active === "body" && (
           <Suspense fallback={null}>
             <BodyTab />

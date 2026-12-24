@@ -20,6 +20,9 @@ export function useHealthText() {
     const unit = (quantity: Quantity) => t(`units.${units}.${quantity}`);
     const amount = (value: number, quantity: Quantity) => `${number.format(toShown(value, quantity, units))} ${unit(quantity)}`;
     const count = (n: number) => number.format(n);
+    const signed = new Intl.NumberFormat(language, { signDisplay: "exceptZero", maximumFractionDigits: 1 });
+    /** Change of the body weight, "-0.8 kg". */
+    const signedWeight = (kg: number) => `${signed.format(toShown(kg, "weight", units))} ${unit("weight")}`;
 
     /** Weight or band of a set, "" when there is neither. */
     const load = (v: SetValues, type: ExerciseType) =>
@@ -98,6 +101,6 @@ export function useHealthText() {
 
     const metric = (value: number, kind: Metric) => metricText(metricShown(value, kind), kind);
 
-    return { unit, amount, count, sets, plan, suggestion, metric, metricShown, metricText, units };
+    return { unit, amount, count, signedWeight, sets, plan, suggestion, metric, metricShown, metricText, units };
   }, [t, units, language]);
 }

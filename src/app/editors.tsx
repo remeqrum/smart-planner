@@ -2,13 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { usePlannedWorkouts } from "../data/useQuery";
 import { EventDialog } from "../features/calendar/EventDialog";
 import type { EventDraft } from "../features/calendar/eventForm";
+import { LogFoodDialog, type FoodLogDraft } from "../features/health/nutrition/LogFoodDialog";
 import { ExerciseDialog } from "../features/health/workouts/ExerciseDialog";
 import { PlanWorkoutDialog, type PlanDraft } from "../features/health/workouts/PlanWorkoutDialog";
 import { SessionDialog, type SessionTarget } from "../features/health/workouts/SessionDialog";
 import { TaskDialog } from "../features/tasks/TaskDialog";
 import type { TaskDraft } from "../features/tasks/taskForm";
 
-/** Opens the editors of events, tasks and workouts from any screen (calendar, tasks, today, search). */
+/** Opens the editors of events, tasks, workouts and food from any screen (calendar, tasks, today, search). */
 interface EditorsApi {
   newEvent(draft?: EventDraft): void;
   /** For a recurring event, `occurrenceDate` says which occurrence. The event of a workout opens the workout. */
@@ -22,6 +23,8 @@ interface EditorsApi {
   logWorkout(target: SessionTarget): void;
   openSession(id: string): void;
   openExercise(id: string): void;
+  /** Adds food to the log or changes an entry of it. */
+  logFood(draft?: FoodLogDraft): void;
 }
 
 type Editing =
@@ -30,6 +33,7 @@ type Editing =
   | { kind: "plan"; id?: string; draft?: PlanDraft }
   | { kind: "session"; target: SessionTarget }
   | { kind: "exercise"; id: string }
+  | { kind: "food"; draft: FoodLogDraft }
   | null;
 
 const EditorsContext = createContext<EditorsApi | null>(null);
@@ -64,6 +68,7 @@ export function EditorsProvider({ children }: { children: ReactNode }) {
       logWorkout: (target) => setEditing({ kind: "session", target }),
       openSession: (sessionId) => setEditing({ kind: "session", target: { sessionId } }),
       openExercise: (id) => setEditing({ kind: "exercise", id }),
+      logFood: (draft = {}) => setEditing({ kind: "food", draft }),
     };
   }, []);
 
@@ -74,6 +79,7 @@ export function EditorsProvider({ children }: { children: ReactNode }) {
       {editing?.kind === "task" && <TaskDialog key={editing.id ?? "new"} taskId={editing.id} draft={editing.draft} onClose={close} />}
       {editing?.kind === "plan" && <PlanWorkoutDialog key={editing.id ?? "new"} plannedId={editing.id} draft={editing.draft} onClose={close} />}
       {editing?.kind === "session" && <SessionDialog target={editing.target} onClose={close} />}
+      {editing?.kind === "food" && <LogFoodDialog draft={editing.draft} onClose={close} />}
       {editing?.kind === "exercise" && <ExerciseDialog exerciseId={editing.id} onClose={close} />}
     </EditorsContext.Provider>
   );

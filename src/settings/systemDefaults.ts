@@ -74,5 +74,6 @@ export function systemDefaults(locale: string = systemLocale()): AppSettings {
     progressionReps: 1,
     progressionPercent: 5,
     muscleIdleDays: 10,
+    waterAmounts: [200, 250, 500],
   };
 }

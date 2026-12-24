@@ -1,6 +1,10 @@
-/** Lowercases and folds ё to е so search ignores case and that letter. */
+/** Lowercases and drops accents (ё becomes е, č becomes c), so search does not depend on them. */
 export function normalizeForSearch(text: string): string {
-  return text.toLocaleLowerCase().replaceAll("ё", "е").trim();
+  return text
+    .toLocaleLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
 }
 
 /** True when every word of the query occurs in one of the texts. */

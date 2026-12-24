@@ -25,6 +25,8 @@ export interface AppSettings {
   progressionPercent: number;
   /** Days without training after which a muscle group is highlighted. */
   muscleIdleDays: number;
+  /** ml, what the three quick buttons add. */
+  waterAmounts: readonly number[];
 }
 
 export const LANGUAGES: readonly Language[] = ["ru", "en"];
@@ -38,6 +40,16 @@ function pick<T>(allowed: readonly T[], value: unknown, fallback: T): T {
 
 function inRange(value: unknown, min: number, max: number, fallback: number): number {
   return typeof value === "number" && value >= min && value <= max ? value : fallback;
+}
+
+/** ml */
+export const WATER_LIMITS = [10, 5000] as const;
+/** The quick buttons, always three of them. */
+export const WATER_BUTTONS = 3;
+
+function waterAmounts(value: unknown, fallback: readonly number[]): readonly number[] {
+  if (!Array.isArray(value) || value.length !== WATER_BUTTONS) return fallback;
+  return value.map((v, i) => inRange(v, ...WATER_LIMITS, fallback[i]));
 }
 
 /** Allowed values of the numbers, also for the fields in Settings. */
@@ -70,5 +82,6 @@ export function settingsFromStored(
     progressionReps: inRange(stored.progressionReps, ...NUMBER_LIMITS.progressionReps, defaults.progressionReps),
     progressionPercent: inRange(stored.progressionPercent, ...NUMBER_LIMITS.progressionPercent, defaults.progressionPercent),
     muscleIdleDays: inRange(stored.muscleIdleDays, ...NUMBER_LIMITS.muscleIdleDays, defaults.muscleIdleDays),
+    waterAmounts: waterAmounts(stored.waterAmounts, defaults.waterAmounts),
   };
 }
