@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createSqliteClient, type SqliteClient } from "../../dev/sqliteClient";
+import { NO_NUTRIENTS } from "../lib/nutrition";
 import { setsFromPlan } from "../lib/workoutLog";
 import { attachmentsRepository } from "./attachmentsRepository";
 import { BackupError, createBackup, parseBackup, restoreBackup, SCHEMA_VERSION, TABLES, type Backup } from "./backup";
@@ -9,10 +10,14 @@ import { projectsRepository, tagsRepository } from "./colorListRepository";
 import { setDbClient } from "./db";
 import { eventsRepository } from "./eventsRepository";
 import { exercisesRepository } from "./exercisesRepository";
+import { foodLogRepository } from "./foodLogRepository";
+import { foodsRepository } from "./foodsRepository";
 import { habitsRepository } from "./habitsRepository";
 import { PROGRAM_LIBRARY, programFromPreset } from "./programLibrary";
 import { programsRepository } from "./programsRepository";
 import { newId } from "./records";
+import { recipesRepository } from "./recipesRepository";
+import { targetsRepository } from "./targetsRepository";
 import { taskStatusesRepository } from "./taskStatusesRepository";
 import { tasksRepository, type TaskInput } from "./tasksRepository";
 import { timeBlocksRepository } from "./timeBlocksRepository";
@@ -53,6 +58,16 @@ async function fill() {
   await bodyRepository.saveMeasurements("2026-07-06", [{ type: "weight", value: 80.5 }]);
   await bodyRepository.addPhoto(new File(["photo"], "photo.webp"), { date: "2026-07-06", note: "" }, async (_, f) => f.name);
   const [photo] = await bodyRepository.listPhotos();
+  const foodId = newId();
+  await foodsRepository.save(foodId, { name: "Bar", group: "sweets", unit: "g", per100: { ...NO_NUTRIENTS, calories: 380 } }, [{ id: newId(), key: null, name: "Bar", amount: 50 }]);
+  await recipesRepository.save({ id: newId(), name: "Dish", note: "", servings: 2, cookedWeight: 400, ingredients: [{ id: newId(), foodId, amount: 300 }] });
+  const moment = { date: "2026-07-06", time: "09:00" };
+  await foodLogRepository.saveEntry({ ...NO_NUTRIENTS, ...moment, id: newId(), kind: "food", sourceId: foodId, name: "Bar", amount: 50, unit: "g", portionName: "Bar", portionAmount: 50, calories: 190 });
+  await foodLogRepository.saveWater({ ...moment, id: newId(), amount: 250 });
+  await foodLogRepository.saveActivityType({ id: newId(), name: "Fishing", met: 3 });
+  await foodLogRepository.saveActivity({ ...moment, id: newId(), typeId: "walking", minutes: 30, calories: 100, note: "" });
+  await targetsRepository.saveProfile({ sex: "male", birthDate: "1990-01-01", height: 180, activity: "light", goal: "maintain", pace: 0 });
+  await targetsRepository.saveTarget("2026-07-01", { ...NO_NUTRIENTS, calories: 2400, water: 2600 }, "profile");
   return { file, photo };
 }
 

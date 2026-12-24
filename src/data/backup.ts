@@ -4,7 +4,7 @@ import { nowUtc } from "./records";
 /** A full copy of the data as JSON, and putting it back. */
 
 /** Number of the last migration in src-tauri/migrations. */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 /** Every table, the ones that others refer to first. */
 export const TABLES = [
@@ -36,6 +36,16 @@ export const TABLES = [
   "measurement_types",
   "body_measurements",
   "progress_photos",
+  "foods",
+  "food_portions",
+  "recipes",
+  "recipe_ingredients",
+  "food_entries",
+  "water_entries",
+  "activity_types",
+  "activity_entries",
+  "nutrition_profile",
+  "nutrition_targets",
 ] as const;
 
 type Table = (typeof TABLES)[number];
