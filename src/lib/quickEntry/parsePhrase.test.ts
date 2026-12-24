@@ -17,6 +17,7 @@ function read(text: string, ctx = CTX): string {
 }
 
 const RU: [string, string][] = [
+  ["Стоматолог завтра в 15:00", "event | Стоматолог | 2026-07-09 15:00-16:00"],
   ["созвон с Игорем завтра в 15", "event | Созвон с Игорем | 2026-07-09 15:00-16:00"],
   ["оплатить квартиру каждое 5 число #дом !высокий", "task | Оплатить квартиру | 2026-08-05 | FREQ=MONTHLY;BYMONTHDAY=5 | #дом | !3"],
   ["отпуск с 20 по 27 июля", "event | Отпуск | 2026-07-20..2026-07-27"],
@@ -56,6 +57,8 @@ const RU: [string, string][] = [
 ];
 
 const EN: [string, string][] = [
+  // The examples shown on the last page of the installer (hooks.nsh)
+  ["Dentist tomorrow at 3 pm", "event | Dentist | 2026-07-09 15:00-16:00"],
   ["dentist next friday at 9:30", "event | Dentist | 2026-07-17 09:30-10:30"],
   ["call Igor tomorrow at 3pm", "event | Call Igor | 2026-07-09 15:00-16:00"],
   ["pay rent every 5th #home !high", "task | Pay rent | 2026-08-05 | FREQ=MONTHLY;BYMONTHDAY=5 | #home | !3"],
