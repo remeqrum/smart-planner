@@ -14,6 +14,7 @@ import { AppearanceCard } from "./AppearanceCard";
 import { BackgroundCard } from "./BackgroundCard";
 import { ColorListCard } from "./ColorListCard";
 import { DataCard } from "./DataCard";
+import { HealthCard } from "./HealthCard";
 
 const COLOR = "var(--color-section-settings)";
 
@@ -109,6 +110,8 @@ export function SettingsPage() {
           createTitle={t("dayLabels.newType")}
           deletedText={t("dayLabels.typeDeleted")}
         />
+
+        <HealthCard save={save} />
 
         <BackgroundCard save={save} onError={setError} />
 

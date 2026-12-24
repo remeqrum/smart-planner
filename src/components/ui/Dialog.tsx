@@ -12,11 +12,11 @@ interface DialogProps {
   /** There are unsaved changes: Esc, the close button and backdrop clicks ask before discarding them. */
   dirty?: boolean;
   footer?: ReactNode;
-  width?: "sm" | "md" | "lg";
+  width?: "sm" | "md" | "lg" | "xl";
   children: ReactNode;
 }
 
-const WIDTHS = { sm: "w-[min(420px,calc(100vw-2rem))]", md: "w-[min(560px,calc(100vw-2rem))]", lg: "w-[min(680px,calc(100vw-2rem))]" };
+const WIDTHS = { sm: "w-[min(420px,calc(100vw-2rem))]", md: "w-[min(560px,calc(100vw-2rem))]", lg: "w-[min(680px,calc(100vw-2rem))]", xl: "w-[min(860px,calc(100vw-2rem))]" };
 
 /**
  * Modal dialog on the native <dialog> element (focus trap, Esc and top layer for free).

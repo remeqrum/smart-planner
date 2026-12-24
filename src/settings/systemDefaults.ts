@@ -1,3 +1,4 @@
+import type { UnitSystem } from "../lib/units";
 import type { AppSettings, DateFormat, Language, TimeFormat, WeekStart } from "./model";
 
 /** Locale of the operating system, as reported by the webview. */
@@ -45,11 +46,20 @@ function dateFormat(locale: string): DateFormat {
   }
 }
 
+/** Pounds and miles are used in the United States, everywhere else the metric system is at least understood. */
+function unitSystem(locale: string): UnitSystem {
+  return /[-_]US\b/i.test(locale) ? "imperial" : "metric";
+}
+
+/** Kilograms to add next time, 5 lb or 2.5 kg: the smallest plates of a gym, one on each side. */
+export const WEIGHT_STEPS: Record<UnitSystem, number> = { metric: 2.5, imperial: 2.268 };
+
 /**
  * Defaults for a fresh install, derived from the system locale so the app
  * fits any user. Everything can be changed in Settings.
  */
 export function systemDefaults(locale: string = systemLocale()): AppSettings {
+  const units = unitSystem(locale);
   return {
     language: language(locale),
     weekStart: weekStart(locale),
@@ -59,5 +69,10 @@ export function systemDefaults(locale: string = systemLocale()): AppSettings {
     themePalette: "amber",
     colorMode: "system",
     closeToTray: true,
+    units,
+    progressionWeight: WEIGHT_STEPS[units],
+    progressionReps: 1,
+    progressionPercent: 5,
+    muscleIdleDays: 10,
   };
 }

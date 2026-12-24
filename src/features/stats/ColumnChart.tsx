@@ -1,5 +1,6 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipContentProps } from "recharts";
 import { useTranslation } from "react-i18next";
+import { ticksFromZero } from "./axis";
 
 export interface ChartSeries {
   key: string;
@@ -28,23 +29,13 @@ interface ColumnChartProps {
   minStep?: number;
 }
 
-const TICKS = 4;
-const AXIS_TEXT = { fill: "var(--color-ink-muted)", fontSize: 12 };
+export const AXIS_TEXT = { fill: "var(--color-ink-muted)", fontSize: 12 };
 
-/** Round marks for the axis: 1, 2 or 5 times a power of ten, in steps of `minStep`. */
-function axisTicks(max: number, minStep: number): number[] {
-  const rough = Math.max(max / minStep / TICKS, 1);
-  const power = 10 ** Math.floor(Math.log10(rough));
-  const step = [1, 2, 5, 10].map((n) => n * power).find((s) => s >= rough)! * minStep;
-  const count = Math.max(1, Math.ceil(max / step));
-  return Array.from({ length: count + 1 }, (_, i) => i * step);
-}
-
-/** Stacked columns over time, with a legend, a tooltip and the same numbers as a table. */
+/** Columns over time, stacked when there are several series, with a legend, a tooltip and the same numbers as a table. */
 export function ColumnChart({ label, series, rows, format, formatTick = String, minStep = 1 }: ColumnChartProps) {
   const { t } = useTranslation();
   const total = (row: ChartRow) => series.reduce((sum, s) => sum + row.values[s.key], 0);
-  const ticks = axisTicks(Math.max(...rows.map(total)), minStep);
+  const ticks = ticksFromZero(Math.max(...rows.map(total)), minStep);
 
   const tooltip = ({ active, payload }: TooltipContentProps) => {
     const row = payload[0]?.payload as ChartRow | undefined;
@@ -65,14 +56,16 @@ export function ColumnChart({ label, series, rows, format, formatTick = String, 
 
   return (
     <figure aria-label={label} className="grid grid-cols-1 gap-3">
-      <figcaption className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        {series.map((s) => (
-          <span key={s.key} className="flex items-center gap-2">
-            <Swatch color={s.color} />
-            {s.name}
-          </span>
-        ))}
-      </figcaption>
+      {series.length > 1 && (
+        <figcaption className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          {series.map((s) => (
+            <span key={s.key} className="flex items-center gap-2">
+              <Swatch color={s.color} />
+              {s.name}
+            </span>
+          ))}
+        </figcaption>
+      )}
       <div className="ui-chart h-60">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} title={label}>
@@ -99,7 +92,7 @@ export function ColumnChart({ label, series, rows, format, formatTick = String, 
                     {s.name}
                   </th>
                 ))}
-                <th className="py-1 pr-2 text-right">{t("stats.total")}</th>
+                {series.length > 1 && <th className="py-1 pr-2 text-right">{t("stats.total")}</th>}
               </tr>
             </thead>
             <tbody>
@@ -113,7 +106,7 @@ export function ColumnChart({ label, series, rows, format, formatTick = String, 
                       {format(row.values[s.key])}
                     </td>
                   ))}
-                  <td className="py-1 pr-2 text-right font-bold">{format(total(row))}</td>
+                  {series.length > 1 && <td className="py-1 pr-2 text-right font-bold">{format(total(row))}</td>}
                 </tr>
               ))}
             </tbody>

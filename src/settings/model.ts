@@ -1,4 +1,5 @@
 import { COLOR_MODES, PALETTE_IDS, THEME_STYLES, type ColorMode, type PaletteId, type ThemeStyleId } from "../theme/catalog";
+import { UNIT_SYSTEMS, type UnitSystem } from "../lib/units";
 import { systemDefaults } from "./systemDefaults";
 
 export type Language = "ru" | "en";
@@ -16,6 +17,14 @@ export interface AppSettings {
   colorMode: ColorMode;
   /** Closing the window keeps the app in the tray, so reminders still arrive. */
   closeToTray: boolean;
+  /** kg, km, cm or lb, mi, in. Values are always stored in metric units. */
+  units: UnitSystem;
+  /** What is added after a plan was completed: kilograms, repetitions, percent of time or distance. */
+  progressionWeight: number;
+  progressionReps: number;
+  progressionPercent: number;
+  /** Days without training after which a muscle group is highlighted. */
+  muscleIdleDays: number;
 }
 
 export const LANGUAGES: readonly Language[] = ["ru", "en"];
@@ -26,6 +35,18 @@ export const DATE_FORMATS: readonly DateFormat[] = ["DD.MM.YYYY", "YYYY-MM-DD", 
 function pick<T>(allowed: readonly T[], value: unknown, fallback: T): T {
   return allowed.includes(value as T) ? (value as T) : fallback;
 }
+
+function inRange(value: unknown, min: number, max: number, fallback: number): number {
+  return typeof value === "number" && value >= min && value <= max ? value : fallback;
+}
+
+/** Allowed values of the numbers, also for the fields in Settings. */
+export const NUMBER_LIMITS = {
+  progressionWeight: [0.1, 50],
+  progressionReps: [1, 20],
+  progressionPercent: [1, 50],
+  muscleIdleDays: [2, 60],
+} as const satisfies Partial<Record<keyof AppSettings, readonly [number, number]>>;
 
 /**
  * Builds settings from stored values. Anything missing or invalid falls back
@@ -44,5 +65,10 @@ export function settingsFromStored(
     themePalette: pick(PALETTE_IDS, stored.themePalette, defaults.themePalette),
     colorMode: pick(COLOR_MODES, stored.colorMode, defaults.colorMode),
     closeToTray: pick([true, false], stored.closeToTray, defaults.closeToTray),
+    units: pick(UNIT_SYSTEMS, stored.units, defaults.units),
+    progressionWeight: inRange(stored.progressionWeight, ...NUMBER_LIMITS.progressionWeight, defaults.progressionWeight),
+    progressionReps: inRange(stored.progressionReps, ...NUMBER_LIMITS.progressionReps, defaults.progressionReps),
+    progressionPercent: inRange(stored.progressionPercent, ...NUMBER_LIMITS.progressionPercent, defaults.progressionPercent),
+    muscleIdleDays: inRange(stored.muscleIdleDays, ...NUMBER_LIMITS.muscleIdleDays, defaults.muscleIdleDays),
   };
 }

@@ -1,8 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useDataVersion, type ChangeTopic } from "./changes";
 import { dayLabelTypesRepository } from "./dayLabelsRepository";
 import { habitsRepository, type Habit, type HabitLogs } from "./habitsRepository";
 import { taskStatusesRepository, type TaskStatus } from "./taskStatusesRepository";
+import { useSettings } from "../settings/SettingsProvider";
+import type { PlannedWorkout, Program, WorkoutSession, WorkoutTemplate } from "../lib/workouts";
+import { bodyRepository, type Measurement, type MeasurementType, type ProgressPhoto } from "./bodyRepository";
+import { exercisesRepository, type Exercise } from "./exercisesRepository";
+import { programsRepository } from "./programsRepository";
+import { workoutsRepository } from "./workoutsRepository";
 import { eventCategoriesRepository, projectsRepository, tagsRepository, type ColorItem } from "./colorListRepository";
 
 /**
@@ -42,3 +48,31 @@ const loadHabits = async () => {
 };
 /** Habits with the dates they were done on. */
 export const useHabits = () => useQuery(loadHabits, NO_HABITS, ["habits"]);
+
+const NO_EXERCISES: Exercise[] = [];
+/** All exercises in the language of the app, also hidden and deleted ones. */
+export function useExercises(): { list: Exercise[]; byId: Map<string, Exercise> } {
+  const { language } = useSettings().settings;
+  const list = useQuery(() => exercisesRepository.list(language), NO_EXERCISES, ["exercises"], language);
+  return useMemo(() => ({ list, byId: new Map(list.map((e) => [e.id, e])) }), [list]);
+}
+
+const NO_TEMPLATES: WorkoutTemplate[] = [];
+const NO_PROGRAMS: Program[] = [];
+const NO_PLANNED: PlannedWorkout[] = [];
+const NO_SESSIONS: WorkoutSession[] = [];
+export const useTemplates = () => useQuery(() => programsRepository.listTemplates(), NO_TEMPLATES, ["programs"]);
+export const usePrograms = () => useQuery(() => programsRepository.listPrograms(), NO_PROGRAMS, ["programs"]);
+export const usePlannedWorkouts = () => useQuery(() => workoutsRepository.listPlanned(), NO_PLANNED, ["workouts", "events"]);
+/** Logged workouts, the newest first. */
+export const useSessions = () => useQuery(() => workoutsRepository.listSessions(), NO_SESSIONS, ["workouts"]);
+
+const NO_MEASUREMENTS: Measurement[] = [];
+/** Body measurements, the oldest first. */
+export const useMeasurements = () => useQuery(() => bodyRepository.listMeasurements(), NO_MEASUREMENTS, ["body"]);
+
+const NO_TYPES: MeasurementType[] = [];
+const NO_PHOTOS: ProgressPhoto[] = [];
+export const useMeasurementTypes = () => useQuery(() => bodyRepository.listTypes(), NO_TYPES, ["body"]);
+/** Progress photos, the newest first. */
+export const usePhotos = () => useQuery(() => bodyRepository.listPhotos(), NO_PHOTOS, ["body"]);
