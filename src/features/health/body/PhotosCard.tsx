@@ -79,7 +79,7 @@ export function PhotosCard() {
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3">
             {photos.slice(0, limit).map((p) => (
               <li key={p.id}>
-                <button type="button" onClick={() => setOpen(p.id)} className="ui-task-chip grid w-full cursor-pointer gap-1 p-1.5 text-left">
+                <button type="button" onClick={() => setOpen(p.id)} className="ui-task-chip ui-photo grid w-full cursor-pointer gap-1 p-1.5 text-left">
                   <Photo photo={p} className="aspect-[3/4] w-full rounded-control bg-surface-alt object-cover!" />
                   <span className="px-1 text-sm font-semibold tabular-nums">{formatDateString(p.date, dateFormat)}</span>
                   {p.note && <span className="truncate px-1 text-xs text-ink-muted">{p.note}</span>}

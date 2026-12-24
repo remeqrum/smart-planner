@@ -62,7 +62,7 @@ export function BodyTab() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="ui-sections grid grid-cols-1 gap-5">
       <Card
         title={t("body.measurements")}
         icon={Ruler}
@@ -86,10 +86,10 @@ export function BodyTab() {
                     setChosen(id);
                     setLimit(PAGE);
                   }}
-                  className="ui-choice flex h-full w-full flex-col px-4 py-2.5 text-left"
+                  className="ui-choice ui-choice-figure flex h-full w-full flex-col px-4 py-2.5 text-left"
                 >
                   <span className="w-full truncate text-sm">{name}</span>
-                  <span className="text-lg font-extrabold tabular-nums">{last ? text.amount(last.value, quantityOf(id)) : "-"}</span>
+                  <span className="ui-number text-lg font-extrabold tabular-nums">{last ? text.amount(last.value, quantityOf(id)) : "-"}</span>
                   <span className="ui-choice-hint text-xs tabular-nums">{last ? [formatDateString(last.date, dateFormat), change(last, list.at(-2))].filter(Boolean).join(", ") : t("body.noValues")}</span>
                 </button>
               </li>
@@ -125,7 +125,7 @@ export function BodyTab() {
               formatTick={text.count}
             />
             <section>
-              <h3 className="mb-1 text-sm font-bold">{t("body.history")}</h3>
+              <h3 className="ui-subheading mb-1 text-sm font-bold">{t("body.history")}</h3>
               <ul className="grid max-w-md grid-cols-1 text-sm tabular-nums">
                 {values
                   .map((m, i) => ({ m, change: change(m, values[i - 1]) }))

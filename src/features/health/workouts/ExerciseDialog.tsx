@@ -97,7 +97,7 @@ export function ExerciseDialog({ exerciseId, onClose }: { exerciseId: string; on
           ))}
         </dl>
         <section>
-          <h3 className="mb-2 text-sm font-bold">{t("workouts.recentResults")}</h3>
+          <h3 className="ui-subheading mb-2 text-sm font-bold">{t("workouts.recentResults")}</h3>
           {recent.length === 0 ? (
             <EmptyState text={t("workouts.noResults")} />
           ) : (

@@ -28,7 +28,7 @@ const WINDOW = 7;
 /** Averages of a week, and the weight next to what was eaten. */
 export function AnalysisView() {
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="ui-sections grid grid-cols-1 gap-5">
       <SuggestionCard always />
       <WeekCard />
       <TrendCard />
@@ -75,7 +75,7 @@ function WeekCard() {
           </StatList>
           {average && (
             <section className="grid grid-cols-1 gap-3">
-              <h3 className="text-sm font-bold">{t("nutrition.averagesTitle")}</h3>
+              <h3 className="ui-subheading text-sm font-bold">{t("nutrition.averagesTitle")}</h3>
               <ProgressBar label={t("nutrition.calories")} value={average.calories} target={target ? target.calories + summary.burned : null} format={text.kcal} limit />
               <NutrientBars values={average} target={target ?? null} />
             </section>

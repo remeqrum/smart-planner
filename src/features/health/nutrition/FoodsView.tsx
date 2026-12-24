@@ -87,7 +87,7 @@ export function FoodsView() {
       {found.length === 0 ? (
         <EmptyState text={t(group === "own" && query.trim() === "" ? "nutrition.ownEmpty" : "nutrition.notFound")} />
       ) : (
-        <ul aria-label={t("nutrition.foods")} className="grid grid-cols-1 gap-2 lg:grid-cols-2 2xl:grid-cols-3">
+        <ul aria-label={t("nutrition.foods")} className="ui-rows grid grid-cols-1 gap-2 lg:grid-cols-2 2xl:grid-cols-3">
           {found.slice(0, limit).map((f) => (
             <li key={f.id}>
               <button type="button" onClick={() => setOpen(f.id)} className="ui-task-chip flex h-full w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left">

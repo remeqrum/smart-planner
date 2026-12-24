@@ -88,7 +88,7 @@ export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onC
     >
       <div className="grid grid-cols-1 gap-4">
         <div role="status" className="contents">
-          {ahead > 0 && scheduleChanged && <p className="rounded-control bg-surface-alt p-3 text-sm">{t("workouts.scheduleHint", { n: ahead })}</p>}
+          {ahead > 0 && scheduleChanged && <p className="ui-note rounded-control bg-surface-alt p-3 text-sm">{t("workouts.scheduleHint", { n: ahead })}</p>}
         </div>
         <div className="grid items-start gap-4 sm:grid-cols-[1fr_9rem_9rem]">
           <Field label={t("common.name")} htmlFor={ids.name} error={showErrors && noName ? t("common.nameRequired") : undefined} errorId={ids.error}>
@@ -118,7 +118,7 @@ export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onC
         </div>
 
         <section className="grid grid-cols-1 gap-2">
-          <h3 className="text-sm font-bold">{t("workouts.programWorkouts")}</h3>
+          <h3 className="ui-subheading text-sm font-bold">{t("workouts.programWorkouts")}</h3>
           {form.templates.length === 0 ? (
             <EmptyState text={t("workouts.programEmpty")} />
           ) : (
@@ -168,7 +168,7 @@ export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onC
 
         {form.templates.length > 0 && (
           <section className="grid grid-cols-1 gap-2">
-            <h3 className="text-sm font-bold">{t("workouts.schedule")}</h3>
+            <h3 className="ui-subheading text-sm font-bold">{t("workouts.schedule")}</h3>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[44rem] table-fixed text-sm">
                 <thead>

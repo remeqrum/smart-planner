@@ -115,7 +115,7 @@ export function TemplateDialog({ title, template, isNew = false, onSave, onDelet
         </Field>
 
         <section className="grid grid-cols-1 gap-2">
-          <h3 className="text-sm font-bold">{t("workouts.exercises")}</h3>
+          <h3 className="ui-subheading text-sm font-bold">{t("workouts.exercises")}</h3>
           {form.exercises.length === 0 ? (
             <EmptyState text={t("workouts.templateEmpty")} />
           ) : (

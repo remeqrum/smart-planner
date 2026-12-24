@@ -42,7 +42,7 @@ export function JournalView() {
   const day = (date: string) => (date === today ? t("common.today") : date === addDays(today, 1) ? t("common.tomorrow") : `${weekdayName(weekdayOf(date), settings.language)}, ${formatDateString(date, settings.dateFormat)}`);
 
   return (
-    <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
+    <div className="ui-sections grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
       <Card
         title={t("workouts.upcoming")}
         icon={ClipboardList}
@@ -56,7 +56,7 @@ export function JournalView() {
         {near.length === 0 ? (
           <EmptyState text={t("workouts.upcomingEmpty")} />
         ) : (
-          <ul className="-mx-3 grid grid-cols-1">
+          <ul className="ui-rows -mx-3 grid grid-cols-1">
             {near.map((w) => {
               const status = workoutStatus(w, today);
               return (
@@ -94,7 +94,7 @@ export function JournalView() {
           <EmptyState text={t("workouts.historyEmpty")} />
         ) : (
           <>
-            <ul className="-mx-3 grid grid-cols-1">
+            <ul className="ui-rows -mx-3 grid grid-cols-1">
               {sessions.slice(0, limit).map((s) => {
                 const volume = sessionVolume(s, byId);
                 const sets = s.exercises.reduce((n, e) => n + e.sets.filter((x) => x.done).length, 0);

@@ -37,7 +37,7 @@ export function RecipesView() {
       {found.length === 0 ? (
         <EmptyState text={t(recipes.length === 0 ? "nutrition.recipesEmpty" : "nutrition.notFound")} />
       ) : (
-        <ul aria-label={t("nutrition.recipes")} className="grid grid-cols-1 gap-2 lg:grid-cols-2">
+        <ul aria-label={t("nutrition.recipes")} className="ui-rows grid grid-cols-1 gap-2 lg:grid-cols-2">
           {found.map((r) => {
             const { perServing, servingWeight } = recipeValues(r, byId);
             return (

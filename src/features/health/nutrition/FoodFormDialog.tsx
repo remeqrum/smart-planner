@@ -108,7 +108,7 @@ export function FoodFormDialog({ food, initialName = "", onSaved, onClose }: Foo
           </Field>
         </div>
         <fieldset className="grid grid-cols-1 gap-3">
-          <legend className="mb-1.5 text-sm font-bold">{t("nutrition.valuesFor")}</legend>
+          <legend className="ui-subheading mb-1.5 text-sm font-bold">{t("nutrition.valuesFor")}</legend>
           <SegmentedControl
             size="sm"
             label={t("nutrition.valuesFor")}
@@ -145,7 +145,7 @@ export function FoodFormDialog({ food, initialName = "", onSaved, onClose }: Foo
           )}
         </fieldset>
         <fieldset className="grid grid-cols-1 gap-2">
-          <legend className="mb-1.5 text-sm font-bold">{t("nutrition.portionsTitle")}</legend>
+          <legend className="ui-subheading mb-1.5 text-sm font-bold">{t("nutrition.portionsTitle")}</legend>
           {library.length > 0 && (
             <ul aria-label={t("nutrition.libraryPortions")} className="flex flex-wrap gap-2">
               {library.map((p) => (

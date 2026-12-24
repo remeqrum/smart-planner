@@ -77,7 +77,7 @@ export function FoodDialog({ foodId, onLog, onClose }: FoodDialogProps) {
         <NutrientList values={food.per100} />
         {food.portions.length > 0 && (
           <section>
-            <h3 className="mb-2 text-sm font-bold">{t("nutrition.portionsTitle")}</h3>
+            <h3 className="ui-subheading mb-2 text-sm font-bold">{t("nutrition.portionsTitle")}</h3>
             <ul className="flex flex-wrap gap-2">
               {food.portions.map((p) => (
                 <li key={p.id} className="ui-chip px-3 py-1 text-sm">

@@ -78,8 +78,8 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
 
       {date === today && <SuggestionCard />}
 
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[3fr_2fr]">
-        <div className="grid grid-cols-1 gap-5">
+      <div className="ui-sections grid grid-cols-1 items-start gap-5 xl:grid-cols-[3fr_2fr]">
+        <div className="ui-sections grid grid-cols-1 gap-5">
           <Card
             title={t("nutrition.eaten")}
             icon={Utensils}
@@ -93,7 +93,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
             {entries.length === 0 ? (
               <EmptyState text={t("nutrition.dayEmpty")} />
             ) : (
-              <ul className="-mx-3 grid grid-cols-1">
+              <ul className="ui-rows -mx-3 grid grid-cols-1">
                 {entries.map((e) => (
                   <li key={e.id} className="flex items-center gap-1 rounded-control pr-2 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
                     <button type="button" onClick={() => editors.logFood({ entry: e })} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-control py-2 pl-3 text-left">
@@ -125,7 +125,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
             {sessions.length + activities.length === 0 ? (
               <EmptyState text={t("nutrition.burnedEmpty")} />
             ) : (
-              <ul className="-mx-3 grid grid-cols-1">
+              <ul className="ui-rows -mx-3 grid grid-cols-1">
                 {sessions.map((s) => (
                   <BurnedRow key={s.id} name={s.title} details={[t("workouts.workout"), s.minutes ? t("workouts.minutesShort", { n: s.minutes }) : ""]} value={s.calories === null ? t("nutrition.notCounted") : text.kcal(s.calories)} onOpen={() => editors.openSession(s.id)} />
                 ))}
@@ -137,7 +137,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 gap-5">
+        <div className="ui-sections grid grid-cols-1 gap-5">
           <Card
             title={t("nutrition.balance")}
             icon={Scale}
@@ -155,7 +155,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
                 <>
                   <p className="tabular-nums">
                     <span className="block text-sm font-medium text-ink-muted">{t(left >= 0 ? "nutrition.left" : "nutrition.tooMuch")}</span>
-                    <span className="text-3xl font-extrabold">{text.kcal(Math.abs(left))}</span>
+                    <span className="ui-number text-3xl font-extrabold">{text.kcal(Math.abs(left))}</span>
                   </p>
                   <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm tabular-nums">
                     {(

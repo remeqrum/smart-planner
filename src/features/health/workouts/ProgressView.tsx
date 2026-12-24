@@ -78,7 +78,7 @@ export function ProgressView() {
 
   const weeklyFormat = { workouts: text.count, volume: (kg: number) => text.metricText(kg, "volume"), minutes: duration }[weekly];
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="ui-sections grid grid-cols-1 gap-5">
       <Card title={t("workouts.byWeek")} icon={ChartColumn} color={COLOR}>
         <div className="grid grid-cols-1 gap-4">
           <SegmentedControl size="sm" label={t("workouts.period")} value={weeks} onChange={setWeeks} options={WEEKS.map((n) => ({ value: n, label: t("workouts.weeksShort", { n }) }))} />
@@ -106,7 +106,7 @@ export function ProgressView() {
       <Card title={t("workouts.byMuscle")} icon={BicepsFlexed} color={COLOR}>
         <div className="grid grid-cols-1 gap-4">
           {idle.length > 0 && (
-            <p className="flex items-start gap-2 rounded-control bg-surface-alt p-3 text-sm">
+            <p className="flex items-start gap-2 ui-note rounded-control bg-surface-alt p-3 text-sm">
               <TriangleAlert size={18} strokeWidth={2.4} aria-hidden="true" className="shrink-0 text-danger" />
               <span>{t("workouts.idleMuscles", { n: muscleIdleDays, list: idle.map((m) => t(`workouts.muscles.${m}`)).join(", ") })}</span>
             </p>

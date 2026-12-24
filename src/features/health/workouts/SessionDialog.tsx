@@ -212,7 +212,7 @@ function SessionEditor({ session, isNew, history, weights, onClose }: Loaded & {
 
         <section className="grid grid-cols-1 gap-3" onKeyDown={onKeyDown}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <h3 className="text-sm font-bold">{t("workouts.exercises")}</h3>
+            <h3 className="ui-subheading text-sm font-bold">{t("workouts.exercises")}</h3>
             {allSets.length > 0 && <p className="flex-1 text-sm text-ink-muted">{t("workouts.enterHint")}</p>}
             {doneCount < allSets.length && (
               <Button size="sm" icon={CheckCheck} onClick={() => setExercises((list) => list.map((e) => ({ ...e, sets: e.sets.map((s) => ({ ...s, done: true })) })))}>

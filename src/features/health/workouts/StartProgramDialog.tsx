@@ -60,7 +60,7 @@ export function StartProgramDialog({ program, onClose }: { program: Program; onC
     >
       <div className="grid grid-cols-1 gap-4">
         <WorkoutTimeFields value={{ ...form, minutes: chosen.minutes }} onChange={(patch) => setChosen({ ...chosen, ...patch })} dateLabel={t("workouts.startDate")} />
-        <div aria-live="polite" className="grid gap-1 rounded-control bg-surface-alt p-3 text-sm">
+        <div aria-live="polite" className="grid gap-1 ui-note rounded-control bg-surface-alt p-3 text-sm">
           {workouts.length > 0 && (
             <>
               <p className="font-semibold tabular-nums">

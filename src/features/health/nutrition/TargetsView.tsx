@@ -36,10 +36,10 @@ export function TargetsView() {
   };
 
   return (
-    <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
+    <div className="ui-sections grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
       {/* The form takes the stored values once, when they are there. */}
       {profile !== undefined && <ProfileCard stored={profile} />}
-      <div className="grid grid-cols-1 gap-5">
+      <div className="ui-sections grid grid-cols-1 gap-5">
         <Card
           title={t("nutrition.currentTarget")}
           icon={TargetIcon}
@@ -52,7 +52,7 @@ export function TargetsView() {
         >
           {current ? (
             <div className="grid grid-cols-1 gap-3 tabular-nums">
-              <p className="text-3xl font-extrabold">{text.kcal(current.calories)}</p>
+              <p className="ui-number text-3xl font-extrabold">{text.kcal(current.calories)}</p>
               <dl className="grid grid-cols-2 gap-x-8 gap-y-1 text-sm sm:grid-cols-3">
                 {NUTRIENTS.map((n) => (
                   <div key={n} className="flex justify-between gap-2">

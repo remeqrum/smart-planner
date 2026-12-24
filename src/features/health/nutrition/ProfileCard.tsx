@@ -127,7 +127,7 @@ export function ProfileCard({ stored }: { stored: StoredProfile | null }) {
 
         {result ? (
           <section aria-live="polite" className="grid grid-cols-1 gap-3">
-            <h3 className="text-sm font-bold">{t("nutrition.result")}</h3>
+            <h3 className="ui-subheading text-sm font-bold">{t("nutrition.result")}</h3>
             <NutrientList values={result.values} />
             <p className="text-sm text-ink-muted tabular-nums">
               {t("nutrition.resultDetails", { bmr: text.kcal(result.bmr), expenditure: text.kcal(result.expenditure), water: text.amount(result.values.water ?? 0, "ml") })}

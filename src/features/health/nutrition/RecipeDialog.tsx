@@ -92,7 +92,7 @@ export function RecipeDialog({ recipe, onClose }: { recipe?: Recipe; onClose: ()
         </Field>
 
         <section className="grid grid-cols-1 gap-2">
-          <h3 className="text-sm font-bold">{t("nutrition.ingredients")}</h3>
+          <h3 className="ui-subheading text-sm font-bold">{t("nutrition.ingredients")}</h3>
           {form.ingredients.length === 0 ? (
             <EmptyState text={t("nutrition.ingredientsEmpty")} />
           ) : (
@@ -147,11 +147,11 @@ export function RecipeDialog({ recipe, onClose }: { recipe?: Recipe; onClose: ()
         {filled.length > 0 && (
           <div className="grid grid-cols-1 gap-3">
             <section>
-              <h3 className="mb-1.5 text-sm font-bold">{t("nutrition.serving", { amount: text.amount(values.servingWeight) })}</h3>
+              <h3 className="ui-subheading mb-1.5 text-sm font-bold">{t("nutrition.serving", { amount: text.amount(values.servingWeight) })}</h3>
               <NutrientList values={values.perServing} />
             </section>
             <section>
-              <h3 className="mb-1.5 text-sm font-bold">{t("nutrition.units.g", { n: 100 })}</h3>
+              <h3 className="ui-subheading mb-1.5 text-sm font-bold">{t("nutrition.units.g", { n: 100 })}</h3>
               <NutrientList values={values.per100} />
             </section>
           </div>

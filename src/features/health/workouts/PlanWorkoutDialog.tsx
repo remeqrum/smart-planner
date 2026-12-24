@@ -231,7 +231,7 @@ function PlanEditor({ workout, planned, draft = {}, onClose }: { workout?: Plann
         </WorkoutTimeFields>
         {!workout && shownTemplate && (
           <section>
-            <h3 className="text-sm font-bold">{t("workouts.plan")}</h3>
+            <h3 className="ui-subheading text-sm font-bold">{t("workouts.plan")}</h3>
             <PlanPreview template={shownTemplate} date={form.date} />
           </section>
         )}

@@ -79,7 +79,7 @@ export function PlansView() {
   const summary = (x: WorkoutTemplate) => x.exercises.map((e) => byId.get(e.exerciseId)?.name ?? "").filter(Boolean).join(", ");
 
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="ui-sections grid grid-cols-1 gap-5">
       <Card
         title={t("workouts.myPrograms")}
         icon={Layers}
@@ -93,7 +93,7 @@ export function PlansView() {
         {programs.length === 0 ? (
           <EmptyState text={t("workouts.programsEmpty")} />
         ) : (
-          <ul className="grid grid-cols-1 gap-2">
+          <ul className="ui-rows grid grid-cols-1 gap-2">
             {programs.map((program) => {
               const left = ahead.get(program.id)?.length ?? 0;
               return (
@@ -134,7 +134,7 @@ export function PlansView() {
         {templates.length === 0 ? (
           <EmptyState text={t("workouts.templatesEmpty")} />
         ) : (
-          <ul className="grid grid-cols-1 gap-2 xl:grid-cols-2">
+          <ul className="ui-rows grid grid-cols-1 gap-2 xl:grid-cols-2">
             {templates.map((template) => (
               <li key={template.id} className="ui-task-chip flex items-center gap-1 pr-2">
                 <button type="button" onClick={() => setOpen({ kind: "template", template, isNew: false })} className="min-w-0 flex-1 cursor-pointer rounded-control px-4 py-2.5 text-left">
@@ -180,13 +180,13 @@ export function PlansView() {
         {presets.length === 0 ? (
           <EmptyState text={t("workouts.presetsNotFound")} />
         ) : (
-          <ul className="grid grid-cols-1 gap-2 xl:grid-cols-2">
+          <ul className="ui-rows grid grid-cols-1 gap-2 xl:grid-cols-2">
             {presets.map((preset) => (
               <li key={preset.id}>
                 <button type="button" onClick={() => setOpen({ kind: "preset", preset })} className="ui-task-chip flex h-full w-full cursor-pointer flex-col gap-1.5 px-4 py-3 text-left">
                   <span className="font-semibold">{preset.name[language]}</span>
                   <span className="text-sm text-ink-muted">{preset.description[language]}</span>
-                  <span className="mt-auto flex flex-wrap gap-1.5 pt-1 text-xs">
+                  <span className="ui-words mt-auto flex flex-wrap gap-1.5 pt-1 text-xs">
                     {[t(`workouts.levels.${preset.level}`), ...preset.goals.map((g) => t(`workouts.goals.${g}`)), t(`workouts.locations.${preset.location}`)].map((tag) => (
                       <span key={tag} className="ui-chip px-2 py-0.5">
                         {tag}

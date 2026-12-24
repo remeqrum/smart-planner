@@ -84,7 +84,7 @@ export function TargetDialog({ target, current, profile, onClose }: TargetDialog
         <div id={`${id}-warnings`} role="status" className="grid grid-cols-1 gap-2 empty:hidden">
           {facts &&
             warnings.map((w) => (
-              <p key={w} className="flex items-start gap-2 rounded-control bg-surface-alt p-3 text-sm font-semibold">
+              <p key={w} className="flex items-start gap-2 ui-note rounded-control bg-surface-alt p-3 text-sm font-semibold">
                 <TriangleAlert size={16} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0 text-danger" />
                 {t(`nutrition.warnings.${w}`, { value: text.kcal(w === "bmr" ? facts.bmr : facts.expenditure) })}
               </p>

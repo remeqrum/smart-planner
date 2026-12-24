@@ -34,7 +34,7 @@ export function ProgressBar({ label, value, target, format, limit = false, color
         </span>
       </div>
       {target !== null && (
-        <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-line-soft">
+        <div aria-hidden="true" className="ui-bar h-2.5 overflow-hidden rounded-full bg-line-soft">
           <div className="h-full rounded-full transition-[width] duration-200 ease-out" style={{ width: `${target > 0 ? Math.min(100, (value / target) * 100) : value > 0 ? 100 : 0}%`, backgroundColor: over ? "var(--color-danger)" : color }} />
         </div>
       )}
