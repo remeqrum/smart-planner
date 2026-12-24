@@ -22,7 +22,7 @@ export function SegmentedControl<T extends string | number>({
   size = "md",
 }: SegmentedControlProps<T>) {
   return (
-    <div role="radiogroup" aria-label={label} onKeyDown={onRadioGroupKeyDown} className="flex flex-wrap gap-2">
+    <div role="radiogroup" aria-label={label} onKeyDown={onRadioGroupKeyDown} className="ui-segments flex flex-wrap gap-2">
       {options.map((option) => {
         const selected = option.value === value;
         return (

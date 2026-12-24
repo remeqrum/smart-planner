@@ -1,0 +1,433 @@
+/*
+ * The tear-off calendar style: ruled lines and big condensed figures, no boxes.
+ * Outside the layers, so it wins over the utilities of the components. The previews of the other styles
+ * in the settings carry their own data-style and are left alone.
+ */
+@scope (html[data-style="sheet"]) to (:scope [data-style]) {
+  /* ---------- Sections of a page ---------- */
+  .ui-card {
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 3px solid var(--color-ink);
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .ui-card:has(> .ui-card-head) {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ui-card-head {
+    min-height: 42px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--color-ink);
+  }
+  .ui-card-head .ui-icon-tile {
+    display: none;
+  }
+  :is(h2, h3).ui-heading {
+    font-size: 25px;
+    line-height: 1.1;
+  }
+  .ui-sections {
+    gap: 36px 40px;
+  }
+  .ui-subheading {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+  .ui-number {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .ui-number.text-lg {
+    font-size: 26px;
+  }
+  .ui-number.text-xl {
+    font-size: 30px;
+  }
+  .ui-number.text-2xl {
+    font-size: 40px;
+  }
+  .ui-number.text-3xl {
+    font-size: 56px;
+    line-height: 1;
+  }
+  .ui-icon-tile {
+    width: auto;
+    background-color: transparent !important;
+    box-shadow: none;
+    color: var(--color-ink);
+  }
+  .ui-empty {
+    padding: 4px 0;
+    border: 0;
+    background-color: transparent;
+    font-size: 15px;
+  }
+  .ui-bar {
+    height: 5px;
+    border-radius: 0;
+    background-color: color-mix(in oklab, var(--color-ink) 14%, transparent);
+  }
+  .ui-bar > * {
+    border-radius: 0;
+  }
+
+  /* ---------- Lists: ruled lines instead of tiles ---------- */
+  .ui-rows {
+    gap: 0 40px;
+    margin-inline: 0;
+  }
+  .ui-rows > li {
+    padding-inline: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--color-line);
+    background-color: transparent;
+  }
+  .ui-rows > li > button:first-child {
+    padding-inline: 0;
+    border-radius: 2px;
+    background-color: transparent;
+  }
+  .ui-rows .font-medium {
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .ui-rows > li > button:first-child:hover .font-medium {
+    text-decoration: underline;
+  }
+  .ui-task-chip,
+  .ui-task-chip:hover {
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+  .ui-task-chip > .ui-button-ghost {
+    margin-right: 0;
+  }
+  .ui-photo {
+    padding: 0;
+  }
+  .ui-words > :not(:last-child)::after {
+    content: ",";
+  }
+  /* What stands out from the text around it: between two lines, not on a tint. */
+  .ui-note {
+    padding: 10px 0;
+    border-block: 1px solid var(--color-ink);
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  /* ---------- Choices ---------- */
+  /* A few words in a row, the chosen one is underlined. */
+  .ui-segments {
+    gap: 2px 20px;
+  }
+  .ui-dialog .ui-segments {
+    column-gap: 16px;
+  }
+  .ui-calendar-actions > .ui-segments {
+    margin-right: 12px;
+  }
+  .ui-segments > .ui-choice {
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: inset 0 -3px 0 transparent;
+    color: var(--color-ink-muted);
+  }
+  .ui-segments > .ui-choice:hover {
+    color: var(--color-ink);
+  }
+  .ui-segments > .ui-choice[aria-checked="true"] {
+    box-shadow: inset 0 -3px 0 var(--color-ink);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .ui-choice {
+    background-color: transparent;
+    color: var(--color-ink-muted);
+  }
+  .ui-choice:hover {
+    color: var(--color-ink);
+  }
+  :is(.ui-choice[aria-checked="true"], .ui-choice[aria-pressed="true"]) {
+    border-color: var(--color-ink);
+    background-color: transparent;
+    box-shadow: inset 0 -3px 0 var(--color-ink);
+    color: var(--color-ink);
+  }
+  /* Choices with a figure in them */
+  .ui-choice-figure,
+  .ui-choice-figure[aria-pressed="true"] {
+    padding-inline: 0;
+    border-width: 0 0 1px;
+    border-color: var(--color-line);
+    border-radius: 0;
+  }
+  .ui-choice-figure .ui-number {
+    color: var(--color-ink);
+  }
+  .ui-tab {
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: inset 0 -3px 0 transparent;
+  }
+  .ui-tab:hover {
+    background-color: transparent;
+  }
+  .ui-tab > svg {
+    display: none;
+  }
+  .ui-tab[aria-selected="true"] {
+    background-color: transparent;
+    box-shadow: inset 0 -3px 0 var(--color-ink);
+    font-weight: 700;
+  }
+  .ui-chip {
+    border-radius: 2px;
+    background-color: transparent;
+  }
+  span.ui-chip {
+    padding-inline: 0;
+  }
+  li.ui-chip {
+    border: 1px solid var(--color-line);
+  }
+  button.ui-chip {
+    border-width: 1px;
+    border-color: color-mix(in oklab, var(--color-ink) 30%, var(--color-surface));
+  }
+  button.ui-chip:hover {
+    border-color: var(--color-ink);
+  }
+  button.ui-chip[aria-checked="true"] {
+    border-color: var(--color-ink);
+    box-shadow: inset 0 -3px 0 var(--color-ink);
+    font-weight: 600;
+  }
+
+  /* ---------- Fields: the lines of a paper form ---------- */
+  .ui-input:is(input, select) {
+    padding-right: 2px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background-color: transparent;
+  }
+  .ui-input.px-3 {
+    padding-left: 2px;
+  }
+  .ui-input:is(input, select):hover {
+    border-color: var(--color-ink);
+  }
+  .ui-checkbox {
+    display: inline-grid;
+    width: 1.125rem;
+    height: 1.125rem;
+    place-content: center;
+    appearance: none;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 2px;
+    color: var(--color-ink);
+  }
+  .ui-checkbox:checked {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+  }
+  .ui-checkbox:checked::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--color-on-primary);
+    clip-path: polygon(12% 48%, 0 62%, 38% 94%, 100% 20%, 86% 8%, 36% 66%);
+  }
+
+  /* ---------- Dialogs ---------- */
+  .ui-dialog {
+    border: 1px solid var(--color-ink);
+  }
+  .ui-dialog-head {
+    margin-inline: 24px;
+    margin-bottom: 12px;
+    padding: 16px 0 8px;
+    border-bottom: 3px solid var(--color-ink);
+  }
+  .ui-dialog-head .ui-button-ghost {
+    margin-right: -6px;
+  }
+
+  /* Four priorities in one line need more room than a date. */
+  .ui-due-row {
+    grid-template-columns: 4fr 5fr;
+  }
+
+  /* ---------- Lists of the task page ---------- */
+  .ui-scope,
+  .ui-scope-head {
+    padding-inline: 0;
+  }
+  .ui-scope:hover {
+    background-color: transparent;
+  }
+  .ui-scope[aria-pressed="true"] {
+    background-color: transparent;
+    font-weight: 700;
+  }
+  .ui-scope[aria-pressed="true"] > .truncate {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  /* ---------- Board: slips under a rule ---------- */
+  .ui-board {
+    gap: 24px;
+  }
+  .ui-board-column {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+  .ui-board-column > header {
+    padding: 0 0 4px;
+    border-bottom: 3px solid var(--color-ink);
+  }
+  .ui-board-column[data-drop-target] {
+    background-color: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  }
+  .ui-board-card {
+    border-color: var(--color-line);
+    border-radius: 2px;
+  }
+
+  /* ---------- Calendar ---------- */
+  .ui-calendar {
+    padding: 0;
+    background-color: var(--color-surface);
+  }
+  .ui-day-head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .ui-day-head > .ui-number {
+    font-size: 27px;
+  }
+  .ui-day-off {
+    color: var(--color-danger);
+  }
+  .ui-day-today {
+    background-color: var(--color-ink) !important;
+  }
+  .ui-day-today * {
+    color: var(--color-surface);
+  }
+  .ui-year-month {
+    justify-content: flex-start;
+    border-bottom: 3px solid var(--color-ink);
+    font-family: var(--font-heading);
+  }
+  .ui-year-month * {
+    font-size: 21px;
+    font-weight: 800;
+  }
+  .ui-year-month :first-letter {
+    text-transform: uppercase;
+  }
+  .ui-month-day {
+    font-family: var(--font-heading);
+    font-size: 21px !important;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  /* ---------- Habits: days are crossed off ---------- */
+  .ui-cross-day {
+    display: grid;
+    width: 45px;
+    height: 44px;
+    margin-left: -1px;
+    place-items: center;
+    cursor: pointer;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 48%, var(--color-surface));
+    background-color: var(--color-surface);
+    transition: background-color 150ms ease-out;
+  }
+  .ui-cross-day:not([data-scheduled]) {
+    background-color: transparent;
+    border-color: color-mix(in oklab, var(--color-ink) 22%, var(--color-surface));
+  }
+  .ui-cross-day[data-scheduled] {
+    position: relative;
+  }
+  .ui-cross-day:hover:not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-ink) 12%, var(--color-surface));
+  }
+  .ui-cross-day:disabled {
+    cursor: not-allowed;
+    background-color: transparent;
+  }
+  .ui-cross-day:focus-visible {
+    z-index: 1;
+  }
+
+  /* ---------- Settings: two columns where there is room ---------- */
+  .ui-settings {
+    display: block;
+    max-width: none;
+    columns: 2 420px;
+    column-gap: 40px;
+  }
+  .ui-settings > * {
+    margin-bottom: 36px;
+    break-inside: avoid;
+  }
+  .ui-settings > :first-child {
+    column-span: all;
+  }
+
+  /* ---------- Charts ---------- */
+  .recharts-tooltip-wrapper .ui-card {
+    padding: 8px 12px;
+    border: 1px solid var(--color-ink);
+    border-radius: 2px;
+    background-color: var(--color-surface);
+  }
+
+  main,
+  .ui-leaf,
+  .ui-dialog,
+  .ui-dialog * {
+    scrollbar-color: color-mix(in oklab, var(--color-ink) 35%, transparent) transparent;
+  }
+  main * {
+    scrollbar-color: inherit;
+  }
+
+  @media (forced-colors: active) {
+    .ui-checkbox {
+      appearance: auto;
+    }
+  }
+}
+
+/* Black, gray and red as in print: the lightness tells the series apart. The palette sets these inline. */
+html[data-style="sheet"] {
+  --color-chart-tasks: var(--color-ink) !important;
+  --color-chart-events: var(--color-ink) !important;
+  --color-chart-blocks: color-mix(in oklab, var(--color-ink) 52%, var(--color-surface)) !important;
+  --color-chart-late: var(--color-danger) !important;
+  --color-section-health: var(--color-ink);
+}

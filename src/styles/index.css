@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./sheet.css";
 
 /*
  * Theme system (see src/theme/).
@@ -189,6 +190,7 @@
     --heading-transform: none;
     --heading-tracking: normal;
     --page-title-size: 40px;
+    --text-xs: 13px;
     --page-title-weight: 800;
     --page-bg: color-mix(in oklab, var(--color-ink) 3%, var(--color-canvas));
 
@@ -666,50 +668,6 @@
     cursor: pointer;
     accent-color: var(--color-primary);
   }
-  html[data-style="sheet"] .ui-checkbox {
-    display: inline-grid;
-    width: 1.125rem;
-    height: 1.125rem;
-    place-content: center;
-    appearance: none;
-    border: 1.5px solid var(--color-ink);
-    border-radius: 2px;
-    color: var(--color-ink);
-  }
-  html[data-style="sheet"] .ui-checkbox:checked {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-  }
-  html[data-style="sheet"] .ui-checkbox:checked::before {
-    content: "";
-    width: 0.75rem;
-    height: 0.75rem;
-    background-color: var(--color-on-primary);
-    clip-path: polygon(12% 48%, 0 62%, 38% 94%, 100% 20%, 86% 8%, 36% 66%);
-  }
-  @media (forced-colors: active) {
-    html[data-style="sheet"] .ui-checkbox {
-      appearance: auto;
-    }
-  }
-
-  /* Section icons lose their colored tile, and card titles are as big as the condensed face needs. */
-  html[data-style="sheet"] .ui-icon-tile {
-    width: auto !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-    color: var(--color-ink) !important;
-  }
-  html[data-style="sheet"] :is(main, .ui-leaf, .ui-dialog, .ui-dialog *) {
-    scrollbar-color: color-mix(in oklab, var(--color-ink) 35%, transparent) transparent;
-  }
-  html[data-style="sheet"] main * {
-    scrollbar-color: inherit;
-  }
-  html[data-style="sheet"] .ui-dialog {
-    border: 1px solid var(--color-ink);
-  }
-
   /* Small pill: tags, projects, categories */
   .ui-chip {
     display: inline-flex;
@@ -808,6 +766,13 @@
   .ui-fc-due.ui-fc-done svg {
     color: inherit;
   }
+  html[data-style="sheet"] .ui-fc-due {
+    border-color: transparent !important;
+    background-color: transparent !important;
+  }
+  html[data-style="sheet"] .ui-fc-block {
+    background-image: none !important;
+  }
   .ui-fc-done .ui-checkbox {
     accent-color: var(--color-ink-muted);
   }
@@ -844,10 +809,4 @@
     --fc-classic-border: var(--color-line);
     --fc-classic-strong-border: color-mix(in oklab, var(--color-ink-muted) 40%, var(--color-line));
   }
-}
-
-/* Outside the layers, so it wins over the size utilities of the titles. */
-html[data-style="sheet"] :is(h2, h3).ui-heading {
-  font-size: 24px;
-  line-height: 1.1;
 }

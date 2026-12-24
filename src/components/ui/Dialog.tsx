@@ -127,7 +127,7 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
       }}
     >
       <div className="flex max-h-[calc(100vh-4rem)] flex-col">
-        <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-2.5">
+        <div className="ui-dialog-head flex items-center justify-between gap-4 px-6 pt-5 pb-2.5">
           <h2 id={titleId} className="ui-heading text-lg">
             {title}
           </h2>

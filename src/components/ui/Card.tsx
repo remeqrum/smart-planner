@@ -16,7 +16,7 @@ export function Card({ title, icon, color, action, className = "", children }: C
   return (
     <section className={`ui-card p-5 ${className}`}>
       {title && (
-        <div className="mb-3 flex min-h-9 items-center justify-between gap-2">
+        <div className="ui-card-head mb-3 flex min-h-9 items-center justify-between gap-2">
           <h2 className="ui-heading flex items-center gap-2.5 text-base">
             {icon && color && <IconTile icon={icon} color={color} size="sm" />}
             {title}
