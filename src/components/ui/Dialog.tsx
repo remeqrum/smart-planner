@@ -28,7 +28,7 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
   const pressedOnBackdrop = useRef(false);
   const titleId = useId();
   const submitting = useRef(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<"save" | "fields" | null>(null);
   const [confirming, setConfirming] = useState(false);
   // autoFocus does nothing in a closed dialog, so the content is added once it is open (before the first paint).
   const [open, setOpen] = useState(false);
@@ -45,13 +45,20 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
     e.stopPropagation();
     // A second click while saving must not save twice.
     if (submitting.current) return;
+    // Fields with a text that is not a number, see ParsedInput.
+    const wrong = ref.current?.querySelector<HTMLElement>("[data-wrong]");
+    if (wrong) {
+      setFailed("fields");
+      wrong.focus();
+      return;
+    }
     submitting.current = true;
-    setFailed(false);
+    setFailed(null);
     try {
       await onSubmit?.();
     } catch (error) {
       console.error(error);
-      setFailed(true);
+      setFailed("save");
     } finally {
       submitting.current = false;
     }
@@ -81,7 +88,7 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-5">{open && children}</div>
       {failed && (
         <p role="alert" className="px-6 pb-3 text-sm font-bold text-danger">
-          {t("common.saveFailed")}
+          {t(failed === "save" ? "common.saveFailed" : "common.wrongFields")}
         </p>
       )}
       {(footer || confirming) && (

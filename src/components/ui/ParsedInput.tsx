@@ -15,28 +15,34 @@ interface ParsedInputProps<T> extends InputProps {
 
 /**
  * Text that stands for a value. The value changes while typing; the text itself is only tidied up when
- * the field is left. A wrong text is marked and does not change the value.
+ * the field is left. A wrong text is marked, stays in the field and gives the value back that was there
+ * before; a dialog is not saved while there is one.
  */
 function ParsedInput({ value, onChange, format, parse, onBlur, ...rest }: ParsedInputProps<number>) {
   // `pending` waits for the value to follow what was typed. It may come back rounded, or not change at all.
-  const [draft, setDraft] = useState<{ text: string; seen: number | null; pending: boolean } | null>(null);
+  const [draft, setDraft] = useState<{ text: string; seen: number | null; pending: boolean; before: number | null } | null>(null);
   if (draft && draft.seen !== value) {
     // Any other change comes from outside, e.g. from a button: the draft is outdated.
     setDraft(draft.pending ? { ...draft, seen: value, pending: false } : null);
   }
+  const wrong = draft !== null && parse(draft.text) === undefined;
   return (
     <TextInput
       {...rest}
       type="text"
+      data-wrong={wrong || undefined}
       value={draft ? draft.text : value === null ? "" : format(value)}
-      aria-invalid={rest["aria-invalid"] ?? (draft !== null && parse(draft.text) === undefined)}
+      aria-invalid={wrong || rest["aria-invalid"]}
       onChange={(e) => {
-        const next = parse(e.target.value);
-        setDraft({ text: e.target.value, seen: value, pending: next !== undefined && next !== value });
-        if (next !== undefined) onChange(next);
+        const parsed = parse(e.target.value);
+        const before = draft ? draft.before : value;
+        // "1500" where 950 is the limit was a fine "150" one key earlier: that must not stay.
+        const next = parsed === undefined ? before : parsed;
+        setDraft({ text: e.target.value, seen: value, pending: next !== value, before });
+        if (next !== value) onChange(next);
       }}
       onBlur={(e) => {
-        setDraft(null);
+        if (!wrong) setDraft(null);
         onBlur?.(e);
       }}
     />
