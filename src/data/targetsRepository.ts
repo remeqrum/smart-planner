@@ -21,10 +21,13 @@ async function run(...statements: DbStatement[]): Promise<void> {
 }
 
 export const targetsRepository = {
+  /** The height is the last one measured. The profile's own is used while there are no measurements of it. */
   async getProfile(): Promise<StoredProfile | null> {
     const db = await getDb();
     const rows = await db.select<StoredProfile>(
-      "SELECT sex, birth_date AS birthDate, height, activity, goal, pace, declined_date AS declinedDate FROM nutrition_profile WHERE id = $1 AND deleted_at IS NULL",
+      `SELECT sex, birth_date AS birthDate, activity, goal, pace, declined_date AS declinedDate,
+        COALESCE((SELECT value FROM body_measurements WHERE type = 'height' AND deleted_at IS NULL ORDER BY date DESC LIMIT 1), height) AS height
+        FROM nutrition_profile WHERE id = $1 AND deleted_at IS NULL`,
       [PROFILE_ID],
     );
     return rows[0] ?? null;

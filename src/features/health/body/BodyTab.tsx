@@ -7,7 +7,7 @@ import { Card } from "../../../components/ui/Card";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { BODY_TYPES, bodyRepository, type Measurement, type MeasurementType } from "../../../data/bodyRepository";
 import { groupBy } from "../../../data/statements";
-import { useMeasurements, useMeasurementTypes } from "../../../data/useQuery";
+import { useMeasurements, useMeasurementTypes, useNutritionProfile } from "../../../data/useQuery";
 import { formatDateString } from "../../../lib/format";
 import { toShown } from "../../../lib/units";
 import { useSettings } from "../../../settings/SettingsProvider";
@@ -31,6 +31,7 @@ export function BodyTab() {
   const toast = useToast();
   const measurements = useMeasurements();
   const types = useMeasurementTypes();
+  const profile = useNutritionProfile();
   const [chosen, setChosen] = useState("weight");
   const [measuring, setMeasuring] = useState<{ date?: string } | null>(null);
   const [renaming, setRenaming] = useState<MeasurementType | null>(null);
@@ -73,10 +74,12 @@ export function BodyTab() {
           </Button>
         }
       >
-        <ul aria-label={t("body.measurements")} className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">
+        <ul aria-label={t("body.measurements")} className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
           {all.map(({ id, name }) => {
             const list = byType.get(id) ?? [];
             const last = list.at(-1);
+            // The height may be known from the nutrition targets before it is measured here.
+            const known = last?.value ?? (id === "height" ? profile?.height : undefined);
             return (
               <li key={id}>
                 <button
@@ -89,8 +92,8 @@ export function BodyTab() {
                   className="ui-choice ui-choice-figure flex h-full w-full flex-col px-4 py-2.5 text-left"
                 >
                   <span className="w-full truncate text-sm">{name}</span>
-                  <span className="ui-number text-lg font-extrabold tabular-nums">{last ? text.amount(last.value, quantityOf(id)) : "-"}</span>
-                  <span className="ui-choice-hint text-xs tabular-nums">{last ? [formatDateString(last.date, dateFormat), change(last, list.at(-2))].filter(Boolean).join(", ") : t("body.noValues")}</span>
+                  <span className="ui-number text-lg font-extrabold tabular-nums">{known === undefined ? "-" : text.amount(known, quantityOf(id))}</span>
+                  <span className="ui-choice-hint text-xs tabular-nums">{last ? [formatDateString(last.date, dateFormat), change(last, list.at(-2))].filter(Boolean).join(", ") : t(known === undefined ? "body.noValues" : "body.fromProfile")}</span>
                 </button>
               </li>
             );

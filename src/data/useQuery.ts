@@ -98,7 +98,7 @@ const NO_TARGETS: Target[] = [];
 /** Nutrition targets, the oldest first. */
 export const useTargets = () => useQuery(() => targetsRepository.listTargets(), NO_TARGETS, ["nutritionTargets"]);
 /** Null when the profile was not filled in, undefined while it loads. */
-export const useNutritionProfile = () => useQuery<StoredProfile | null | undefined>(() => targetsRepository.getProfile(), undefined, ["nutritionTargets"]);
+export const useNutritionProfile = () => useQuery<StoredProfile | null | undefined>(() => targetsRepository.getProfile(), undefined, ["nutritionTargets", "body"]);
 
 const NO_ACTIVITY_TYPES: Awaited<ReturnType<typeof foodLogRepository.listActivityTypes>> = [];
 export const useActivityTypes = () => useQuery(() => foodLogRepository.listActivityTypes(), NO_ACTIVITY_TYPES, ["activities"]);

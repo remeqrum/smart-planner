@@ -547,11 +547,12 @@ const ru = {
   },
   body: {
     measurements: "Замеры",
-    types: { weight: "Вес", neck: "Шея", chest: "Грудь", waist: "Талия", hips: "Бёдра", biceps: "Бицепс", thigh: "Бедро", calf: "Икра" },
+    types: { weight: "Вес", height: "Рост", neck: "Шея", chest: "Грудь", waist: "Талия", hips: "Бёдра", biceps: "Бицепс", thigh: "Бедро", calf: "Икра" },
     record: "Записать",
     recordTitle: "Записать замеры",
     recordHint: "Заполните только то, что измерили. Серым показано прошлое значение.",
     noValues: "Нет записей",
+    fromProfile: "Из норм питания",
     empty: "Записей пока нет. После первого замера здесь появится график.",
     history: "История",
     editValue: "Изменить запись за {{date}}",

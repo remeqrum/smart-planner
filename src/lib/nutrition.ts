@@ -99,6 +99,10 @@ export const DEFAULT_PACE: Record<Goal, number> = { lose: 0.5, maintain: 0, gain
 /** Lower than the usual factors: those include training, which is counted separately here. */
 const ACTIVITY_FACTORS: Record<ActivityLevel, number> = { sitting: 1.2, light: 1.35, standing: 1.5, physical: 1.7 };
 
+/** Heights that are not a typing mistake, cm. */
+export const HEIGHT_LIMITS = { min: 100, max: 250 };
+export const isHeight = (cm: number) => cm >= HEIGHT_LIMITS.min && cm <= HEIGHT_LIMITS.max;
+
 export interface NutritionProfile {
   sex: Sex;
   birthDate: string;

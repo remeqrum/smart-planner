@@ -4,7 +4,7 @@ import { newId, nowUtc } from "./records";
 import { putRow, setDeleted } from "./statements";
 
 /** Weight in kg, the rest in cm. */
-export const BODY_TYPES = ["weight", "neck", "chest", "waist", "hips", "biceps", "thigh", "calf"] as const;
+export const BODY_TYPES = ["weight", "height", "neck", "chest", "waist", "hips", "biceps", "thigh", "calf"] as const;
 export type BodyType = (typeof BODY_TYPES)[number];
 
 /** A measurement the user added. Its values are in cm, like the other girths. */

@@ -549,11 +549,12 @@ const en: Translation = {
   },
   body: {
     measurements: "Measurements",
-    types: { weight: "Weight", neck: "Neck", chest: "Chest", waist: "Waist", hips: "Hips", biceps: "Biceps", thigh: "Thigh", calf: "Calf" },
+    types: { weight: "Weight", height: "Height", neck: "Neck", chest: "Chest", waist: "Waist", hips: "Hips", biceps: "Biceps", thigh: "Thigh", calf: "Calf" },
     record: "Record",
     recordTitle: "Record measurements",
     recordHint: "Fill in only what you measured. The last value is shown in grey.",
     noValues: "No values",
+    fromProfile: "From nutrition targets",
     empty: "No values yet. A chart appears here after the first one.",
     history: "History",
     editValue: "Edit the value of {{date}}",

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createSqliteClient } from "../../dev/sqliteClient";
 import { NO_NUTRIENTS, recipeValues, type Recipe } from "../lib/nutrition";
+import { bodyRepository } from "./bodyRepository";
 import { setDbClient } from "./db";
 import { foodLogRepository, type FoodEntry } from "./foodLogRepository";
 import { libraryFoodId } from "./foodLibrary";
@@ -136,6 +137,15 @@ describe("profile and targets", () => {
     await targetsRepository.setDeclined("2026-12-20");
     await targetsRepository.saveProfile({ ...profile, height: 166 });
     expect(await targetsRepository.getProfile()).toEqual({ ...profile, height: 166, declinedDate: "2026-12-20" });
+  });
+
+  it("takes the last measured height", async () => {
+    await targetsRepository.saveProfile(profile);
+    await bodyRepository.saveMeasurements("2026-12-20", [{ type: "height", value: 168 }]);
+    await bodyRepository.saveMeasurements("2026-12-01", [{ type: "height", value: 167 }]);
+    expect((await targetsRepository.getProfile())?.height).toBe(168);
+    for (const m of await bodyRepository.listMeasurements()) await bodyRepository.removeMeasurement(m.id);
+    expect((await targetsRepository.getProfile())?.height).toBe(165);
   });
 
   it("keeps the history, one target per day", async () => {
