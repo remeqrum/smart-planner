@@ -21,6 +21,8 @@ const timed = (start: string, end: string, title = "Meeting"): EventInput => ({
   start,
   end,
   timeZone: TZ,
+  rrule: null,
+  reminders: [],
 });
 
 const allDay = (start: string, end: string, title = "Trip"): EventInput => ({ ...timed(start, end, title), allDay: true });
@@ -53,7 +55,7 @@ describe("eventsRepository", () => {
 
   it("round-trips all-day and timed fields", async () => {
     const created = await eventsRepository.create(allDay("2026-12-10", "2026-12-12"));
-    expect(await eventsRepository.get(created.id)).toEqual(created);
+    expect(await eventsRepository.get(created.id)).toEqual({ ...created, occurrenceDate: null });
 
     await eventsRepository.update(created.id, timed("2026-12-10T08:00:00Z", "2026-12-10T10:00:00Z", "Now timed"));
     const updated = await eventsRepository.get(created.id);
@@ -84,6 +86,7 @@ const task = (title: string, patch: Partial<TaskInput> = {}): TaskInput => ({
   dueDate: null,
   dueAt: null,
   timeZone: TZ,
+  rrule: null,
   ...patch,
 });
 

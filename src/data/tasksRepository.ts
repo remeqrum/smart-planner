@@ -1,4 +1,6 @@
+import { nextRepeat } from "../lib/recurrence";
 import { matchesQuery } from "../lib/search";
+import { fromInstant, toInstant, todayDate } from "../lib/time";
 import { notifyChange } from "./changes";
 import { getDb } from "./db";
 import { newId, nowUtc } from "./records";
@@ -16,6 +18,8 @@ export interface Task {
   /** UTC instant, only when the deadline has a time. */
   dueAt: string | null;
   timeZone: string;
+  /** Recurrence rule (see lib/recurrence.ts) counted from dueDate; needs a due date. */
+  rrule: string | null;
   completedAt: string | null;
   createdAt: string;
   tagIds: string[];
@@ -23,7 +27,7 @@ export interface Task {
   checklistDone: number;
 }
 
-export type TaskInput = Pick<Task, "title" | "description" | "projectId" | "priority" | "dueDate" | "dueAt" | "timeZone">;
+export type TaskInput = Pick<Task, "title" | "description" | "projectId" | "priority" | "dueDate" | "dueAt" | "timeZone" | "rrule">;
 
 export interface ChecklistItem {
   id: string;
@@ -40,6 +44,7 @@ interface TaskRow {
   due_date: string | null;
   due_at: string | null;
   time_zone: string;
+  rrule: string | null;
   completed_at: string | null;
   created_at: string;
   tag_ids: string | null;
@@ -49,7 +54,7 @@ interface TaskRow {
 
 const SELECT_TASKS = `
   SELECT t.id, t.title, t.description, t.project_id, t.priority, t.due_date, t.due_at,
-         t.time_zone, t.completed_at, t.created_at,
+         t.time_zone, t.rrule, t.completed_at, t.created_at,
          (SELECT GROUP_CONCAT(tt.tag_id) FROM task_tags tt
             JOIN tags g ON g.id = tt.tag_id AND g.deleted_at IS NULL
            WHERE tt.task_id = t.id AND tt.deleted_at IS NULL) AS tag_ids,
@@ -69,6 +74,7 @@ function fromRow(row: TaskRow): Task {
     dueDate: row.due_date,
     dueAt: row.due_at,
     timeZone: row.time_zone,
+    rrule: row.rrule,
     completedAt: row.completed_at,
     createdAt: row.created_at,
     tagIds: row.tag_ids ? row.tag_ids.split(",") : [],
@@ -80,6 +86,22 @@ function fromRow(row: TaskRow): Task {
 async function touch(taskId: string, now: string): Promise<void> {
   const db = await getDb();
   await db.execute("UPDATE tasks SET updated_at = $1 WHERE id = $2", [now, taskId]);
+}
+
+/** Creates the next task of a repeating one, with the same tags and an unchecked checklist. */
+async function spawnNext(id: string): Promise<string | null> {
+  const db = await getDb();
+  const task = await tasksRepository.get(id);
+  if (!task?.rrule || !task.dueDate) return null;
+  const existing = await db.select("SELECT id FROM tasks WHERE spawned_from = $1 AND deleted_at IS NULL", [id]);
+  if (existing.length > 0) return null;
+  const next = nextRepeat(task.rrule, task.dueDate, todayDate());
+  if (!next) return null;
+  const dueAt = task.dueAt ? toInstant(next.dueDate, fromInstant(task.dueAt, task.timeZone).time, task.timeZone) : null;
+  const created = await tasksRepository.create({ ...task, dueDate: next.dueDate, dueAt, rrule: next.rule }, task.tagIds);
+  await db.execute("UPDATE tasks SET spawned_from = $1 WHERE id = $2", [id, created.id]);
+  for (const item of await tasksRepository.listChecklist(id)) await tasksRepository.addChecklistItem(created.id, item.title);
+  return next.dueDate;
 }
 
 export const tasksRepository = {
@@ -111,10 +133,10 @@ export const tasksRepository = {
       "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM tasks",
     );
     await db.execute(
-      `INSERT INTO tasks (id, title, description, project_id, priority, due_date, due_at, time_zone,
+      `INSERT INTO tasks (id, title, description, project_id, priority, due_date, due_at, time_zone, rrule,
          sort_order, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
-      [id, input.title.trim(), input.description, input.projectId, input.priority, input.dueDate, input.dueAt, input.timeZone, next, now, now],
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+      [id, input.title.trim(), input.description, input.projectId, input.priority, input.dueDate, input.dueAt, input.timeZone, input.rrule, next, now, now],
     );
     if (tagIds.length > 0) await this.setTags(id, tagIds);
     notifyChange("tasks");
@@ -125,18 +147,32 @@ export const tasksRepository = {
     const db = await getDb();
     await db.execute(
       `UPDATE tasks SET title = $1, description = $2, project_id = $3, priority = $4,
-         due_date = $5, due_at = $6, time_zone = $7, updated_at = $8
-       WHERE id = $9`,
-      [input.title.trim(), input.description, input.projectId, input.priority, input.dueDate, input.dueAt, input.timeZone, nowUtc(), id],
+         due_date = $5, due_at = $6, time_zone = $7, rrule = $8, updated_at = $9
+       WHERE id = $10`,
+      [input.title.trim(), input.description, input.projectId, input.priority, input.dueDate, input.dueAt, input.timeZone, input.rrule, nowUtc(), id],
     );
     notifyChange("tasks");
   },
 
-  async setCompleted(id: string, completed: boolean): Promise<void> {
+  /**
+   * Marks a task done or not done. Completing a repeating task creates the next one and returns its
+   * due date; reopening it removes that next task again if it is still open.
+   */
+  async setCompleted(id: string, completed: boolean): Promise<{ nextDueDate: string | null }> {
     const db = await getDb();
     const now = nowUtc();
     await db.execute("UPDATE tasks SET completed_at = $1, updated_at = $2 WHERE id = $3", [completed ? now : null, now, id]);
+    let nextDueDate: string | null = null;
+    if (completed) {
+      nextDueDate = await spawnNext(id);
+    } else {
+      await db.execute(
+        "UPDATE tasks SET deleted_at = $1, updated_at = $2 WHERE spawned_from = $3 AND completed_at IS NULL AND deleted_at IS NULL",
+        [now, now, id],
+      );
+    }
     notifyChange("tasks");
+    return { nextDueDate };
   },
 
   async remove(id: string): Promise<void> {

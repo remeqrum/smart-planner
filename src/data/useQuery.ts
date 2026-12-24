@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDataVersion, type ChangeTopic } from "./changes";
+import { dayLabelTypesRepository } from "./dayLabelsRepository";
 import { eventCategoriesRepository, projectsRepository, tagsRepository, type ColorItem } from "./colorListRepository";
 
 /**
@@ -25,5 +26,6 @@ export function useQuery<T>(load: () => Promise<T>, initial: T, topics: ChangeTo
 const NONE: ColorItem[] = [];
 
 export const useEventCategories = () => useQuery(() => eventCategoriesRepository.list(), NONE, ["eventCategories"]);
+export const useDayLabelTypes = () => useQuery(() => dayLabelTypesRepository.list(), NONE, ["dayLabels"]);
 export const useProjects = () => useQuery(() => projectsRepository.list(), NONE, ["projects"]);
 export const useTags = () => useQuery(() => tagsRepository.list(), NONE, ["tags"]);

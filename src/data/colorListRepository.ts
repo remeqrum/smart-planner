@@ -30,7 +30,7 @@ export interface ColorListRepository {
 
 /** Same CRUD for every table shaped (id, name, color, sort_order, timestamps). */
 export function createColorListRepository(
-  table: "event_categories" | "projects" | "tags",
+  table: "event_categories" | "projects" | "tags" | "day_label_types",
   topic: ChangeTopic,
 ): ColorListRepository {
   return {

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
  * Tiny change feed: repositories call notifyChange() after every write,
  * screens re-read their data when the version of a topic they use changes.
  */
-export type ChangeTopic = "events" | "eventCategories" | "tasks" | "projects" | "tags";
+export type ChangeTopic = "events" | "eventCategories" | "tasks" | "projects" | "tags" | "dayLabels";
 
 const versions = new Map<ChangeTopic, number>();
 const listeners = new Set<() => void>();
