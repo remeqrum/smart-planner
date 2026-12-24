@@ -30,10 +30,13 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
   const submitting = useRef(false);
   const [failed, setFailed] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  // autoFocus does nothing in a closed dialog, so the content is added once it is open (before the first paint).
+  const [open, setOpen] = useState(false);
 
   useLayoutEffect(() => {
     const dialog = ref.current;
     if (dialog && !dialog.open) dialog.showModal();
+    setOpen(true);
   }, []);
 
   // Dialogs can open from inside another dialog's form: keep events from reaching the outer one.
@@ -75,7 +78,7 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
 
   const body = (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-5">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-5">{open && children}</div>
       {failed && (
         <p role="alert" className="px-6 pb-3 text-sm font-bold text-danger">
           {t("common.saveFailed")}
