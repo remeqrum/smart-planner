@@ -85,7 +85,8 @@ export function StatsPage() {
   const signed = useMemo(() => new Intl.NumberFormat(language, { signDisplay: "always" }), [language]);
   const percent = (share: number) => new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(share);
   const duration = (minutes: number) => {
-    const total = Math.round(minutes);
+    // Minutes say nothing next to a hundred hours.
+    const total = minutes >= 6000 ? Math.round(minutes / 60) * 60 : Math.round(minutes);
     const h = Math.floor(total / 60);
     const m = total % 60;
     if (h === 0) return t("stats.minutes", { n: m });
