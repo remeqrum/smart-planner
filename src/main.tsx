@@ -1,5 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "@fontsource-variable/sofia-sans";
+import "@fontsource-variable/sofia-sans-extra-condensed";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/onest";

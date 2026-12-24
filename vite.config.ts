@@ -12,7 +12,8 @@ export default defineConfig(() => ({
   plugins: [react(), tailwindcss(), devDbPlugin()],
 
   // Desktop app loads the bundle from disk, so one larger chunk is fine.
-  build: { chunkSizeWarningLimit: 1500 },
+  // Small fonts stay files: the content security policy blocks fonts inlined as data URLs.
+  build: { chunkSizeWarningLimit: 1500, assetsInlineLimit: (file) => (file.endsWith(".woff2") ? false : undefined) },
 
   // Keep Rust errors visible in `tauri dev`
   clearScreen: false,
