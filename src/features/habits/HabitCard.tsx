@@ -13,7 +13,7 @@ import { readableOn } from "../../theme/tokens";
 import { HabitHeatmap } from "./HabitHeatmap";
 import { useScheduleText } from "./useScheduleText";
 
-interface HabitCardProps {
+export interface HabitCardProps {
   habit: Habit;
   done: ReadonlySet<string>;
   /** The seven dates to check off. */
@@ -78,11 +78,11 @@ export const HabitCard = memo(function HabitCard({ habit, done, week, today, onE
   );
 });
 
-function Stat({ label, value }: { label: string; value: string }) {
+export function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col-reverse">
       <dt className="text-xs text-ink-muted">{label}</dt>
-      <dd className="text-xl font-extrabold tabular-nums">{value}</dd>
+      <dd className="ui-number text-xl font-extrabold tabular-nums">{value}</dd>
     </div>
   );
 }
