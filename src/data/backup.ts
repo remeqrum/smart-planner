@@ -4,7 +4,7 @@ import { nowUtc } from "./records";
 /** A full copy of the data as JSON, and putting it back. */
 
 /** Number of the last migration in src-tauri/migrations. */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 /** Every table, the ones that others refer to first. */
 export const TABLES = [
@@ -24,9 +24,26 @@ export const TABLES = [
   "time_blocks",
   "attachments",
   "habit_logs",
+  "exercises",
+  "programs",
+  "workout_templates",
+  "template_exercises",
+  "program_days",
+  "planned_workouts",
+  "workout_sessions",
+  "session_exercises",
+  "set_entries",
+  "measurement_types",
+  "body_measurements",
+  "progress_photos",
 ] as const;
 
 type Table = (typeof TABLES)[number];
+
+/** Tables that are never empty: a copy without them leaves their rows as they are. */
+const SEEDED: readonly Table[] = ["task_statuses"];
+/** Tables with a file of their own for every row. */
+const WITH_FILES = ["attachments", "progress_photos"] as const;
 type Value = string | number | null;
 type Row = Record<string, Value>;
 
@@ -36,7 +53,7 @@ export interface Backup {
   schema: number;
   exportedAt: string;
   tables: Partial<Record<Table, Row[]>>;
-  /** Attached files in base64 by attachment id. */
+  /** Attached files and progress photos in base64 by their id. */
   files: Record<string, string>;
 }
 
@@ -46,11 +63,11 @@ export interface AttachedFile {
   size: number;
 }
 
-/** Files of attachments that are still in use. */
+/** Attachments and photos that are still in use. */
 export async function listAttachedFiles(): Promise<AttachedFile[]> {
   const db = await getDb();
   return db.select<AttachedFile>(
-    "SELECT a.id, a.name, a.size FROM attachments a JOIN tasks t ON t.id = a.task_id AND t.deleted_at IS NULL WHERE a.deleted_at IS NULL",
+    "SELECT a.id, a.name, a.size FROM attachments a JOIN tasks t ON t.id = a.task_id AND t.deleted_at IS NULL WHERE a.deleted_at IS NULL UNION ALL SELECT id, name, size FROM progress_photos WHERE deleted_at IS NULL",
   );
 }
 
@@ -107,12 +124,12 @@ export function parseBackup(text: string): Backup {
 
 /**
  * Replaces all data with the copy, in one transaction. Rows are really deleted here: the copy has its own
- * deleted ones. Tables the copy does not know are left as they are.
+ * deleted ones. Tables an older copy does not know become empty.
  */
 export async function restoreBackup(backup: Backup, storeFile: (id: string, name: string, content: string) => Promise<void>): Promise<void> {
   const db = await getDb();
   const tables = TABLES.filter((table) => backup.tables[table]);
-  const statements: DbStatement[] = [{ sql: "PRAGMA defer_foreign_keys = ON" }, ...[...tables].reverse().map((table) => ({ sql: `DELETE FROM ${table}` }))];
+  const statements: DbStatement[] = [{ sql: "PRAGMA defer_foreign_keys = ON" }, ...TABLES.filter((table) => backup.tables[table] || !SEEDED.includes(table)).reverse().map((table) => ({ sql: `DELETE FROM ${table}` }))];
   for (const table of tables) {
     const columns = (await db.select<{ name: string }>(`SELECT name FROM pragma_table_info('${table}')`)).map((c) => c.name);
     for (const row of backup.tables[table]!) {
@@ -122,7 +139,7 @@ export async function restoreBackup(backup: Backup, storeFile: (id: string, name
     }
   }
   // Files first: they do not touch the current data, and a failure here leaves everything as it was.
-  for (const { id, name } of backup.tables.attachments ?? []) {
+  for (const { id, name } of WITH_FILES.flatMap((table) => backup.tables[table] ?? [])) {
     const content = backup.files[id as string];
     if (content !== undefined) await storeFile(String(id), String(name), content);
   }

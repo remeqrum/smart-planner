@@ -1,14 +1,22 @@
 import { readdirSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createSqliteClient, type SqliteClient } from "../../dev/sqliteClient";
+import { setsFromPlan } from "../lib/workoutLog";
 import { attachmentsRepository } from "./attachmentsRepository";
 import { BackupError, createBackup, parseBackup, restoreBackup, SCHEMA_VERSION, TABLES, type Backup } from "./backup";
+import { bodyRepository } from "./bodyRepository";
 import { projectsRepository, tagsRepository } from "./colorListRepository";
 import { setDbClient } from "./db";
 import { eventsRepository } from "./eventsRepository";
+import { exercisesRepository } from "./exercisesRepository";
 import { habitsRepository } from "./habitsRepository";
+import { PROGRAM_LIBRARY, programFromPreset } from "./programLibrary";
+import { programsRepository } from "./programsRepository";
+import { newId } from "./records";
+import { taskStatusesRepository } from "./taskStatusesRepository";
 import { tasksRepository, type TaskInput } from "./tasksRepository";
 import { timeBlocksRepository } from "./timeBlocksRepository";
+import { workoutsRepository } from "./workoutsRepository";
 
 let db: SqliteClient;
 beforeEach(() => {
@@ -34,7 +42,18 @@ async function fill() {
   await eventsRepository.removeOccurrence(event.id, "2026-07-13", "this");
   const habit = await habitsRepository.create({ name: "Read", color: "#22c55e", schedule: { kind: "daily" }, startDate: "2026-07-01" });
   await habitsRepository.setDone(habit.id, "2026-07-02", true);
-  return { file };
+  const program = programFromPreset(PROGRAM_LIBRARY[0], "en");
+  await programsRepository.saveProgram(program);
+  await exercisesRepository.create({ name: "Own", type: "time", primary: ["core"], secondary: [], equipment: [], location: "both", description: "" });
+  await workoutsRepository.plan([{ title: "A", date: "2026-07-06", time: "18:00", minutes: 60, templateId: program.templates[0].id, programId: program.id, location: "gym", reminders: [] }], TZ);
+  const [planned] = await workoutsRepository.listPlanned();
+  const sets = setsFromPlan(program.templates[0].exercises[0], null, newId);
+  await workoutsRepository.saveSession({ id: newId(), plannedId: planned.id, title: "A", date: "2026-07-06", location: "gym", minutes: 60, note: "", calories: 300, caloriesSource: "manual", exercises: [{ id: newId(), exerciseId: program.templates[0].exercises[0].exerciseId, note: "", sets }] });
+  await bodyRepository.saveType({ id: newId(), name: "Forearm" });
+  await bodyRepository.saveMeasurements("2026-07-06", [{ type: "weight", value: 80.5 }]);
+  await bodyRepository.addPhoto(new File(["photo"], "photo.webp"), { date: "2026-07-06", note: "" }, async (_, f) => f.name);
+  const [photo] = await bodyRepository.listPhotos();
+  return { file, photo };
 }
 
 const dump = async () => Object.fromEntries(await Promise.all(TABLES.map(async (t) => [t, await db.select(`SELECT * FROM ${t} ORDER BY id`)])));
@@ -47,7 +66,7 @@ describe("backup", () => {
   });
 
   it("puts everything back into another database", async () => {
-    const { file } = await fill();
+    const { file, photo } = await fill();
     const before = await dump();
     const { backup, missing } = await createBackup(async () => "aGVsbG8=");
     expect(missing).toEqual([]);
@@ -58,13 +77,28 @@ describe("backup", () => {
     const stored: string[][] = [];
     await restoreBackup(parseBackup(JSON.stringify(backup)), async (...args) => void stored.push(args));
     expect(await dump()).toEqual(before);
-    expect(stored).toEqual([[file.id, "a.txt", "aGVsbG8="]]);
+    expect(stored).toEqual([
+      [file.id, "a.txt", "aGVsbG8="],
+      [photo.id, "photo.webp", "aGVsbG8="],
+    ]);
+  });
+
+  it("restores a copy made before there were workouts", async () => {
+    await fill();
+    const { backup } = await createBackup(null);
+    const { settings, event_categories, projects, tags, day_label_types, habits, events, tasks, event_exceptions, task_tags, checklist_items, day_labels, attachments, habit_logs, time_blocks } = backup.tables;
+    const old = { ...backup, schema: 4, tables: { settings, event_categories, projects, tags, day_label_types, habits, events: [events![0]], tasks, event_exceptions, task_tags, checklist_items, day_labels, attachments, habit_logs, time_blocks } };
+    // The planned workout refers to an event that the copy does not have.
+    await restoreBackup(parseBackup(JSON.stringify(old)), async () => {});
+    expect(await workoutsRepository.listPlanned()).toEqual([]);
+    expect(await eventsRepository.listAll()).toHaveLength(1);
+    expect(await taskStatusesRepository.list()).toHaveLength(3);
   });
 
   it("can leave files out and names the missing ones", async () => {
     await fill();
     expect((await createBackup(null)).backup.files).toEqual({});
-    expect(await createBackup(async () => null)).toMatchObject({ missing: ["a.txt"], backup: { files: {} } });
+    expect(await createBackup(async () => null)).toMatchObject({ missing: ["a.txt", "photo.webp"], backup: { files: {} } });
   });
 
   it("changes nothing when a row does not fit", async () => {

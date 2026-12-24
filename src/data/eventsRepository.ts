@@ -2,7 +2,7 @@ import { continueRuleFrom, endRuleOn, occurrenceOnOrAfter, shiftRule } from "../
 import { matchesQuery } from "../lib/search";
 import { addDays, daysBetween, todayDate } from "../lib/time";
 import { notifyChange } from "./changes";
-import { getDb } from "./db";
+import { getDb, type DbStatement } from "./db";
 import {
   expandSeries,
   nearestOccurrence,
@@ -116,15 +116,21 @@ async function getSeries(id: string): Promise<EventSeries | null> {
   return (await loadSeries("AND id = $1", [id]))[0] ?? null;
 }
 
+/** For repositories that create an event together with something of their own. */
+export function insertEventStatement(id: string, input: EventInput): DbStatement {
+  const now = nowUtc();
+  return {
+    sql: `INSERT INTO events (id, ${FIELDS}, rrule, created_at, updated_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
+    params: [id, ...fieldValues(input), input.rrule, now, now],
+  };
+}
+
 async function insertEvent(input: EventInput): Promise<string> {
   const db = await getDb();
   const id = newId();
-  const now = nowUtc();
-  await db.execute(
-    `INSERT INTO events (id, ${FIELDS}, rrule, created_at, updated_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
-    [id, ...fieldValues(input), input.rrule, now, now],
-  );
+  const { sql, params } = insertEventStatement(id, input);
+  await db.execute(sql, params);
   return id;
 }
 
