@@ -1,22 +1,25 @@
-import { useId, useState, type KeyboardEvent } from "react";
+import { lazy, Suspense, useId, useState, type KeyboardEvent } from "react";
 import { Dumbbell, Ruler, Salad, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ComingSoon } from "../../components/ComingSoon";
 import { PageHeader } from "../../components/ui/PageHeader";
+import { WorkoutsTab } from "./workouts/WorkoutsTab";
+
+// It draws charts, so it is only loaded when it is opened.
+const BodyTab = lazy(() => import("./body/BodyTab").then((m) => ({ default: m.BodyTab })));
 
 type HealthTab = "workouts" | "nutrition" | "body";
 
-const TABS: readonly { id: HealthTab; icon: LucideIcon; stage: number }[] = [
-  { id: "workouts", icon: Dumbbell, stage: 5 },
-  { id: "nutrition", icon: Salad, stage: 6 },
-  { id: "body", icon: Ruler, stage: 5 },
+const TABS: readonly { id: HealthTab; icon: LucideIcon }[] = [
+  { id: "workouts", icon: Dumbbell },
+  { id: "nutrition", icon: Salad },
+  { id: "body", icon: Ruler },
 ];
 
 export function HealthPage() {
   const { t } = useTranslation();
   const [active, setActive] = useState<HealthTab>("workouts");
   const baseId = useId();
-  const current = TABS.find((tab) => tab.id === active) ?? TABS[0];
 
   // Arrow keys move between tabs (WAI-ARIA tabs pattern)
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -52,11 +55,13 @@ export function HealthPage() {
         })}
       </div>
       <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${active}`}>
-        <ComingSoon
-          description={t(`sections.${current.id}`)}
-          stage={current.stage}
-          color="var(--color-section-health)"
-        />
+        {active === "workouts" && <WorkoutsTab />}
+        {active === "nutrition" && <ComingSoon description={t("sections.nutrition")} stage={6} color="var(--color-section-health)" />}
+        {active === "body" && (
+          <Suspense fallback={null}>
+            <BodyTab />
+          </Suspense>
+        )}
       </div>
     </>
   );

@@ -110,7 +110,7 @@ export function muscleSets(sessions: WorkoutSession[], exercises: Map<string, Ex
   return totals;
 }
 
-/** Days since each muscle was last trained as a primary one, null when it never was. */
+/** Days since each muscle was last trained, also as a secondary one, null when it never was. */
 export function daysSinceTrained(sessions: WorkoutSession[], exercises: Map<string, ExerciseFacts>, today: string): Record<Muscle, number | null> {
   const days = Object.fromEntries(MUSCLES.map((m) => [m, null])) as Record<Muscle, number | null>;
   for (const session of sessions) {
@@ -119,7 +119,7 @@ export function daysSinceTrained(sessions: WorkoutSession[], exercises: Map<stri
     for (const { exerciseId, sets } of session.exercises) {
       const exercise = exercises.get(exerciseId);
       if (!trains(exercise) || doneSets(sets).length === 0) continue;
-      for (const m of exercise.primary) days[m] = Math.min(days[m] ?? ago, ago);
+      for (const m of [...exercise.primary, ...exercise.secondary]) days[m] = Math.min(days[m] ?? ago, ago);
     }
   }
   return days;

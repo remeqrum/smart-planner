@@ -87,7 +87,7 @@ it("muscleSets counts secondary muscles as half", () => {
 });
 
 it("daysSinceTrained", () => {
-  expect(daysSinceTrained(sessions, EXERCISES, "2026-12-24")).toMatchObject({ chest: 1, back: 8, biceps: null, quads: null });
+  expect(daysSinceTrained(sessions, EXERCISES, "2026-12-24")).toMatchObject({ chest: 1, back: 8, biceps: 8, quads: null });
 });
 
 describe("weeks", () => {
