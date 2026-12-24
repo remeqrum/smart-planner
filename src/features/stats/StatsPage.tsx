@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChartColumn, ChevronLeft, ChevronRight, Clock, Dumbbell, FolderKanban, Repeat, Tags } from "lucide-react";
+import { ChartColumn, ChevronLeft, ChevronRight, Clock, Dumbbell, FolderKanban, Repeat, Salad, Tags } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button, IconButton } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
@@ -10,9 +10,10 @@ import type { ColorItem } from "../../data/colorListRepository";
 import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
-import { useEventCategories, useExercises, useHabits, usePlannedWorkouts, useProjects, useQuery, useSessions, useTags } from "../../data/useQuery";
+import { useEventCategories, useExercises, useHabits, usePlannedWorkouts, useProjects, useQuery, useSessions, useTags, useTargets } from "../../data/useQuery";
 import { formatDateString } from "../../lib/format";
 import { habitRate, habitStats } from "../../lib/habitStats";
+import { finishedSpan, periodNutrition } from "../../lib/nutritionStats";
 import { comparedSpan, periodAt, taskStats, timeStats, type DateSpan, type Period, type PeriodKind, type Share } from "../../lib/plannerStats";
 import { weekdayOf } from "../../lib/recurrence";
 import { weekdayName } from "../../lib/recurrenceText";
@@ -20,6 +21,8 @@ import { dateToJs, dayBounds, systemTimeZone } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
 import { adherence, sessionVolume } from "../../lib/workoutStats";
 import { useSettings } from "../../settings/SettingsProvider";
+import { useNutritionLog } from "../health/nutrition/useNutritionLog";
+import { useNutritionText } from "../health/nutrition/useNutritionText";
 import { useHealthText } from "../health/useHealthText";
 import { isOverdue } from "../tasks/taskFilters";
 import { ColumnChart, type ChartRow } from "./ColumnChart";
@@ -100,6 +103,10 @@ export function StatsPage() {
       plan: adherence(workouts, period, today),
     };
   }, [sessions, workouts, exercises, period, today]);
+  const targets = useTargets();
+  const food = useNutritionLog(period.start, period.end);
+  const nutrition = useMemo(() => periodNutrition(food.days, food.waterByDay, food.burned, targets, finishedSpan(period, today)), [food, targets, period, today]);
+  const nutritionText = useNutritionText();
   const rates = habitRows.map((r) => r.rate).filter((r): r is number => r !== null);
   const overdue = tasks.filter((task) => isOverdue(task, today)).length;
 
@@ -234,6 +241,19 @@ export function StatsPage() {
               <StatTile label={t("workouts.adherence")} value={training.plan === null ? "-" : percent(training.plan)} hint={t("workouts.adherenceHint")} />
               <StatTile label={t("workouts.volume")} value={healthText.metric(training.volume, "volume")} hint={t("workouts.volumeHint")} />
               <StatTile label={t("workouts.totalTime")} value={duration(training.minutes)} hint={t("workouts.totalTimeHint")} />
+            </dl>
+          )}
+        </Card>
+
+        <Card title={t("health.nutrition")} icon={Salad} color={COLOR}>
+          {!nutrition.average && nutrition.water === null ? (
+            <EmptyState text={t("stats.nutritionEmpty")} />
+          ) : (
+            <dl className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+              <StatTile label={t("nutrition.averageCalories")} value={nutrition.average ? nutritionText.kcal(nutrition.average.calories) : "-"} hint={t("nutrition.daysLogged", { n: nutrition.days })} />
+              <StatTile label={t("nutrition.daysWithin")} value={nutrition.daysWithTarget === 0 ? "-" : t("nutrition.ofDays", { n: nutrition.daysWithin, total: nutrition.daysWithTarget })} hint={t("nutrition.daysWithinHint")} />
+              <StatTile label={t("nutrition.averageProtein")} value={nutrition.average ? nutritionText.nutrient(nutrition.average, "protein") : "-"} hint={t("nutrition.daysLogged", { n: nutrition.days })} />
+              <StatTile label={t("nutrition.averageWater")} value={nutrition.water === null ? "-" : nutritionText.amount(nutrition.water, "ml")} hint={t("nutrition.daysLogged", { n: nutrition.waterDays })} />
             </dl>
           )}
         </Card>

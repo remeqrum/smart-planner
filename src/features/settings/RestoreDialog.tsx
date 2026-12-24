@@ -59,7 +59,7 @@ export function RestoreDialog({ backup, onClose }: { backup: Backup; onClose: ()
       <div className="grid gap-4">
         <p>{t("data.madeAt", { date: formatDateString(fromInstant(backup.exportedAt).date, settings.dateFormat), time: formatInstantTime(backup.exportedAt, settings.timeFormat) })}</p>
         <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
-          {(["events", "tasks", "habits", "workout_sessions", "attachments", "progress_photos"] as const).map((table) => (
+          {(["events", "tasks", "habits", "workout_sessions", "food_entries", "attachments", "progress_photos"] as const).map((table) => (
             <div key={table} className="contents">
               <dt className="text-ink-muted">{t(`data.counts.${table}`)}</dt>
               <dd className="text-right font-bold tabular-nums">{(table === "attachments" ? attachments : alive(table)).length}</dd>

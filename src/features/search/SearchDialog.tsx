@@ -1,29 +1,36 @@
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
-import { CalendarDays, Dumbbell, ListChecks, Search } from "lucide-react";
+import { CalendarDays, CookingPot, Dumbbell, ListChecks, Search, Utensils } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEditors } from "../../app/editors";
 import { Dialog } from "../../components/ui/Dialog";
 import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
 import type { Exercise } from "../../data/exercisesRepository";
+import type { Food } from "../../data/foodsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
-import { useExercises } from "../../data/useQuery";
+import { useExercises, useFoods, useRecipes } from "../../data/useQuery";
 import { formatDateString, formatInstantTime } from "../../lib/format";
+import type { Recipe } from "../../lib/nutrition";
 import { matchesQuery } from "../../lib/search";
 import { fromInstant } from "../../lib/time";
 import { useSettings } from "../../settings/SettingsProvider";
+import { searchLogItems } from "../health/nutrition/foodSearch";
+import { useNutritionText } from "../health/nutrition/useNutritionText";
 
-type Result = { kind: "event"; item: EventOccurrence } | { kind: "task"; item: Task } | { kind: "exercise"; item: Exercise };
+type Result = { kind: "event"; item: EventOccurrence } | { kind: "task"; item: Task } | { kind: "exercise"; item: Exercise } | { kind: "food"; item: Food } | { kind: "recipe"; item: Recipe };
 
-const ICONS = { event: CalendarDays, task: ListChecks, exercise: Dumbbell };
+const ICONS = { event: CalendarDays, task: ListChecks, exercise: Dumbbell, food: Utensils, recipe: CookingPot };
 
 const DEBOUNCE_MS = 120;
 
-/** Search across events, tasks and exercises (Ctrl+K). Arrow keys move through results, Enter opens one. */
+/** Search across events, tasks, exercises, foods and recipes (Ctrl+K). Arrow keys move through results, Enter opens one. */
 export function SearchDialog({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const editors = useEditors();
   const { list: exercises } = useExercises();
+  const { list: foods } = useFoods();
+  const recipes = useRecipes();
+  const nutritionText = useNutritionText();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Result[]>([]);
   const [active, setActive] = useState(0);
@@ -44,6 +51,9 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         ...events.map((item) => ({ kind: "event" as const, item })),
         ...tasks.map((item) => ({ kind: "task" as const, item })),
         ...found.map((item) => ({ kind: "exercise" as const, item })),
+        ...searchLogItems(foods, recipes, query)
+          .slice(0, 8)
+          .flatMap((x): Result[] => (x.kind === "food" ? [{ kind: x.kind, item: x.food }] : x.kind === "recipe" ? [{ kind: x.kind, item: x.recipe }] : [])),
       ]);
       setActive(0);
     }, DEBOUNCE_MS);
@@ -51,13 +61,14 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
       alive = false;
       window.clearTimeout(timer);
     };
-  }, [query, exercises]);
+  }, [query, exercises, foods, recipes]);
 
   const open = (result: Result) => {
     onClose();
     if (result.kind === "event") editors.openEvent(result.item.id, result.item.occurrenceDate);
     else if (result.kind === "task") editors.openTask(result.item.id);
-    else editors.openExercise(result.item.id);
+    else if (result.kind === "exercise") editors.openExercise(result.item.id);
+    else editors.logFood({ item: { kind: result.kind, id: result.item.id } });
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -76,6 +87,8 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
       return `${formatDateString(fromInstant(e.start).date, settings.dateFormat)}, ${formatInstantTime(e.start, settings.timeFormat)}`;
     }
     if (r.kind === "exercise") return r.item.primary.map((m) => t(`workouts.muscles.${m}`)).join(", ");
+    if (r.kind === "food") return t(`nutrition.per100.${r.item.unit}`, { value: nutritionText.kcal(r.item.per100.calories) });
+    if (r.kind === "recipe") return "";
     const task = r.item;
     const parts = [task.completedAt ? t("tasks.statuses.completed") : ""];
     if (task.dueDate) parts.push(formatDateString(task.dueDate, settings.dateFormat));
@@ -123,7 +136,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
               >
                 <Icon size={18} strokeWidth={2.4} aria-hidden="true" className="shrink-0 text-ink-muted" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold">{r.kind === "exercise" ? r.item.name : r.item.title}</span>
+                  <span className="block truncate font-bold">{"name" in r.item ? r.item.name : r.item.title}</span>
                   <span className="block text-xs text-ink-muted tabular-nums">
                     {t(`search.${r.kind}`)}
                     {meta && ` · ${meta}`}

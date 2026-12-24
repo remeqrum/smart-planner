@@ -19,16 +19,11 @@ import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
 import { colorsFor } from "../calendar/calendarMapping";
 import { TodayHabits } from "../habits/TodayHabits";
+import { TodayNutrition } from "../health/nutrition/TodayNutrition";
 import { TodayWorkout } from "../health/workouts/TodayWorkout";
 import { TaskRow } from "../tasks/TaskRow";
 import { sortTasks } from "../tasks/taskFilters";
 import { useCompleteTask } from "../tasks/useCompleteTask";
-
-const NUTRIENTS = [
-  { key: "calories", color: "var(--color-section-today)" },
-  { key: "protein", color: "var(--color-section-health)" },
-  { key: "water", color: "var(--color-section-calendar)" },
-] as const;
 
 const NO_EVENTS: EventOccurrence[] = [];
 const NO_LABELS: DayLabel[] = [];
@@ -181,18 +176,14 @@ export function TodayPage() {
         >
           <TodayWorkout today={today} />
         </Card>
-        <Card title={t("today.nutrition")} icon={Salad} color="var(--color-section-today)" className="xl:col-span-2">
-          <div className="mb-4 grid gap-2.5">
-            {NUTRIENTS.map((n) => (
-              <div key={n.key} className="grid grid-cols-[110px_1fr] items-center gap-3 text-sm">
-                <span className="font-bold">{t(`today.${n.key}`)}</span>
-                <div className="h-2.5 overflow-hidden rounded-full bg-line-soft">
-                  <div className="h-full w-0 rounded-full" style={{ backgroundColor: n.color }} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <EmptyState text={t("today.nutritionEmpty")} />
+        <Card
+          title={t("today.nutrition")}
+          icon={Salad}
+          color="var(--color-section-today)"
+          className="xl:col-span-2"
+          action={<IconButton icon={Plus} label={t("nutrition.addFood")} onClick={() => editors.logFood()} />}
+        >
+          <TodayNutrition today={today} />
         </Card>
       </div>
     </>

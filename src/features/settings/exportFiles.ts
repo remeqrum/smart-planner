@@ -4,14 +4,17 @@ import { BODY_TYPES, bodyRepository } from "../../data/bodyRepository";
 import { eventCategoriesRepository, projectsRepository, tagsRepository } from "../../data/colorListRepository";
 import { eventsRepository } from "../../data/eventsRepository";
 import { exercisesRepository } from "../../data/exercisesRepository";
+import { foodLogRepository } from "../../data/foodLogRepository";
 import { statusIdOf, taskStatusesRepository, type TaskStatus } from "../../data/taskStatusesRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { workoutsRepository } from "../../data/workoutsRepository";
 import { blobToBase64 } from "../../lib/base64";
 import { toCsv } from "../../lib/csv";
+import { isActivityKey } from "../../lib/activities";
 import { exportFile, readAttachment } from "../../lib/desktop";
 import { formatDuration } from "../../lib/duration";
 import { eventsToIcs } from "../../lib/ics";
+import { NUTRIENTS, PORTION_KEYS } from "../../lib/nutrition";
 import { describeRule } from "../../lib/recurrenceText";
 import { htmlToText } from "../../lib/richText";
 import { fromInstant, nowInstant, todayDate } from "../../lib/time";
@@ -112,6 +115,56 @@ export async function exportMeasurements(t: TFunction, { units }: AppSettings): 
   const header = [t("workouts.date"), ...types.map((x) => `${x.name}, ${t(`units.${units}.${quantity(x.id)}`)}`)];
   const rows = [...days].map(([date, values]) => [date, ...types.map((x) => values.get(x.id) ?? "")]);
   return exportFile(fileName("measurements", "csv"), new Blob([toCsv([header, ...rows])], { type: "text/csv" }));
+}
+
+/** Every date there can be: ISO dates sort as text. */
+const ALWAYS = ["0000-01-01", "9999-12-31"] as const;
+/** Enough digits for a spreadsheet, without the tails of a computation. */
+const tidy = (value: number | null, digits = 1) => (value === null ? "" : Math.round(value * 10 ** digits) / 10 ** digits);
+
+/** One row per entry of the food log. */
+export async function exportFood(t: TFunction): Promise<boolean> {
+  const entries = await foodLogRepository.listEntries(...ALWAYS);
+  const portionName = (name: string) => {
+    const key = PORTION_KEYS.find((k) => k === name);
+    return key ? t(`nutrition.portions.${key}`) : name;
+  };
+  const header = [
+    t("workouts.date"),
+    t("nutrition.time"),
+    t("data.csv.title"),
+    t("nutrition.count"),
+    t("data.csv.unit"),
+    t("nutrition.portion"),
+    t("nutrition.caloriesLabel"),
+    ...NUTRIENTS.map((n) => t("nutrition.grams", { name: t(`nutrition.nutrients.${n}`) })),
+  ];
+  const rows = entries.map((e) => [
+    e.date,
+    e.time,
+    e.name || t("nutrition.quick"),
+    tidy(e.amount),
+    e.amount === null ? "" : t(`nutrition.unitShort.${e.unit}`),
+    portionName(e.portionName),
+    tidy(e.calories, 0),
+    ...NUTRIENTS.map((n) => tidy(e[n], n === "salt" ? 2 : 1)),
+  ]);
+  return exportFile(fileName("food", "csv"), new Blob([toCsv([header, ...rows])], { type: "text/csv" }));
+}
+
+export async function exportWater(t: TFunction): Promise<boolean> {
+  const entries = await foodLogRepository.listWater(...ALWAYS);
+  const rows = entries.map((e) => [e.date, e.time, e.amount]);
+  return exportFile(fileName("water", "csv"), new Blob([toCsv([[t("workouts.date"), t("nutrition.time"), t("nutrition.amountMl")], ...rows])], { type: "text/csv" }));
+}
+
+/** Activities outside of workouts, those have a file of their own. */
+export async function exportActivity(t: TFunction): Promise<boolean> {
+  const [entries, types] = await Promise.all([foodLogRepository.listActivities(...ALWAYS), foodLogRepository.listActivityTypes()]);
+  const names = new Map(types.map((x) => [x.id, x.name]));
+  const header = [t("workouts.date"), t("nutrition.time"), t("nutrition.activity"), t("nutrition.minutes"), t("nutrition.burnedLabel")];
+  const rows = entries.map((e) => [e.date, e.time, isActivityKey(e.typeId) ? t(`nutrition.activities.${e.typeId}`) : (names.get(e.typeId) ?? ""), e.minutes ?? "", tidy(e.calories, 0)]);
+  return exportFile(fileName("activity", "csv"), new Blob([toCsv([header, ...rows])], { type: "text/csv" }));
 }
 
 /** Also returns the names of attached files that are not on the disk any more. */

@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
-import { CalendarDays, Dumbbell, HardDrive, ListChecks, RotateCcw, Ruler, Save } from "lucide-react";
+import { CalendarDays, Droplet, Dumbbell, Flame, HardDrive, ListChecks, RotateCcw, Ruler, Save, Utensils } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../components/toast/ToastProvider";
 import { Button } from "../../components/ui/Button";
@@ -9,14 +9,14 @@ import { useQuery } from "../../data/useQuery";
 import { formatFileSize } from "../../lib/format";
 import { useSettings } from "../../settings/SettingsProvider";
 import { useStatusName } from "../tasks/useStatusName";
-import { exportEvents, exportMeasurements, exportTasks, exportWorkouts, saveBackup } from "./exportFiles";
+import { exportActivity, exportEvents, exportFood, exportMeasurements, exportTasks, exportWater, exportWorkouts, saveBackup } from "./exportFiles";
 import { RestoreDialog } from "./RestoreDialog";
 
 /** A bigger copy would not fit into one string of text. */
 const MAX_FILES_BYTES = 300 * 1024 * 1024;
 const NO_FILES: AttachedFile[] = [];
 
-type Action = "backup" | "restore" | "events" | "tasks" | "workouts" | "measurements";
+type Action = "backup" | "restore" | "events" | "tasks" | "workouts" | "measurements" | "food" | "water" | "activity";
 
 /** Export, backup and restore. */
 export function DataCard() {
@@ -114,6 +114,15 @@ export function DataCard() {
             </Button>
             <Button size="sm" icon={Ruler} disabled={busy !== null} onClick={() => run("measurements", save(() => exportMeasurements(t, settings)))}>
               {t("data.exportMeasurements")}
+            </Button>
+            <Button size="sm" icon={Utensils} disabled={busy !== null} onClick={() => run("food", save(() => exportFood(t)))}>
+              {t("data.exportFood")}
+            </Button>
+            <Button size="sm" icon={Droplet} disabled={busy !== null} onClick={() => run("water", save(() => exportWater(t)))}>
+              {t("data.exportWater")}
+            </Button>
+            <Button size="sm" icon={Flame} disabled={busy !== null} onClick={() => run("activity", save(() => exportActivity(t)))}>
+              {t("data.exportActivity")}
             </Button>
           </div>
         </Part>
