@@ -69,6 +69,7 @@ export function systemDefaults(locale: string = systemLocale()): AppSettings {
     themePalette: "ink",
     colorMode: "system",
     closeToTray: true,
+    autoBackup: true,
     units,
     progressionWeight: WEIGHT_STEPS[units],
     progressionReps: 1,

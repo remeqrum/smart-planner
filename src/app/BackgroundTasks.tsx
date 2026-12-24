@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { backUpToday } from "../data/autoBackup";
 import type { EventOccurrence, EventSeries } from "../data/eventSeries";
 import { eventsRepository } from "../data/eventsRepository";
 import { useQuery } from "../data/useQuery";
@@ -11,14 +12,17 @@ import { useSettings } from "../settings/SettingsProvider";
 
 const LAST_CHECK_KEY = "smart-planner.last-reminder-check";
 const TRAY_NOTICE_KEY = "smart-planner.tray-notice-shown";
+const BACKUP_NOTICE_KEY = "smart-planner.backup-notice-date";
+/** After a copy could not be saved. */
+const BACKUP_RETRY_MS = 10 * 60_000;
 /** More reminders at once than this (after a break) come as one notification. */
 const MAX_SEPARATE = 3;
 
-/** Work that goes on while the window is hidden: reminders and the tray. Renders nothing. */
+/** Work that goes on while the window is hidden: reminders, daily copies and the tray. Renders nothing. */
 export function BackgroundTasks() {
   const { t } = useTranslation();
   const { settings } = useSettings();
-  const { closeToTray, dateFormat, timeFormat } = settings;
+  const { closeToTray, autoBackup, dateFormat, timeFormat } = settings;
   const series = useQuery<EventSeries[] | null>(() => eventsRepository.listForReminders(), null, ["events"]);
 
   useEffect(() => {
@@ -34,6 +38,30 @@ export function BackgroundTasks() {
       }),
     [t],
   );
+
+  useEffect(() => {
+    if (!autoBackup) return;
+    let busy = false;
+    let waitUntil = 0;
+    // The first tick comes some seconds after the start, so the copy does not slow it down.
+    return onReminderTick(() => {
+      if (busy || Date.now() < waitUntil) return;
+      busy = true;
+      backUpToday()
+        .catch((err: unknown) => {
+          console.error(err);
+          waitUntil = Date.now() + BACKUP_RETRY_MS;
+          const today = todayDate();
+          if (localStorage.getItem(BACKUP_NOTICE_KEY) === today) return;
+          localStorage.setItem(BACKUP_NOTICE_KEY, today);
+          return notify(t("data.autoFailedTitle"), t("data.autoFailedBody"));
+        })
+        .catch(console.error)
+        .finally(() => {
+          busy = false;
+        });
+    });
+  }, [autoBackup, t]);
 
   useEffect(() => {
     if (!series) return;

@@ -65,6 +65,30 @@ export async function exportFile(name: string, content: Blob): Promise<boolean> 
   return true;
 }
 
+/** In a plain browser the copies are kept in memory. */
+const browserBackups = new Map<string, Blob>();
+
+/** Daily copies of the data (src-tauri/src/auto_backup.rs). */
+export const autoBackups = {
+  /** The folder and the dates of its copies, the newest first. */
+  async status(): Promise<{ folder: string; dates: string[] }> {
+    if (isDesktop) return invoke("auto_backup_status");
+    return { folder: "-", dates: [...browserBackups.keys()].sort().reverse() };
+  },
+  /** Replaces the copy of the same day and removes old ones. */
+  async save(date: string, content: Blob): Promise<void> {
+    if (isDesktop) await invoke("save_auto_backup", new Uint8Array(await content.arrayBuffer()), { headers: { "x-date": date } });
+    else browserBackups.set(date, content);
+  },
+  /** Returns false when the user cancels. */
+  async chooseFolder(): Promise<boolean> {
+    return isDesktop && invoke<boolean>("choose_backup_folder");
+  },
+  async openFolder(): Promise<void> {
+    if (isDesktop) await invoke("open_backup_folder");
+  },
+};
+
 /** Opens a stored file in its default app. Throws when the file is not there. */
 export async function openAttachment(id: string, name: string): Promise<void> {
   if (isDesktop) return invoke("open_attachment", { id, name });

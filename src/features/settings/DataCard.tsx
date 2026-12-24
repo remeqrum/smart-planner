@@ -9,6 +9,7 @@ import { useQuery } from "../../data/useQuery";
 import { formatFileSize } from "../../lib/format";
 import { useSettings } from "../../settings/SettingsProvider";
 import { useStatusName } from "../tasks/useStatusName";
+import { AutoBackup } from "./AutoBackup";
 import { exportActivity, exportEvents, exportFood, exportMeasurements, exportTasks, exportWater, exportWorkouts, saveBackup } from "./exportFiles";
 import { RestoreDialog } from "./RestoreDialog";
 
@@ -101,6 +102,10 @@ export function DataCard() {
           />
         </Part>
 
+        <Part title={t("data.autoTitle")}>
+          <AutoBackup filesSize={filesSize} onError={setError} />
+        </Part>
+
         <Part title={t("data.export")} hint={t("data.exportHint")}>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" icon={CalendarDays} disabled={busy !== null} onClick={() => run("events", save(exportEvents))}>
@@ -138,12 +143,12 @@ export function DataCard() {
   );
 }
 
-function Part({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
+function Part({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
     <div>
       <h3 className="font-bold">{title}</h3>
-      <p className="mb-3 text-sm text-ink-muted">{hint}</p>
-      {children}
+      {hint && <p className="text-sm text-ink-muted">{hint}</p>}
+      <div className="mt-3">{children}</div>
     </div>
   );
 }

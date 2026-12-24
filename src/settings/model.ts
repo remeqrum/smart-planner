@@ -17,6 +17,8 @@ export interface AppSettings {
   colorMode: ColorMode;
   /** Closing the window keeps the app in the tray, so reminders still arrive. */
   closeToTray: boolean;
+  /** A copy of all data once a day. The folder is kept in src-tauri/src/auto_backup.rs. */
+  autoBackup: boolean;
   /** kg, km, cm or lb, mi, in. Values are always stored in metric units. */
   units: UnitSystem;
   /** What is added after a plan was completed: kilograms, repetitions, percent of time or distance. */
@@ -77,6 +79,7 @@ export function settingsFromStored(
     themePalette: pick(PALETTE_IDS, stored.themePalette, defaults.themePalette),
     colorMode: pick(COLOR_MODES, stored.colorMode, defaults.colorMode),
     closeToTray: pick([true, false], stored.closeToTray, defaults.closeToTray),
+    autoBackup: pick([true, false], stored.autoBackup, defaults.autoBackup),
     units: pick(UNIT_SYSTEMS, stored.units, defaults.units),
     progressionWeight: inRange(stored.progressionWeight, ...NUMBER_LIMITS.progressionWeight, defaults.progressionWeight),
     progressionReps: inRange(stored.progressionReps, ...NUMBER_LIMITS.progressionReps, defaults.progressionReps),

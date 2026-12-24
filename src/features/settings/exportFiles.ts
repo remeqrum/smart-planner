@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { readAttachedFile } from "../../data/autoBackup";
 import { createBackup } from "../../data/backup";
 import { BODY_TYPES, bodyRepository } from "../../data/bodyRepository";
 import { eventCategoriesRepository, projectsRepository, tagsRepository } from "../../data/colorListRepository";
@@ -8,10 +9,9 @@ import { foodLogRepository } from "../../data/foodLogRepository";
 import { statusIdOf, taskStatusesRepository, type TaskStatus } from "../../data/taskStatusesRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { workoutsRepository } from "../../data/workoutsRepository";
-import { blobToBase64 } from "../../lib/base64";
 import { toCsv } from "../../lib/csv";
 import { isActivityKey } from "../../lib/activities";
-import { exportFile, readAttachment } from "../../lib/desktop";
+import { exportFile } from "../../lib/desktop";
 import { formatDuration } from "../../lib/duration";
 import { eventsToIcs } from "../../lib/ics";
 import { NUTRIENTS, PORTION_KEYS } from "../../lib/nutrition";
@@ -169,11 +169,7 @@ export async function exportActivity(t: TFunction): Promise<boolean> {
 
 /** Also returns the names of attached files that are not on the disk any more. */
 export async function saveBackup(withFiles: boolean): Promise<{ saved: boolean; missing: string[] }> {
-  const readFile = async (id: string, name: string) => {
-    const blob = await readAttachment(id, name);
-    return blob && blobToBase64(blob);
-  };
-  const { backup, missing } = await createBackup(withFiles ? readFile : null);
+  const { backup, missing } = await createBackup(withFiles ? readAttachedFile : null);
   const saved = await exportFile(fileName("backup", "json"), new Blob([JSON.stringify(backup)], { type: "application/json" }));
   return { saved, missing };
 }

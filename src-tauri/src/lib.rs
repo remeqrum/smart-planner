@@ -1,4 +1,5 @@
 mod attachments;
+mod auto_backup;
 mod background;
 mod export;
 mod transaction;
@@ -75,6 +76,10 @@ pub fn run() {
             attachments::open_attachment,
             attachments::read_attachment,
             attachments::save_attachment,
+            auto_backup::auto_backup_status,
+            auto_backup::choose_backup_folder,
+            auto_backup::open_backup_folder,
+            auto_backup::save_auto_backup,
             background::configure_background,
             export::export_file,
             transaction::db_transaction,
