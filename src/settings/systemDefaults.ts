@@ -58,5 +58,6 @@ export function systemDefaults(locale: string = systemLocale()): AppSettings {
     themeStyle: "clay",
     themePalette: "amber",
     colorMode: "system",
+    closeToTray: true,
   };
 }

@@ -11,7 +11,7 @@ describe("settingsFromStored", () => {
 
   it("keeps valid stored values", () => {
     const s = settingsFromStored(
-      { language: "en", weekStart: 0, timeFormat: "12h", themeStyle: "bold", themePalette: "ocean", colorMode: "dark" },
+      { language: "en", weekStart: 0, timeFormat: "12h", themeStyle: "bold", themePalette: "ocean", colorMode: "dark", closeToTray: false },
       DEFAULTS,
     );
     expect(s).toMatchObject({
@@ -22,12 +22,13 @@ describe("settingsFromStored", () => {
       themeStyle: "bold",
       themePalette: "ocean",
       colorMode: "dark",
+      closeToTray: false,
     });
   });
 
   it("replaces invalid values with defaults", () => {
     const s = settingsFromStored(
-      { language: "de", weekStart: 3, dateFormat: 42, themeStyle: "neon", themePalette: "gold", colorMode: "dim" },
+      { language: "de", weekStart: 3, dateFormat: 42, themeStyle: "neon", themePalette: "gold", colorMode: "dim", closeToTray: "yes" },
       DEFAULTS,
     );
     expect(s).toEqual(DEFAULTS);

@@ -11,6 +11,11 @@ export function systemTimeZone(): string {
   return Temporal.Now.timeZoneId();
 }
 
+/** The current moment as an instant. */
+export function nowInstant(): string {
+  return Temporal.Now.instant().toString({ smallestUnit: "millisecond" });
+}
+
 export function todayDate(timeZone = systemTimeZone()): string {
   return Temporal.Now.plainDateISO(timeZone).toString();
 }

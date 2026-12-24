@@ -14,6 +14,8 @@ export interface AppSettings {
   themeStyle: ThemeStyleId;
   themePalette: PaletteId;
   colorMode: ColorMode;
+  /** Closing the window keeps the app in the tray, so reminders still arrive. */
+  closeToTray: boolean;
 }
 
 export const LANGUAGES: readonly Language[] = ["ru", "en"];
@@ -41,5 +43,6 @@ export function settingsFromStored(
     themeStyle: pick(THEME_STYLES, stored.themeStyle, defaults.themeStyle),
     themePalette: pick(PALETTE_IDS, stored.themePalette, defaults.themePalette),
     colorMode: pick(COLOR_MODES, stored.colorMode, defaults.colorMode),
+    closeToTray: pick([true, false], stored.closeToTray, defaults.closeToTray),
   };
 }
