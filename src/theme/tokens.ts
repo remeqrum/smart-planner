@@ -12,6 +12,12 @@ const STATUS: Record<ResolvedMode, { success: string; danger: string; info: stri
   dark: { success: "#4ade80", danger: "#f87171", info: "#60a5fa" },
 };
 
+/** Pairs of chart series, picked to be told apart with any color vision on both surfaces. */
+const CHART: Record<ResolvedMode, Record<"tasks" | "late" | "events" | "blocks", string>> = {
+  light: { tasks: "#6a4ce2", late: "#f47230", events: "#257de0", blocks: "#00b894" },
+  dark: { tasks: "#9887ef", late: "#e76624", events: "#338ced", blocks: "#00a888" },
+};
+
 /** Text color (white or near-black) with the best contrast on `bg`. */
 export function readableOn(bg: string): string {
   return contrast(WHITE, bg) >= contrast(DARK_TEXT, bg) ? WHITE : DARK_TEXT;
@@ -76,6 +82,8 @@ export function buildColorTokens(palette: Palette, mode: ResolvedMode): ColorTok
   tokens["--color-success"] = STATUS[mode].success;
   tokens["--color-danger"] = STATUS[mode].danger;
   tokens["--color-info"] = STATUS[mode].info;
+
+  for (const [name, value] of Object.entries(CHART[mode])) tokens[`--color-chart-${name}`] = value;
 
   cache.set(key, tokens);
   return tokens;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Habit, HabitSchedule } from "../data/habitsRepository";
-import { habitStats, heatmapWeeks, isDueToday, weekStartOf } from "./habitStats";
+import { habitRate, habitStats, heatmapWeeks, isDueToday, weekStartOf } from "./habitStats";
 import { addDays } from "./time";
 
 const TODAY = "2026-12-24"; // a Thursday
@@ -99,5 +99,30 @@ describe("isDueToday", () => {
     expect(isDueToday(h, new Set(["2026-12-21"]), TODAY, 1)).toBe(true);
     expect(isDueToday(h, new Set(["2026-12-21", "2026-12-22"]), TODAY, 1)).toBe(false);
     expect(isDueToday(h, new Set(["2026-12-21", TODAY]), TODAY, 1)).toBe(true);
+  });
+});
+
+describe("habitRate", () => {
+  const daily = habit({ kind: "daily" }, "2026-07-01");
+
+  it("counts planned days up to today", () => {
+    const done = new Set(["2026-07-01", "2026-07-02"]);
+    // Today is not over yet.
+    expect(habitRate(daily, done, "2026-07-01", "2026-07-31", "2026-07-05", 1)).toBe(0.5);
+    expect(habitRate(daily, done, "2026-07-01", "2026-07-05", "2026-07-20", 1)).toBe(0.4);
+  });
+
+  it("counts weeks of an N times a week habit", () => {
+    // The week of Monday 29 June is full, the one of 6 July goes on.
+    const twice = habit({ kind: "weekly", times: 2 }, "2026-06-29");
+    const done = new Set(["2026-06-29", "2026-07-02", "2026-07-06"]);
+    expect(habitRate(twice, done, "2026-06-29", "2026-07-31", "2026-07-08", 1)).toBe(1);
+    expect(habitRate(twice, done, "2026-06-29", "2026-07-07", "2026-07-08", 1)).toBe(1);
+    expect(habitRate(twice, done, "2026-06-29", "2026-07-12", "2026-07-20", 1)).toBe(0.75);
+  });
+
+  it("has no rate before the habit started or in the future", () => {
+    expect(habitRate(daily, new Set(), "2026-06-01", "2026-06-30", "2026-07-05", 1)).toBeNull();
+    expect(habitRate(daily, new Set(), "2026-08-01", "2026-08-31", "2026-07-05", 1)).toBeNull();
   });
 });

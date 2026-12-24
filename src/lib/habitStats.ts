@@ -101,6 +101,20 @@ export function habitStats(habit: Habit, done: ReadonlySet<string>, today: strin
   return { current: run, best, unit: weekly ? "weeks" : "days", rate };
 }
 
+/** Share of the plan done between two dates, 0 to 1. Null when nothing was planned. Days ahead do not count. */
+export function habitRate(habit: Habit, done: ReadonlySet<string>, start: string, end: string, today: string, firstDay: FirstDay): number | null {
+  const last = end < today ? end : today;
+  const from = start > habit.startDate ? start : habit.startDate;
+  if (last < from) return null;
+  const { schedule } = habit;
+  const weekly = schedule.kind === "weekly";
+  const items = weekly ? weekPlan(schedule.times, habit.startDate, done, from, last, firstDay) : dayPlan(habit, done, from, last);
+  // The day or week that still goes on counts once it is reached.
+  const finished = weekly ? weekStartOf(last, firstDay) < weekStartOf(today, firstDay) : last < today;
+  const counted = items.filter((item) => item.reached || !item.open || finished);
+  return counted.length === 0 ? null : counted.reduce((sum, item) => sum + item.share, 0) / counted.length;
+}
+
 /**
  * What to show on Today: scheduled habits, and "N times a week" ones until the week's goal is
  * reached. Anything done today stays visible so it can be unchecked.

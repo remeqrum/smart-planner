@@ -554,6 +554,16 @@
     font-weight: 700;
   }
 
+  /* Statistics: columns are drawn by Recharts, the rest is plain HTML */
+  .ui-chart :is(.recharts-surface, .recharts-wrapper):focus {
+    outline: none;
+  }
+  .ui-chart:has(.recharts-surface:focus-visible) {
+    border-radius: var(--radius-control);
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+    outline-offset: 2px;
+  }
+
   .ui-dialog {
     max-height: calc(100vh - 4rem);
     margin: auto;

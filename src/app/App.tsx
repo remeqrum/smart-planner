@@ -1,8 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ComingSoon } from "../components/ComingSoon";
 import { Sidebar } from "../components/Sidebar";
-import { PageHeader } from "../components/ui/PageHeader";
 import { CalendarPage } from "../features/calendar/CalendarPage";
 import { HabitsPage } from "../features/habits/HabitsPage";
 import { HealthPage } from "../features/health/HealthPage";
@@ -11,15 +9,11 @@ import { SettingsPage } from "../features/settings/SettingsPage";
 import { TasksPage } from "../features/tasks/TasksPage";
 import { TodayPage } from "../features/today/TodayPage";
 import { useEditors } from "./editors";
-import { getSection, SECTIONS, type SectionId } from "./sections";
+import { SECTIONS, type SectionId } from "./sections";
 
 // The phrase parser and the charts are loaded when they are first needed.
 const QuickEntryDialog = lazy(() => import("../features/quickEntry/QuickEntryDialog").then((m) => ({ default: m.QuickEntryDialog })));
-
-/** Sections that are placeholders for now, with the stage they arrive in. */
-const PLANNED: Partial<Record<SectionId, number>> = {
-  stats: 4,
-};
+const StatsPage = lazy(() => import("../features/stats/StatsPage").then((m) => ({ default: m.StatsPage })));
 
 export function App() {
   const { t } = useTranslation();
@@ -91,7 +85,6 @@ export function App() {
 }
 
 function SectionContent({ id }: { id: SectionId }) {
-  const { t } = useTranslation();
   switch (id) {
     case "today":
       return <TodayPage />;
@@ -103,14 +96,13 @@ function SectionContent({ id }: { id: SectionId }) {
       return <HabitsPage />;
     case "health":
       return <HealthPage />;
+    case "stats":
+      return (
+        <Suspense fallback={null}>
+          <StatsPage />
+        </Suspense>
+      );
     case "settings":
       return <SettingsPage />;
-    default:
-      return (
-        <>
-          <PageHeader title={t(`nav.${id}`)} />
-          <ComingSoon description={t(`sections.${id}`)} stage={PLANNED[id] ?? 1} color={getSection(id).color} />
-        </>
-      );
   }
 }
