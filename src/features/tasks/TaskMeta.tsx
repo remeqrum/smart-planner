@@ -42,7 +42,7 @@ export function TaskMeta({ task, today, projects, tags, hideProject = false }: T
   return (
     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
       {dueText && (
-        <span className={`inline-flex items-center gap-1 tabular-nums ${overdue ? "font-bold text-danger" : ""}`}>
+        <span className={`inline-flex items-center gap-1 tabular-nums ${overdue ? "font-semibold text-danger" : ""}`}>
           <CalendarClock size={14} strokeWidth={2.4} aria-hidden="true" />
           {overdue && <span className="sr-only">{t("tasks.overdue")}: </span>}
           {dueText}

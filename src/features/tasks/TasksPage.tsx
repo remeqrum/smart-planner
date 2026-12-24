@@ -156,7 +156,7 @@ export function TasksPage() {
         actions={
           <div className="flex flex-wrap items-center gap-4">
             <SegmentedControl size="sm" label={t("tasks.view")} value={view} onChange={setView} options={VIEWS.map((v) => ({ value: v, label: t(`tasks.views.${v}`) }))} />
-            <Button variant="primary" icon={Plus} onClick={() => newTask()}>
+            <Button size="sm" variant="primary" icon={Plus} onClick={() => newTask()}>
               {t("tasks.newTask")}
             </Button>
           </div>
@@ -243,7 +243,7 @@ export function TasksPage() {
               {groups.map((group) => (
                 <section key={group.id}>
                   {group.id !== "all" && (
-                    <h2 className="mb-1 flex items-center gap-2 px-3 text-sm font-extrabold text-ink-muted">
+                    <h2 className="mb-1 flex items-center gap-2 px-3 text-sm font-bold text-ink-muted">
                       {groupTitle(group.id)}
                       <span className="tabular-nums">{group.tasks.length}</span>
                     </h2>
@@ -333,7 +333,7 @@ function ListSection({ title, addLabel, onAdd, children }: { title: string; addL
   return (
     <div className="grid gap-1">
       <div className="flex items-center justify-between px-3">
-        <h2 className="text-xs font-extrabold tracking-wide text-ink-muted uppercase">{title}</h2>
+        <h2 className="text-sm font-bold text-ink-muted">{title}</h2>
         <IconButton icon={Plus} size={16} label={addLabel} onClick={onAdd} />
       </div>
       {children}
@@ -345,10 +345,10 @@ function LabeledSelect({ label, value, disabled, onChange, options }: { label: s
   const id = useId();
   return (
     <div className="grid gap-1">
-      <label htmlFor={id} className="text-xs font-bold text-ink-muted">
+      <label htmlFor={id} className="text-xs font-medium text-ink-muted">
         {label}
       </label>
-      <Select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="w-full py-1.5 text-sm">
+      <Select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="w-full text-sm">
         {options.map(([v, text]) => (
           <option key={v} value={v}>
             {text}

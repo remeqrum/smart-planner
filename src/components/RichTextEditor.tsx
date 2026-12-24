@@ -147,7 +147,7 @@ function LinkBar({ editor, href, autoFocus, onClose }: { editor: Editor; href: s
         </>
       )}
       {invalid && (
-        <p role="alert" className="w-full text-sm font-bold text-danger">
+        <p role="alert" className="w-full text-sm font-semibold text-danger">
           {t("editor.badAddress")}
         </p>
       )}

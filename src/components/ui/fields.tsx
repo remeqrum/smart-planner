@@ -13,12 +13,12 @@ interface FieldProps {
 export function Field({ label, htmlFor, error, errorId, className = "", children }: FieldProps) {
   return (
     <div className={`grid content-start gap-1.5 ${className}`}>
-      <label htmlFor={htmlFor} className="text-sm font-bold">
+      <label htmlFor={htmlFor} className="text-sm font-semibold">
         {label}
       </label>
       {children}
       {error && (
-        <p id={errorId} className="text-sm font-bold text-danger">
+        <p id={errorId} className="text-sm font-semibold text-danger">
           {error}
         </p>
       )}
@@ -27,7 +27,7 @@ export function Field({ label, htmlFor, error, errorId, className = "", children
 }
 
 export function TextInput({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input autoComplete="off" className={`ui-input w-full px-3 py-2 ${className}`} {...props} />;
+  return <input autoComplete="off" className={`ui-input min-h-10 w-full px-3 py-1 ${className}`} {...props} />;
 }
 
 export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -35,5 +35,5 @@ export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HT
 }
 
 export function Select({ className = "", ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={`ui-input cursor-pointer px-3 py-2 ${className}`} {...props} />;
+  return <select className={`ui-input min-h-10 cursor-pointer px-3 py-1 ${className}`} {...props} />;
 }

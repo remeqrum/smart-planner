@@ -9,8 +9,8 @@ const VARIANTS = {
 } as const;
 
 const SIZES = {
-  sm: { box: "gap-1.5 px-3 py-1.5 text-sm", icon: 16 },
-  md: { box: "gap-2 px-4 py-2", icon: 18 },
+  sm: { box: "min-h-9 gap-1.5 px-3 py-1 text-sm", icon: 16 },
+  md: { box: "min-h-10 gap-2 px-4 py-1", icon: 18 },
 } as const;
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

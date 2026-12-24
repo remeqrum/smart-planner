@@ -71,7 +71,7 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
 
   const discardPrompt = (
     <>
-      <p role="alert" className="min-w-0 flex-1 text-sm font-bold">
+      <p role="alert" className="min-w-0 flex-1 text-sm font-semibold">
         {t("common.unsavedChanges")}
       </p>
       <Button variant="danger" onClick={onClose}>
@@ -85,9 +85,10 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
 
   const body = (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-5">{open && children}</div>
+      {/* The top padding leaves room for the focus ring of the first field. */}
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-1.5 pb-5">{open && children}</div>
       {failed && (
-        <p role="alert" className="px-6 pb-3 text-sm font-bold text-danger">
+        <p role="alert" className="px-6 pb-3 text-sm font-semibold text-danger">
           {t(failed === "save" ? "common.saveFailed" : "common.wrongFields")}
         </p>
       )}
@@ -126,7 +127,7 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
       }}
     >
       <div className="flex max-h-[calc(100vh-4rem)] flex-col">
-        <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-4">
+        <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-2.5">
           <h2 id={titleId} className="ui-heading text-lg">
             {title}
           </h2>

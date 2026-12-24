@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
         {toast && (
           <div key={toast.key} className="ui-toast pointer-events-auto flex items-center gap-3 py-2 pr-2 pl-4 text-sm">
-            <span className="font-bold">{toast.message}</span>
+            <span className="font-semibold">{toast.message}</span>
             {toast.actionLabel && toast.onAction && (
               <button
                 type="button"

@@ -70,7 +70,7 @@ export function DataCard() {
             <label className={`mb-3 flex items-start gap-3 ${tooBig ? "opacity-60" : "cursor-pointer"}`}>
               <input type="checkbox" className="ui-checkbox mt-0.5 shrink-0" checked={withFiles} disabled={tooBig} onChange={(e) => setFilesWanted(e.target.checked)} />
               <span>
-                <span className="block font-bold">{t("data.withFiles", { size: formatFileSize(filesSize, settings.language) })}</span>
+                <span className="block font-medium">{t("data.withFiles", { size: formatFileSize(filesSize, settings.language) })}</span>
                 <span className="block text-sm text-ink-muted">
                   {t(tooBig ? "data.filesTooBig" : "data.withFilesHint", { size: formatFileSize(MAX_FILES_BYTES, settings.language) })}
                 </span>
@@ -128,7 +128,7 @@ export function DataCard() {
         </Part>
 
         {error && (
-          <p role="alert" className="text-sm font-bold text-danger">
+          <p role="alert" className="text-sm font-semibold text-danger">
             {error}
           </p>
         )}

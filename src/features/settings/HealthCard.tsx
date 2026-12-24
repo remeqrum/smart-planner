@@ -39,7 +39,7 @@ export function HealthCard({ save }: HealthCardProps) {
     <Card title={t("settings.health")} icon={HeartPulse} color="var(--color-section-settings)">
       <div className="grid gap-5">
         <div>
-          <p className="mb-2 text-sm font-bold">{t("settings.units")}</p>
+          <p className="mb-2 text-sm font-semibold">{t("settings.units")}</p>
           <SegmentedControl label={t("settings.units")} value={units} onChange={changeUnits} options={UNIT_SYSTEMS.map((u) => ({ value: u, label: t(`settings.unitSystems.${u}`) }))} />
         </div>
         <fieldset>

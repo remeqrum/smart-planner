@@ -43,7 +43,7 @@ export function ColorListCard({ title, icon, items, repository, emptyText, creat
           {items.map((item) => (
             <li key={item.id} className="flex items-center gap-3 rounded-control px-3 py-1.5 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
               <ColorDot color={item.color} size={12} />
-              <span className="min-w-0 flex-1 truncate font-bold">{item.name}</span>
+              <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
               <IconButton icon={Pencil} size={16} label={t("tasks.editNamed", { name: item.name })} onClick={() => setEditing({ item })} />
             </li>
           ))}

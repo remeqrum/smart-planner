@@ -66,12 +66,12 @@ export function App() {
     <div className="flex h-full">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:font-bold focus:text-ink focus:shadow-control"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-ink focus:shadow-control"
       >
         {t("nav.skipToContent")}
       </a>
       <Sidebar active={active} onSelect={setActive} onSearch={() => setSearching(true)} onQuickEntry={() => setQuickEntry(true)} />
-      <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto px-10 py-8 focus:outline-none">
+      <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 overflow-y-auto px-10 py-8 focus:outline-none">
         <SectionContent id={active} />
       </main>
       {searching && <SearchDialog onClose={() => setSearching(false)} />}

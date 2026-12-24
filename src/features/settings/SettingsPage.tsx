@@ -118,7 +118,7 @@ export function SettingsPage() {
         <DataCard />
 
         {error && (
-          <p role="alert" className="rounded-control border-2 border-danger bg-surface px-4 py-3 font-bold text-danger">
+          <p role="alert" className="rounded-control border-2 border-danger bg-surface px-4 py-3 font-semibold text-danger">
             {t("settings.saveError")}: {error}
           </p>
         )}
@@ -130,7 +130,7 @@ export function SettingsPage() {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <p className="mb-2 text-sm font-bold">{label}</p>
+      <p className="mb-2 text-sm font-semibold">{label}</p>
       {children}
     </div>
   );

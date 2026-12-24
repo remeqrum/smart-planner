@@ -23,7 +23,7 @@ export function AppearanceCard({ save }: AppearanceCardProps) {
     <Card title={t("settings.appearance")} icon={PaletteIcon} color="var(--color-section-settings)">
       <div className="grid gap-6">
         <div>
-          <p id="theme-style-label" className="mb-2 text-sm font-bold">
+          <p id="theme-style-label" className="mb-2 text-sm font-semibold">
             {t("settings.style")}
           </p>
           <div
@@ -45,7 +45,7 @@ export function AppearanceCard({ save }: AppearanceCardProps) {
         </div>
 
         <div>
-          <p id="theme-palette-label" className="mb-2 text-sm font-bold">
+          <p id="theme-palette-label" className="mb-2 text-sm font-semibold">
             {t("settings.palette")}
           </p>
           <div
@@ -65,7 +65,7 @@ export function AppearanceCard({ save }: AppearanceCardProps) {
                   aria-checked={selected}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => save("themePalette", palette.id)}
-                  className="group flex w-20 cursor-pointer flex-col items-center gap-1.5 rounded-control p-1.5 text-xs font-bold transition-[background-color] duration-150 ease-out hover:bg-surface-alt"
+                  className="group flex w-20 cursor-pointer flex-col items-center gap-1.5 rounded-control p-1.5 text-xs font-semibold transition-[background-color] duration-150 ease-out hover:bg-surface-alt"
                 >
                   <span
                     aria-hidden="true"
@@ -93,7 +93,7 @@ export function AppearanceCard({ save }: AppearanceCardProps) {
         </div>
 
         <div>
-          <p className="mb-2 text-sm font-bold">{t("settings.mode")}</p>
+          <p className="mb-2 text-sm font-semibold">{t("settings.mode")}</p>
           <SegmentedControl
             label={t("settings.mode")}
             value={settings.colorMode}
@@ -139,7 +139,7 @@ function StyleOption({ style, label, selected, onSelect }: StyleOptionProps) {
           </div>
         </div>
       </div>
-      <span className="mt-2 flex items-center justify-between text-sm font-bold">
+      <span className="mt-2 flex items-center justify-between text-sm font-semibold">
         {label}
         {selected && <Check size={16} strokeWidth={3} aria-hidden="true" className="text-ink" />}
       </span>

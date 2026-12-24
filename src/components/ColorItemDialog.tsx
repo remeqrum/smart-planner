@@ -80,7 +80,7 @@ export function ColorItemDialog({ title, item, usedColors, onSave, onDelete, onC
           />
         </Field>
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("common.color")}</span>
+          <span className="text-sm font-semibold">{t("common.color")}</span>
           <ColorSwatches label={t("common.color")} value={color} onChange={setColor} />
         </div>
       </div>

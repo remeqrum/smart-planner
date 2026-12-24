@@ -156,7 +156,7 @@ function Column({ id, name, count, onEdit, onAdd, onShowMore, children }: Column
   return (
     <section ref={ref} aria-label={name} className="ui-board-column flex min-w-52 flex-1 basis-0 flex-col p-2.5" data-drop-target={isDropTarget || undefined}>
       <header className="mb-2 flex items-center gap-1 pl-1.5">
-        <h2 className="min-w-0 truncate text-sm font-extrabold">{name}</h2>
+        <h2 className="min-w-0 truncate text-sm font-bold">{name}</h2>
         <span className="ml-1 text-sm text-ink-muted tabular-nums">{count}</span>
         <span className="flex-1" />
         <IconButton icon={Pencil} size={14} label={t("tasks.editNamed", { name })} onClick={onEdit} />
@@ -201,7 +201,7 @@ const BoardCard = memo(function BoardCard({ task, index, column, today, projects
         <button
           type="button"
           onClick={() => onOpen(task.id)}
-          className={`line-clamp-3 w-full cursor-pointer text-left text-sm font-bold break-words ${done ? "text-ink-muted line-through" : ""}`}
+          className={`line-clamp-3 w-full cursor-pointer text-left text-sm font-medium break-words ${done ? "text-ink-muted line-through" : ""}`}
         >
           {task.title}
         </button>

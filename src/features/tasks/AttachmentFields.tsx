@@ -75,11 +75,11 @@ export function AttachmentFields({ value, onChange }: AttachmentFieldsProps) {
             <li key={item.key} className="flex items-center gap-2">
               <FileIcon size={16} strokeWidth={2.4} aria-hidden="true" className="shrink-0 text-ink-muted" />
               {item.id ? (
-                <button type="button" onClick={() => open(item)} className="min-w-0 cursor-pointer truncate text-left font-bold hover:underline">
+                <button type="button" onClick={() => open(item)} className="min-w-0 cursor-pointer truncate text-left font-medium hover:underline">
                   {item.name}
                 </button>
               ) : (
-                <span className="min-w-0 truncate font-bold">{item.name}</span>
+                <span className="min-w-0 truncate font-medium">{item.name}</span>
               )}
               <span className="shrink-0 text-xs text-ink-muted tabular-nums">{formatFileSize(item.size, settings.language)}</span>
               <span className="flex-1" />
@@ -106,7 +106,7 @@ export function AttachmentFields({ value, onChange }: AttachmentFieldsProps) {
         />
       </div>
       {error && (
-        <p role="alert" className="text-sm font-bold text-danger">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {error}
         </p>
       )}

@@ -62,7 +62,7 @@ export function RestoreDialog({ backup, onClose }: { backup: Backup; onClose: ()
           {(["events", "tasks", "habits", "workout_sessions", "food_entries", "attachments", "progress_photos"] as const).map((table) => (
             <div key={table} className="contents">
               <dt className="text-ink-muted">{t(`data.counts.${table}`)}</dt>
-              <dd className="text-right font-bold tabular-nums">{(table === "attachments" ? attachments : alive(table)).length}</dd>
+              <dd className="text-right font-semibold tabular-nums">{(table === "attachments" ? attachments : alive(table)).length}</dd>
             </div>
           ))}
         </dl>
@@ -72,7 +72,7 @@ export function RestoreDialog({ backup, onClose }: { backup: Backup; onClose: ()
         </p>
         {withoutFiles && <p className="text-sm text-ink-muted">{t("data.withoutFiles")}</p>}
         {error && (
-          <p role="alert" className="text-sm font-bold text-danger">
+          <p role="alert" className="text-sm font-semibold text-danger">
             {error}
           </p>
         )}

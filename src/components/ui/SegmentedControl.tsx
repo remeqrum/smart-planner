@@ -33,7 +33,7 @@ export function SegmentedControl<T extends string | number>({
             aria-checked={selected}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
-            className={`ui-choice py-2 ${size === "sm" ? "px-3 text-sm" : "px-4"}`}
+            className={`ui-choice py-1 ${size === "sm" ? "min-h-9 px-3 text-sm" : "min-h-10 px-4"}`}
           >
             {option.label}
           </button>

@@ -79,6 +79,8 @@
     --shadow-control: 3px 3px 0 var(--color-clay-shadow);
     --button-border-color: var(--color-primary-edge);
     --shadow-button: 3px 3px 0 var(--color-primary-shadow);
+    --choice-on-border: var(--color-brand);
+    --choice-on-shadow: none;
     --shadow-icon: inset -2px -2px 0 rgb(0 0 0 / 0.15);
 
     --sidebar-bg: var(--color-sidebar);
@@ -116,6 +118,8 @@
     --shadow-control: none;
     --button-border-color: transparent;
     --shadow-button: none;
+    --choice-on-border: var(--color-brand);
+    --choice-on-shadow: none;
     --shadow-icon: none;
 
     --sidebar-bg: var(--color-surface);
@@ -153,6 +157,8 @@
     --shadow-control: none;
     --button-border-color: var(--color-ink);
     --shadow-button: none;
+    --choice-on-border: var(--color-ink);
+    --choice-on-shadow: inset 0 -4px 0 var(--color-primary);
     --shadow-icon: none;
 
     --sidebar-bg: var(--color-inverse-bg);
@@ -162,9 +168,9 @@
     --sidebar-border-width: 0px;
     --sidebar-border: var(--color-inverse-bg);
     --nav-hover-bg: color-mix(in oklab, var(--color-inverse-fg) 10%, transparent);
-    --nav-active-bg: var(--color-primary);
-    --nav-active-fg: var(--color-on-primary);
-    --nav-active-border: transparent;
+    --nav-active-bg: color-mix(in oklab, var(--color-inverse-fg) 14%, transparent);
+    --nav-active-fg: var(--color-inverse-fg);
+    --nav-active-border: var(--color-inverse-accent);
     --nav-active-shadow: none;
   }
 
@@ -226,7 +232,7 @@
     box-shadow: var(--shadow-card);
   }
 
-  /* Selectable option (segmented controls, pickers) */
+  /* Selectable option (segmented controls, pickers). The chosen one is tinted, solid color is for actions. */
   .ui-choice {
     cursor: pointer;
     border: var(--control-border-width) solid var(--control-border-color);
@@ -234,7 +240,7 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     box-shadow: var(--shadow-control);
-    font-weight: 700;
+    font-weight: 600;
     transition:
       background-color 150ms ease-out,
       box-shadow 150ms ease-out,
@@ -247,10 +253,17 @@
     transform: translate(1px, 1px);
   }
   :is(.ui-choice[aria-checked="true"], .ui-choice[aria-pressed="true"]) {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-    border-color: var(--button-border-color);
-    box-shadow: var(--shadow-button);
+    background-color: var(--color-primary-soft);
+    border-color: var(--choice-on-border);
+    box-shadow: var(--choice-on-shadow);
+  }
+  /* Small second line of an option */
+  .ui-choice-hint {
+    color: var(--color-ink-muted);
+    font-weight: 400;
+  }
+  :is([aria-checked="true"], [aria-pressed="true"]) > .ui-choice-hint {
+    color: inherit;
   }
 
   .ui-button-primary {
@@ -291,7 +304,7 @@
     border: 2px solid transparent;
     border-radius: var(--radius-control);
     color: var(--sidebar-muted);
-    font-weight: 700;
+    font-weight: 600;
     transition:
       background-color 150ms ease-out,
       color 150ms ease-out,
@@ -314,7 +327,7 @@
     border: var(--control-border-width) solid transparent;
     border-radius: var(--radius-control);
     color: var(--color-ink-muted);
-    font-weight: 700;
+    font-weight: 600;
     transition:
       background-color 150ms ease-out,
       color 150ms ease-out;
@@ -388,7 +401,7 @@
     border-radius: var(--radius-control);
     background-color: var(--color-surface);
     color: var(--color-ink-muted);
-    font-weight: 700;
+    font-weight: 600;
     transition:
       background-color 150ms ease-out,
       border-color 150ms ease-out;
@@ -431,7 +444,7 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     box-shadow: var(--shadow-control);
-    font-weight: 700;
+    font-weight: 600;
     transition:
       background-color 150ms ease-out,
       transform 150ms ease-out;
@@ -446,7 +459,7 @@
     cursor: pointer;
     border-radius: var(--radius-control);
     color: var(--color-ink-muted);
-    font-weight: 700;
+    font-weight: 600;
     transition:
       background-color 150ms ease-out,
       color 150ms ease-out;
@@ -460,7 +473,7 @@
     border: var(--control-border-width) solid color-mix(in oklab, var(--color-danger) 45%, transparent);
     border-radius: var(--radius-control);
     color: var(--color-danger);
-    font-weight: 700;
+    font-weight: 600;
     transition: background-color 150ms ease-out;
   }
   .ui-button-danger:hover {
@@ -551,7 +564,7 @@
     border-radius: 999px;
     background-color: var(--color-surface-alt);
     color: var(--color-ink);
-    font-weight: 700;
+    font-weight: 500;
   }
 
   /* Statistics: columns are drawn by Recharts, the rest is plain HTML */
@@ -627,6 +640,22 @@
   }
   .ui-fc-due svg {
     color: var(--fc-event-color);
+  }
+  .ui-fc-done {
+    border-color: transparent !important;
+    border-left-color: color-mix(in oklab, var(--fc-event-color) 55%, transparent) !important;
+    background-color: color-mix(in oklab, var(--color-ink) 4%, var(--color-surface)) !important;
+    background-image: none !important;
+    color: var(--color-ink-muted) !important;
+  }
+  .ui-fc-due.ui-fc-done {
+    border-left-color: transparent !important;
+  }
+  .ui-fc-due.ui-fc-done svg {
+    color: inherit;
+  }
+  .ui-fc-done .ui-checkbox {
+    accent-color: var(--color-ink-muted);
   }
 
   /* FullCalendar (classic theme) wired to the app tokens, so it follows style, palette and mode.

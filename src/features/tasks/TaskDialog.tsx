@@ -260,7 +260,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <div className="flex items-center gap-2">
-            <label htmlFor={ids.status} className="text-sm font-bold">
+            <label htmlFor={ids.status} className="text-sm font-semibold">
               {t("board.column")}
             </label>
             <Select
@@ -282,7 +282,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
             </Select>
           </div>
           {taskId && (
-            <label className="flex w-fit cursor-pointer items-center gap-2 font-bold">
+            <label className="flex w-fit cursor-pointer items-center gap-2 font-medium">
               <input type="checkbox" className="ui-checkbox" checked={form.completed} onChange={(e) => update({ completed: e.target.checked })} />
               {t("tasks.completed")}
             </label>
@@ -299,7 +299,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
             </div>
           </Field>
           <div className="grid content-start gap-1.5">
-            <span className="text-sm font-bold">{t("tasks.priority")}</span>
+            <span className="text-sm font-semibold">{t("tasks.priority")}</span>
             <SegmentedControl
               label={t("tasks.priority")}
               value={form.priority}
@@ -323,7 +323,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         )}
 
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("tasks.project")}</span>
+          <span className="text-sm font-semibold">{t("tasks.project")}</span>
           <ColorItemPicker
             label={t("tasks.project")}
             items={projects}
@@ -336,7 +336,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         </div>
 
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("tasks.tags")}</span>
+          <span className="text-sm font-semibold">{t("tasks.tags")}</span>
           <ColorItemPicker
             label={t("tasks.tags")}
             items={tags}
@@ -349,7 +349,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         </div>
 
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("common.description")}</span>
+          <span className="text-sm font-semibold">{t("common.description")}</span>
           <RichTextEditor label={t("common.description")} value={form.description} placeholder={t("tasks.descriptionPlaceholder")} onChange={(description) => update({ description })} />
         </div>
 
@@ -411,7 +411,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         <div>
           <AttachmentFields value={files} onChange={setFiles} />
           {fileError && (
-            <p role="alert" className="mt-2 text-sm font-bold text-danger">
+            <p role="alert" className="mt-2 text-sm font-semibold text-danger">
               {fileError}
             </p>
           )}

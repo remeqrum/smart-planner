@@ -42,13 +42,12 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
         <button
           type="button"
           onClick={() => onOpen(task.id)}
-          className={`block max-w-full cursor-pointer truncate text-left font-bold ${done ? "text-ink-muted line-through" : ""}`}
+          className={`block max-w-full cursor-pointer truncate text-left font-medium ${done ? "text-ink-muted line-through" : ""}`}
         >
           {task.title}
         </button>
         <TaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} />
       </div>
-      <PriorityFlag priority={task.priority} />
       <IconButton
         icon={Trash2}
         size={16}
@@ -56,6 +55,10 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
         onClick={remove}
         className="-my-1 opacity-0 transition-[opacity,background-color,color] duration-150 ease-out group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100"
       />
+      {/* As wide as an icon button, so flags stand in line with the one in the card header. */}
+      <span className="grid w-7.5 shrink-0 justify-items-center">
+        <PriorityFlag priority={task.priority} />
+      </span>
     </li>
   );
 });
