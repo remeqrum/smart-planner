@@ -81,7 +81,7 @@ export function PresetDialog({ preset, onStart, onClose }: PresetDialogProps) {
                     {byId.get(e.exerciseId)?.name}
                     {e.note && <span className="block text-xs text-ink-muted">{e.note}</span>}
                   </span>
-                  <span className="shrink-0 font-bold tabular-nums">{text.plan(e, byId.get(e.exerciseId)?.type ?? "weight")}</span>
+                  <span className="shrink-0 font-semibold tabular-nums">{text.plan(e, byId.get(e.exerciseId)?.type ?? "weight")}</span>
                 </li>
               ))}
             </ul>

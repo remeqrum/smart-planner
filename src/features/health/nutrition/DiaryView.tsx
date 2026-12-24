@@ -66,7 +66,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
           <TextInput type="date" className="w-auto" aria-label={t("workouts.date")} value={date} onChange={(e) => e.target.value && show(e.target.value)} />
           <IconButton icon={ChevronRight} label={t("nutrition.nextDay")} onClick={() => show(addDays(date, 1))} />
         </div>
-        <p aria-live="polite" className="font-bold">
+        <p aria-live="polite" className="font-semibold">
           {[relative, weekdayName(weekdayOf(date), settings.language)].filter(Boolean).join(", ")}
         </p>
         {date !== today && (
@@ -99,10 +99,10 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
                     <button type="button" onClick={() => editors.logFood({ entry: e })} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-control py-2 pl-3 text-left">
                       <span className="w-16 shrink-0 text-sm text-ink-muted tabular-nums">{text.time(e.time)}</span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-bold">{text.entryName(e)}</span>
+                        <span className="block truncate font-medium">{text.entryName(e)}</span>
                         <span className="block truncate text-xs text-ink-muted tabular-nums">{[text.entryAmount(e), text.macros(e)].filter(Boolean).join(" · ")}</span>
                       </span>
-                      <span className="shrink-0 font-bold tabular-nums">{text.kcal(e.calories)}</span>
+                      <span className="shrink-0 font-semibold tabular-nums">{text.kcal(e.calories)}</span>
                     </button>
                     <IconButton icon={CopyPlus} size={16} label={t("nutrition.copyNamed", { name: text.entryName(e) })} onClick={() => setCopying(e)} />
                     <IconButton icon={Trash2} size={16} label={t("nutrition.deleteNamed", { name: text.entryName(e) })} onClick={() => remove(e)} />
@@ -115,7 +115,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
           <Card
             title={t("nutrition.burnedTitle")}
             icon={Flame}
-            color="var(--color-section-today)"
+            color={COLOR}
             action={
               <Button size="sm" icon={Plus} onClick={() => setActivity({})}>
                 {t("nutrition.addActivity")}
@@ -154,7 +154,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
               {target && available !== null && left !== null ? (
                 <>
                   <p className="tabular-nums">
-                    <span className="block text-sm font-bold text-ink-muted">{t(left >= 0 ? "nutrition.left" : "nutrition.tooMuch")}</span>
+                    <span className="block text-sm font-medium text-ink-muted">{t(left >= 0 ? "nutrition.left" : "nutrition.tooMuch")}</span>
                     <span className="text-3xl font-extrabold">{text.kcal(Math.abs(left))}</span>
                   </p>
                   <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm tabular-nums">
@@ -168,7 +168,7 @@ export function DiaryView({ onOpenTargets }: { onOpenTargets: () => void }) {
                     ).map(([key, value]) => (
                       <div key={key} className="contents">
                         <dt className="text-ink-muted">{t(`nutrition.${key}`)}</dt>
-                        <dd className="text-right font-bold">{text.kcal(value)}</dd>
+                        <dd className="text-right font-semibold">{text.kcal(value)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -200,10 +200,10 @@ function BurnedRow({ name, details, value, onOpen }: { name: string; details: st
     <li>
       <button type="button" onClick={onOpen} className="flex w-full cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-left transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-bold">{name}</span>
+          <span className="block truncate font-medium">{name}</span>
           <span className="block text-xs text-ink-muted tabular-nums">{details.filter(Boolean).join(" · ")}</span>
         </span>
-        <span className="shrink-0 font-bold tabular-nums">{value}</span>
+        <span className="shrink-0 font-semibold tabular-nums">{value}</span>
       </button>
     </li>
   );

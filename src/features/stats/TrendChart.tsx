@@ -49,7 +49,7 @@ export function TrendChart({ label, series, rows, span, formatDate, formatShortD
             <p key={s.key} className="flex items-center gap-2">
               <Mark series={s} />
               <span className="flex-1 text-ink-muted">{s.name}</span>
-              <span className="font-bold tabular-nums">{format(value)}</span>
+              <span className="font-semibold tabular-nums">{format(value)}</span>
             </p>
           );
         })}
@@ -105,7 +105,7 @@ export function TrendChart({ label, series, rows, span, formatDate, formatShortD
         </ResponsiveContainer>
       </div>
       <details className="text-sm">
-        <summary className="w-fit cursor-pointer rounded-control font-bold text-ink-muted">{t("stats.showTable")}</summary>
+        <summary className="w-fit cursor-pointer rounded-control font-medium text-ink-muted">{t("stats.showTable")}</summary>
         <div className="mt-2 max-h-72 overflow-auto">
           <table className="w-full text-left tabular-nums">
             <thead>

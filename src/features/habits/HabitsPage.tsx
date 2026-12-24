@@ -35,7 +35,7 @@ export function HabitsPage() {
       <PageHeader
         title={t("nav.habits")}
         actions={
-          <Button variant="primary" icon={Plus} onClick={() => setEditing({})}>
+          <Button size="sm" variant="primary" icon={Plus} onClick={() => setEditing({})}>
             {t("habits.new")}
           </Button>
         }
@@ -46,7 +46,7 @@ export function HabitsPage() {
         <div className="grid grid-cols-1 gap-5">
           <div className="-my-1 flex items-center gap-1">
             <IconButton icon={ChevronLeft} label={t("habits.previousWeek")} onClick={() => setWeeksBack(weeksBack + 1)} />
-            <span aria-live="polite" className="font-bold tabular-nums">
+            <span aria-live="polite" className="font-semibold tabular-nums">
               {formatDateString(week[0], settings.dateFormat)} - {formatDateString(week[6], settings.dateFormat)}
             </span>
             <IconButton icon={ChevronRight} label={t("habits.nextWeek")} disabled={weeksBack === 0} onClick={() => setWeeksBack(weeksBack - 1)} />

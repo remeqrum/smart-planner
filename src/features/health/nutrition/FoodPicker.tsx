@@ -63,14 +63,14 @@ export function FoodPicker({ label, query, onQuery, sections, empty, onPick }: F
           value={query}
           onChange={(e) => onQuery(e.target.value)}
           onKeyDown={onKeyDown}
-          className="ui-input w-full py-2.5 pr-3 pl-10"
+          className="ui-input min-h-10 w-full py-1 pr-3 pl-10"
         />
       </div>
       <div id={`${id}-list`} role="listbox" aria-label={label} className="grid h-[44vh] content-start gap-3 overflow-y-auto">
         {sections.map((section) =>
           section.items.length === 0 ? null : (
             <div key={section.title} role="group" aria-label={section.title} className="grid grid-cols-1 gap-0.5">
-              <p aria-hidden="true" className="px-3 text-xs font-bold text-ink-muted">
+              <p aria-hidden="true" className="px-3 text-xs font-medium text-ink-muted">
                 {section.title}
               </p>
               {section.items.map(({ item, details }) => {
@@ -86,7 +86,7 @@ export function FoodPicker({ label, query, onQuery, sections, empty, onPick }: F
                     onClick={() => onPick(item)}
                     className={`cursor-pointer rounded-control px-3 py-1.5 ${i === at ? "bg-surface-alt" : ""}`}
                   >
-                    <span className="block font-bold">{item.name}</span>
+                    <span className="block font-medium">{item.name}</span>
                     <span className="block text-xs text-ink-muted tabular-nums">{details}</span>
                   </div>
                 );

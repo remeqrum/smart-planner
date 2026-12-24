@@ -62,7 +62,7 @@ export function JournalView() {
               return (
                 <li key={w.id} className="flex items-center gap-2 rounded-control pr-3 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
                   <button type="button" onClick={() => editors.openWorkout(w.id)} className="min-w-0 flex-1 cursor-pointer rounded-control py-2 pl-3 text-left">
-                    <span className="block truncate font-bold">{w.title}</span>
+                    <span className="block truncate font-medium">{w.title}</span>
                     <span className="block text-xs text-ink-muted tabular-nums">
                       {[day(w.date), w.allDay ? "" : formatInstantTime(w.start, settings.timeFormat), t(`workouts.locations.${w.location}`)].filter(Boolean).join(" · ")}
                     </span>
@@ -108,7 +108,7 @@ export function JournalView() {
                 return (
                   <li key={s.id}>
                     <button type="button" onClick={() => editors.openSession(s.id)} className="w-full cursor-pointer rounded-control px-3 py-2 text-left transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
-                      <span className="block truncate font-bold">{s.title}</span>
+                      <span className="block truncate font-medium">{s.title}</span>
                       <span className="block text-xs text-ink-muted tabular-nums">{facts.filter(Boolean).join(" · ")}</span>
                     </button>
                   </li>

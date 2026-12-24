@@ -13,7 +13,7 @@ import { eventsRepository, type EventOccurrence } from "../../data/eventsReposit
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
 import { useEventCategories, usePlannedWorkouts, useProjects, useQuery, useTags } from "../../data/useQuery";
-import { formatDate, formatInstantTime, formatLongDay } from "../../lib/format";
+import { formatInstantTime, formatLongDay } from "../../lib/format";
 import { dateToJs, dayBounds, fromInstant } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
@@ -22,7 +22,7 @@ import { TodayHabits } from "../habits/TodayHabits";
 import { TodayNutrition } from "../health/nutrition/TodayNutrition";
 import { TodayWorkout } from "../health/workouts/TodayWorkout";
 import { TaskRow } from "../tasks/TaskRow";
-import { sortTasks } from "../tasks/taskFilters";
+import { isOverdue, sortTasks } from "../tasks/taskFilters";
 import { useCompleteTask } from "../tasks/useCompleteTask";
 
 const NO_EVENTS: EventOccurrence[] = [];
@@ -94,9 +94,21 @@ export function TodayPage() {
     return entries.sort((a, b) => (a.at === "" || b.at === "" ? a.at.length - b.at.length : Date.parse(a.at) - Date.parse(b.at)));
   }, [events, blocks]);
 
+  const open = tasks.filter((task) => task.completedAt === null);
+  const overdue = open.filter((task) => isOverdue(task, today)).length;
+  const dueToday = open.length - overdue;
+  const loaded = events !== NO_EVENTS && allTasks !== NO_TASKS;
+  const summary = [
+    events.length > 0 && t("today.eventsCount", { count: events.length }),
+    dueToday > 0 && t("today.tasksCount", { count: dueToday }),
+    overdue > 0 && t("today.overdueCount", { count: overdue }),
+  ]
+    .filter(Boolean)
+    .join(", ");
+
   return (
     <>
-      <PageHeader title={formatLongDay(now, settings.language)} subtitle={formatDate(now, settings.dateFormat)} />
+      <PageHeader title={formatLongDay(now, settings.language)} subtitle={loaded ? summary || t("today.nothingPlanned") : "\u00a0"} />
       {labels.length > 0 && (
         <ul aria-label={t("dayLabels.today")} className="-mt-3 mb-6 flex flex-wrap gap-2">
           {labels.map((label) => (
@@ -179,7 +191,7 @@ export function TodayPage() {
         <Card
           title={t("today.nutrition")}
           icon={Salad}
-          color="var(--color-section-today)"
+          color="var(--color-section-health)"
           className="xl:col-span-2"
           action={<IconButton icon={Plus} label={t("nutrition.addFood")} onClick={() => editors.logFood()} />}
         >
@@ -204,7 +216,7 @@ function ScheduleRow({ title, details, marker, done = false, onOpen }: ScheduleR
     <li className="flex items-center gap-3 rounded-control pl-3 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
       <span className="grid w-5 shrink-0 place-items-center">{marker}</span>
       <button type="button" onClick={onOpen} className="min-w-0 flex-1 cursor-pointer rounded-control py-2 pr-3 text-left">
-        <span className={`block truncate font-bold ${done ? "text-ink-muted line-through" : ""}`}>{title}</span>
+        <span className={`block truncate font-medium ${done ? "text-ink-muted line-through" : ""}`}>{title}</span>
         <span className="block text-xs text-ink-muted tabular-nums">{details}</span>
       </button>
     </li>

@@ -31,7 +31,7 @@ export function TodayWorkout({ today }: { today: string }) {
       {planned.map((w) => (
         <li key={w.id} className="flex items-center gap-2 rounded-control pr-3 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
           <button type="button" onClick={() => editors.openWorkout(w.id)} className="min-w-0 flex-1 cursor-pointer rounded-control py-2 pl-3 text-left">
-            <span className="block truncate font-bold">{w.title}</span>
+            <span className="block truncate font-medium">{w.title}</span>
             <span className="block text-xs text-ink-muted tabular-nums">{[w.allDay ? "" : formatInstantTime(w.start, timeFormat), t(`workouts.locations.${w.location}`)].filter(Boolean).join(" · ")}</span>
             <span className="line-clamp-2 text-xs text-ink-muted">{exercisesOf(w.templateId)}</span>
           </button>
@@ -47,7 +47,7 @@ export function TodayWorkout({ today }: { today: string }) {
       {free.map((s) => (
         <li key={s.id} className="flex items-center gap-2 rounded-control pr-3 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
           <button type="button" onClick={() => editors.openSession(s.id)} className="min-w-0 flex-1 cursor-pointer rounded-control py-2 pl-3 text-left">
-            <span className="block truncate font-bold">{s.title}</span>
+            <span className="block truncate font-medium">{s.title}</span>
             <span className="block text-xs text-ink-muted">{t(`workouts.locations.${s.location}`)}</span>
           </button>
           <StatusChip status="done" />

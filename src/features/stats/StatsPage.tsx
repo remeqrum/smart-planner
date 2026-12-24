@@ -11,13 +11,14 @@ import { eventsRepository, type EventOccurrence } from "../../data/eventsReposit
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
 import { useEventCategories, useExercises, useHabits, usePlannedWorkouts, useProjects, useQuery, useSessions, useTags, useTargets } from "../../data/useQuery";
-import { formatDateString } from "../../lib/format";
+import { formatDateString, formatPercent } from "../../lib/format";
 import { habitRate, habitStats } from "../../lib/habitStats";
 import { finishedSpan, periodNutrition } from "../../lib/nutritionStats";
 import { comparedSpan, periodAt, taskStats, timeStats, type DateSpan, type Period, type PeriodKind, type Share } from "../../lib/plannerStats";
 import { weekdayOf } from "../../lib/recurrence";
 import { weekdayName } from "../../lib/recurrenceText";
 import { dateToJs, dayBounds, systemTimeZone } from "../../lib/time";
+import { useMinutesText } from "../../lib/useMinutesText";
 import { useToday } from "../../lib/useToday";
 import { adherence, sessionVolume } from "../../lib/workoutStats";
 import { useSettings } from "../../settings/SettingsProvider";
@@ -27,7 +28,7 @@ import { useHealthText } from "../health/useHealthText";
 import { isOverdue } from "../tasks/taskFilters";
 import { ColumnChart, type ChartRow } from "./ColumnChart";
 import { RankBars } from "./RankBars";
-import { StatTile } from "./StatTile";
+import { StatList, StatTile } from "./StatTile";
 
 const KINDS: readonly PeriodKind[] = ["week", "month", "quarter", "year"];
 const GROUPS = ["category", "project", "tag"] as const;
@@ -112,16 +113,9 @@ export function StatsPage() {
 
   const number = useMemo(() => new Intl.NumberFormat(language), [language]);
   const signed = useMemo(() => new Intl.NumberFormat(language, { signDisplay: "always" }), [language]);
-  const percent = (share: number) => new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(share);
-  const duration = (minutes: number) => {
-    // Minutes say nothing next to a hundred hours.
-    const total = minutes >= 6000 ? Math.round(minutes / 60) * 60 : Math.round(minutes);
-    const h = Math.floor(total / 60);
-    const m = total % 60;
-    if (h === 0) return t("stats.minutes", { n: m });
-    return m === 0 ? t("stats.hours", { n: number.format(h) }) : t("stats.hoursMinutes", { h: number.format(h), m });
-  };
-  const versus = (difference: number, text: string, sameDay: boolean) => (difference === 0 ? t("stats.sameAsPrevious") : t(sameDay ? "stats.versusSameDay" : "stats.versusPrevious", { n: text }));
+  const percent = (share: number) => formatPercent(share, language);
+  const duration = useMinutesText();
+  const versus = (difference: number, text: string, sameDays: boolean) => (difference === 0 ? t("stats.sameAsPrevious") : t(`stats.${sameDays ? "versusSameDays" : "versusPrevious"}.${kind}`, { n: text }));
 
   const labels = useMemo(() => bucketLabels(period, language, dateFormat), [period, language, dateFormat]);
   const taskRows: ChartRow[] = done.buckets.map((values, i) => ({ ...labels[i], values }));
@@ -161,7 +155,7 @@ export function StatsPage() {
         />
         <div className="flex items-center gap-1">
           <IconButton icon={ChevronLeft} label={t("stats.previous")} onClick={() => setOffset(offset - 1)} />
-          <span aria-live="polite" className="font-bold tabular-nums">
+          <span aria-live="polite" className="font-semibold tabular-nums">
             {periodTitle(period, language, dateFormat)}
           </span>
           <IconButton icon={ChevronRight} label={t("stats.next")} onClick={() => setOffset(offset + 1)} />
@@ -174,13 +168,15 @@ export function StatsPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-5">
-        <dl className="grid grid-cols-2 gap-4 xl:grid-cols-5">
-          <StatTile label={t("stats.completed")} value={number.format(done.completed)} hint={versus(done.completed - doneBefore.completed, signed.format(done.completed - doneBefore.completed), offset === 0)} />
-          <StatTile label={t("stats.onTime")} value={done.completed === 0 ? "-" : percent((done.completed - done.late) / done.completed)} hint={t("stats.onTimeHint")} />
-          <StatTile label={t("stats.overdue")} value={number.format(overdue)} hint={t("stats.overdueHint")} />
-          <StatTile label={t("stats.planned")} value={duration(time.total)} hint={versus(time.total - timeBefore.total, `${time.total > timeBefore.total ? "+" : "-"}${duration(Math.abs(time.total - timeBefore.total))}`, false)} />
-          <StatTile label={t("stats.habits")} value={rates.length === 0 ? "-" : percent(rates.reduce((a, b) => a + b, 0) / rates.length)} hint={t("stats.habitsHint")} />
-        </dl>
+        <Card>
+          <StatList columns={5}>
+            <StatTile label={t("stats.completed")} value={number.format(done.completed)} hint={versus(done.completed - doneBefore.completed, signed.format(done.completed - doneBefore.completed), offset === 0)} />
+            <StatTile label={t("stats.onTime")} value={done.completed === 0 ? "-" : percent((done.completed - done.late) / done.completed)} hint={t("stats.onTimeHint")} />
+            <StatTile label={t("stats.overdue")} value={number.format(overdue)} hint={t("stats.overdueHint")} />
+            <StatTile label={t("stats.planned")} value={duration(time.total)} hint={versus(time.total - timeBefore.total, `${time.total > timeBefore.total ? "+" : "-"}${duration(Math.abs(time.total - timeBefore.total))}`, false)} />
+            <StatTile label={t("stats.habits")} value={rates.length === 0 ? "-" : percent(rates.reduce((a, b) => a + b, 0) / rates.length)} hint={t("stats.habitsHint")} />
+          </StatList>
+        </Card>
 
         <Card title={t("stats.tasksTitle")} icon={ChartColumn} color={COLOR}>
           {done.completed === 0 ? (
@@ -236,12 +232,12 @@ export function StatsPage() {
           {training.count === 0 && training.plan === null ? (
             <EmptyState text={t("stats.workoutsEmpty")} />
           ) : (
-            <dl className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <StatList>
               <StatTile label={t("workouts.workoutsDone")} value={number.format(training.count)} />
               <StatTile label={t("workouts.adherence")} value={training.plan === null ? "-" : percent(training.plan)} hint={t("workouts.adherenceHint")} />
               <StatTile label={t("workouts.volume")} value={healthText.metric(training.volume, "volume")} hint={t("workouts.volumeHint")} />
               <StatTile label={t("workouts.totalTime")} value={duration(training.minutes)} hint={t("workouts.totalTimeHint")} />
-            </dl>
+            </StatList>
           )}
         </Card>
 
@@ -249,12 +245,12 @@ export function StatsPage() {
           {!nutrition.average && nutrition.water === null ? (
             <EmptyState text={t("stats.nutritionEmpty")} />
           ) : (
-            <dl className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <StatList>
               <StatTile label={t("nutrition.averageCalories")} value={nutrition.average ? nutritionText.kcal(nutrition.average.calories) : "-"} hint={t("nutrition.daysLogged", { n: nutrition.days })} />
               <StatTile label={t("nutrition.daysWithin")} value={nutrition.daysWithTarget === 0 ? "-" : t("nutrition.ofDays", { n: nutrition.daysWithin, total: nutrition.daysWithTarget })} hint={t("nutrition.daysWithinHint")} />
               <StatTile label={t("nutrition.averageProtein")} value={nutrition.average ? nutritionText.nutrient(nutrition.average, "protein") : "-"} hint={t("nutrition.daysLogged", { n: nutrition.days })} />
               <StatTile label={t("nutrition.averageWater")} value={nutrition.water === null ? "-" : nutritionText.amount(nutrition.water, "ml")} hint={t("nutrition.daysLogged", { n: nutrition.waterDays })} />
-            </dl>
+            </StatList>
           )}
         </Card>
 

@@ -46,7 +46,7 @@ export function HealthPage() {
               aria-controls={`${baseId}-panel`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(id)}
-              className="ui-tab flex items-center gap-2 px-4 py-2"
+              className="ui-tab flex min-h-10 items-center gap-2 px-4 py-1"
             >
               <Icon size={18} strokeWidth={2.4} aria-hidden="true" />
               {t(`health.${id}`)}

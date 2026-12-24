@@ -21,15 +21,15 @@ export function ProgressBar({ label, value, target, format, limit = false, color
   return (
     <div className="grid grid-cols-1 gap-1 text-sm">
       <div className="flex items-baseline gap-3">
-        <span className="min-w-0 flex-1 font-bold">{label}</span>
+        <span className="min-w-0 flex-1 font-medium">{label}</span>
         {over && (
-          <span className="flex items-center gap-1 font-bold tabular-nums">
+          <span className="flex items-center gap-1 font-semibold tabular-nums">
             <TriangleAlert size={14} strokeWidth={2.6} aria-hidden="true" className="text-danger" />
             {t("nutrition.over", { n: format(value - target) })}
           </span>
         )}
         <span className="tabular-nums">
-          <b>{format(value)}</b>
+          <span className="font-semibold">{format(value)}</span>
           {target !== null && <span className="text-ink-muted"> / {format(target)}</span>}
         </span>
       </div>

@@ -31,7 +31,7 @@ export function TodayHabits({ today }: { today: string }) {
             <label className="flex cursor-pointer items-center gap-3 rounded-control px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
               <input type="checkbox" className="ui-checkbox" checked={done.has(today)} onChange={(e) => habitsRepository.setDone(habit.id, today, e.target.checked)} />
               <span className="min-w-0 flex-1">
-                <span className={`block truncate font-bold ${done.has(today) ? "text-ink-muted" : ""}`}>{habit.name}</span>
+                <span className={`block truncate font-medium ${done.has(today) ? "text-ink-muted" : ""}`}>{habit.name}</span>
                 {notes.length > 0 && <span className="block text-xs text-ink-muted tabular-nums">{notes.join(" · ")}</span>}
               </span>
               <ColorDot color={habit.color} />

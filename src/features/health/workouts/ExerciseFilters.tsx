@@ -56,7 +56,7 @@ export function ExerciseFilters({ value, onChange, autoFocus }: ExerciseFiltersP
           placeholder={t("workouts.findExercise")}
           value={value.query}
           onChange={(e) => update({ query: e.target.value })}
-          className="ui-input w-full py-2 pr-3 pl-10"
+          className="ui-input min-h-10 w-full py-1 pr-3 pl-10"
         />
       </div>
       <Select className="min-w-36 flex-1" aria-label={t("workouts.muscle")} value={value.muscle} onChange={(e) => update({ muscle: e.target.value as Muscle | "" })}>

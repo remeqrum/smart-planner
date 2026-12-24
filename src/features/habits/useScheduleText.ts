@@ -11,7 +11,7 @@ export function useScheduleText(): (schedule: HabitSchedule) => string {
   return useCallback(
     (schedule) => {
       if (schedule.kind === "weekdays") return schedule.weekdays.map((d) => weekdayName(d, settings.language)).join(", ");
-      if (schedule.kind === "weekly") return t("habits.perWeek", { n: schedule.times });
+      if (schedule.kind === "weekly") return t("habits.perWeek", { count: schedule.times });
       return t("habits.schedules.daily");
     },
     [t, settings.language],

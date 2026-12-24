@@ -182,7 +182,7 @@ function SessionEditor({ session, isNew, history, weights, onClose }: Loaded & {
             </Button>
           )}
           {error ? (
-            <p role="alert" className="min-w-0 flex-1 text-sm font-bold text-danger">
+            <p role="alert" className="min-w-0 flex-1 text-sm font-semibold text-danger">
               {t("workouts.nothingDone")}
             </p>
           ) : (
@@ -262,7 +262,7 @@ function SessionEditor({ session, isNew, history, weights, onClose }: Loaded & {
             )}
           </div>
           <div className="grid gap-1.5">
-            <span className="text-sm font-bold">{t("workouts.location")}</span>
+            <span className="text-sm font-semibold">{t("workouts.location")}</span>
             <SegmentedControl size="sm" label={t("workouts.location")} value={form.location} onChange={(location) => setForm({ ...form, location })} options={WORKOUT_LOCATIONS.map((l) => ({ value: l, label: t(`workouts.locations.${l}`) }))} />
           </div>
         </div>
@@ -308,7 +308,7 @@ function ExerciseLog({ item, exercise, last, suggest, onSets, onNote, onRemove, 
     <li className="ui-board-card grid grid-cols-1 gap-2 p-3">
       <div className="flex items-start gap-1">
         <div className="min-w-0 flex-1">
-          <p className="font-bold">{name}</p>
+          <p className="font-semibold">{name}</p>
           {last && (
             <p className="text-sm text-ink-muted tabular-nums">
               {t("workouts.lastTime", { date: formatDateString(last.date, dateFormat), sets: text.sets(last.exercise.sets.filter((s) => s.done), type) })}
@@ -318,7 +318,7 @@ function ExerciseLog({ item, exercise, last, suggest, onSets, onNote, onRemove, 
             <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
               <TrendingUp size={16} strokeWidth={2.4} aria-hidden="true" className="text-success" />
               <span>{t("workouts.suggestion", { value: text.suggestion(offered) })}</span>
-              <Button size="sm" className="py-0.5!" onClick={() => applySuggestion(offered)}>
+              <Button size="sm" className="min-h-7!" onClick={() => applySuggestion(offered)}>
                 {t("workouts.fillIn")}
               </Button>
             </p>
@@ -374,7 +374,7 @@ function ExerciseLog({ item, exercise, last, suggest, onSets, onNote, onRemove, 
             {t("workouts.exerciseDone")}
           </Button>
         )}
-        <TextInput className="min-w-40 flex-1 py-1! text-sm" aria-label={`${name}: ${t("workouts.note")}`} placeholder={t("workouts.note")} value={item.note} onChange={(e) => onNote(e.target.value)} />
+        <TextInput className="min-w-40 min-h-9! flex-1 text-sm" aria-label={`${name}: ${t("workouts.note")}`} placeholder={t("workouts.note")} value={item.note} onChange={(e) => onNote(e.target.value)} />
       </div>
     </li>
   );

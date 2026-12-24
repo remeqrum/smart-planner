@@ -44,7 +44,7 @@ export function WaterCard({ date, entries, target }: { date: string; entries: Wa
   const text = useNutritionText();
   const [editing, setEditing] = useState<{ entry?: WaterEntry } | null>(null);
   return (
-    <Card title={t("nutrition.water")} icon={Droplet} color="var(--color-section-calendar)">
+    <Card title={t("nutrition.water")} icon={Droplet} color="var(--color-section-health)">
       <div className="grid grid-cols-1 gap-3">
         <WaterBar label={t("nutrition.drunk")} total={entries.reduce((sum, e) => sum + e.amount, 0)} target={target} />
         <div className="flex flex-wrap gap-2">

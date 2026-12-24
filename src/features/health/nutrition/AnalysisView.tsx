@@ -12,7 +12,7 @@ import { addDays } from "../../../lib/time";
 import { toShown } from "../../../lib/units";
 import { useToday } from "../../../lib/useToday";
 import { useSettings } from "../../../settings/SettingsProvider";
-import { StatTile } from "../../stats/StatTile";
+import { StatList, StatTile } from "../../stats/StatTile";
 import { TrendChart, type TrendRow } from "../../stats/TrendChart";
 import { useHealthText } from "../useHealthText";
 import { NutrientBars, ProgressBar } from "./NutrientBars";
@@ -20,7 +20,7 @@ import { SuggestionCard } from "./SuggestionCard";
 import { useNutritionLog, useWeights } from "./useNutritionLog";
 import { useNutritionText } from "./useNutritionText";
 
-const COLOR = "var(--color-section-stats)";
+const COLOR = "var(--color-section-health)";
 const RANGES = [30, 90, 180, 365] as const;
 /** Days of the average intake. */
 const WINDOW = 7;
@@ -56,7 +56,7 @@ function WeekCard() {
       action={
         <span className="flex items-center gap-1">
           <IconButton icon={ChevronLeft} label={t("habits.previousWeek")} onClick={() => setOffset(offset - 1)} />
-          <span aria-live="polite" className="text-sm font-bold tabular-nums">
+          <span aria-live="polite" className="text-sm font-semibold tabular-nums">
             {formatDateString(week.start, dateFormat)} - {formatDateString(week.end, dateFormat)}
           </span>
           <IconButton icon={ChevronRight} label={t("habits.nextWeek")} disabled={offset === 0} onClick={() => setOffset(offset + 1)} />
@@ -67,12 +67,12 @@ function WeekCard() {
         <EmptyState text={t("nutrition.weekEmpty")} />
       ) : (
         <div className="grid grid-cols-1 gap-5">
-          <dl className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <StatList>
             <StatTile label={t("nutrition.averageCalories")} value={average ? text.kcal(average.calories) : "-"} hint={t("nutrition.daysLogged", { n: summary.days })} />
             <StatTile label={t("nutrition.daysWithin")} value={summary.daysWithTarget === 0 ? "-" : t("nutrition.ofDays", { n: summary.daysWithin, total: summary.daysWithTarget })} hint={t("nutrition.daysWithinHint")} />
             <StatTile label={t("nutrition.averageBurned")} value={text.kcal(summary.burned)} hint={t("nutrition.averageBurnedHint")} />
             <StatTile label={t("nutrition.averageWater")} value={summary.water === null ? "-" : text.amount(summary.water, "ml")} hint={t("nutrition.daysLogged", { n: summary.waterDays })} />
-          </dl>
+          </StatList>
           {average && (
             <section className="grid grid-cols-1 gap-3">
               <h3 className="text-sm font-bold">{t("nutrition.averagesTitle")}</h3>

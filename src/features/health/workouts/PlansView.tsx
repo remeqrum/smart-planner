@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CalendarPlus, CircleStop, Copy, FileText, Layers, Play, Plus, Sparkles } from "lucide-react";
+import { BookOpen, CalendarPlus, CircleStop, Copy, FileText, Layers, Play, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEditors } from "../../../app/editors";
 import { useToast } from "../../../components/toast/ToastProvider";
@@ -99,7 +99,7 @@ export function PlansView() {
               return (
                 <li key={program.id} className="ui-task-chip flex flex-wrap items-center gap-2 pr-2">
                   <button type="button" onClick={() => setOpen({ kind: "program", program, isNew: false })} className="min-w-48 flex-1 cursor-pointer rounded-control px-4 py-2.5 text-left">
-                    <span className="block font-bold">{program.name}</span>
+                    <span className="block font-medium">{program.name}</span>
                     <span className="block text-xs text-ink-muted">
                       {t("workouts.programFacts", { weeks: program.weeks, perWeek: Math.round((program.days.length / program.cycleWeeks) * 10) / 10 })}
                       {left > 0 && ` · ${t("workouts.programAhead", { n: left })}`}
@@ -138,7 +138,7 @@ export function PlansView() {
             {templates.map((template) => (
               <li key={template.id} className="ui-task-chip flex items-center gap-1 pr-2">
                 <button type="button" onClick={() => setOpen({ kind: "template", template, isNew: false })} className="min-w-0 flex-1 cursor-pointer rounded-control px-4 py-2.5 text-left">
-                  <span className="block truncate font-bold">{template.name}</span>
+                  <span className="block truncate font-medium">{template.name}</span>
                   <span className="block truncate text-xs text-ink-muted">{summary(template) || t("workouts.exercisesCount", { n: 0 })}</span>
                 </button>
                 <IconButton icon={CalendarPlus} label={t("workouts.planNamed", { name: template.name })} onClick={() => editors.planWorkout({ templateId: template.id })} />
@@ -149,7 +149,7 @@ export function PlansView() {
         )}
       </Card>
 
-      <Card title={t("workouts.presets")} icon={Sparkles} color={COLOR}>
+      <Card title={t("workouts.presets")} icon={BookOpen} color={COLOR}>
         <p className="mb-3 text-sm text-ink-muted">{t("workouts.disclaimer")}</p>
         <div className="mb-3 flex flex-wrap gap-2">
           <Select aria-label={t("workouts.level")} value={level} onChange={(e) => setLevel(e.target.value as ProgramLevel | "")}>
@@ -184,7 +184,7 @@ export function PlansView() {
             {presets.map((preset) => (
               <li key={preset.id}>
                 <button type="button" onClick={() => setOpen({ kind: "preset", preset })} className="ui-task-chip flex h-full w-full cursor-pointer flex-col gap-1.5 px-4 py-3 text-left">
-                  <span className="font-bold">{preset.name[language]}</span>
+                  <span className="font-semibold">{preset.name[language]}</span>
                   <span className="text-sm text-ink-muted">{preset.description[language]}</span>
                   <span className="mt-auto flex flex-wrap gap-1.5 pt-1 text-xs">
                     {[t(`workouts.levels.${preset.level}`), ...preset.goals.map((g) => t(`workouts.goals.${g}`)), t(`workouts.locations.${preset.location}`)].map((tag) => (

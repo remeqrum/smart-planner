@@ -81,7 +81,7 @@ export function PhotosCard() {
               <li key={p.id}>
                 <button type="button" onClick={() => setOpen(p.id)} className="ui-task-chip grid w-full cursor-pointer gap-1 p-1.5 text-left">
                   <Photo photo={p} className="aspect-[3/4] w-full rounded-control bg-surface-alt object-cover!" />
-                  <span className="px-1 text-sm font-bold tabular-nums">{formatDateString(p.date, dateFormat)}</span>
+                  <span className="px-1 text-sm font-semibold tabular-nums">{formatDateString(p.date, dateFormat)}</span>
                   {p.note && <span className="truncate px-1 text-xs text-ink-muted">{p.note}</span>}
                 </button>
               </li>

@@ -90,7 +90,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
     if (r.kind === "food") return t(`nutrition.per100.${r.item.unit}`, { value: nutritionText.kcal(r.item.per100.calories) });
     if (r.kind === "recipe") return "";
     const task = r.item;
-    const parts = [task.completedAt ? t("tasks.statuses.completed") : ""];
+    const parts = [task.completedAt ? t("tasks.completed") : ""];
     if (task.dueDate) parts.push(formatDateString(task.dueDate, settings.dateFormat));
     return parts.filter(Boolean).join(", ");
   };
@@ -117,7 +117,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
-            className="ui-input w-full py-2.5 pr-3 pl-10"
+            className="ui-input min-h-10 w-full py-1 pr-3 pl-10"
           />
         </div>
         <ul id={listId} role="listbox" aria-label={t("search.results")} className="grid max-h-[50vh] gap-0.5 overflow-y-auto">
@@ -136,7 +136,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
               >
                 <Icon size={18} strokeWidth={2.4} aria-hidden="true" className="shrink-0 text-ink-muted" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold">{"name" in r.item ? r.item.name : r.item.title}</span>
+                  <span className="block truncate font-medium">{"name" in r.item ? r.item.name : r.item.title}</span>
                   <span className="block text-xs text-ink-muted tabular-nums">
                     {t(`search.${r.kind}`)}
                     {meta && ` · ${meta}`}

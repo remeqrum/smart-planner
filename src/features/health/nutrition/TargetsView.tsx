@@ -57,12 +57,12 @@ export function TargetsView() {
                 {NUTRIENTS.map((n) => (
                   <div key={n} className="flex justify-between gap-2">
                     <dt className="text-ink-muted">{t(`nutrition.nutrients.${n}`)}</dt>
-                    <dd className="font-bold">{text.nutrient(current, n)}</dd>
+                    <dd className="font-semibold">{text.nutrient(current, n)}</dd>
                   </div>
                 ))}
                 <div className="flex justify-between gap-2">
                   <dt className="text-ink-muted">{t("nutrition.water")}</dt>
-                  <dd className="font-bold">{current.water === null ? "-" : text.amount(current.water, "ml")}</dd>
+                  <dd className="font-semibold">{current.water === null ? "-" : text.amount(current.water, "ml")}</dd>
                 </div>
               </dl>
               <p className="text-sm text-ink-muted">{t("nutrition.targetHint")}</p>
@@ -80,7 +80,7 @@ export function TargetsView() {
                   <li key={x.id} className="flex items-center gap-3 border-b border-line-soft py-1 last:border-0">
                     <span className="w-24 shrink-0 text-ink-muted">{date}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-bold">{text.kcal(x.calories)}</span>
+                      <span className="block font-medium">{text.kcal(x.calories)}</span>
                       <span className="block text-xs text-ink-muted">{[text.macros(x), t(`nutrition.sources.${x.source}`)].filter(Boolean).join(" · ")}</span>
                     </span>
                     <IconButton icon={Pencil} size={16} label={t("nutrition.editTarget", { date })} onClick={() => setEditing({ target: x })} />

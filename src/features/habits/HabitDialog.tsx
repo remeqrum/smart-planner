@@ -93,7 +93,7 @@ export function HabitDialog({ habit, usedColors, onClose }: HabitDialogProps) {
           />
         </Field>
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("habits.schedule")}</span>
+          <span className="text-sm font-semibold">{t("habits.schedule")}</span>
           <SegmentedControl size="sm" label={t("habits.schedule")} value={form.kind} onChange={(kind) => update({ kind })} options={KINDS.map((k) => ({ value: k, label: t(`habits.schedules.${k}`) }))} />
         </div>
         {form.kind === "weekdays" && <WeekdayPicker label={t("recurrence.weekdays")} value={form.weekdays} onChange={(weekdays) => update({ weekdays })} />}
@@ -112,7 +112,7 @@ export function HabitDialog({ habit, usedColors, onClose }: HabitDialogProps) {
           <TextInput id={ids.start} type="date" value={form.startDate} onChange={(e) => update({ startDate: e.target.value })} />
         </Field>
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("common.color")}</span>
+          <span className="text-sm font-semibold">{t("common.color")}</span>
           <ColorSwatches label={t("common.color")} value={form.color} onChange={(color) => update({ color })} />
         </div>
       </div>

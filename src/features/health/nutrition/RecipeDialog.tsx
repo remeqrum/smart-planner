@@ -103,7 +103,7 @@ export function RecipeDialog({ recipe, onClose }: { recipe?: Recipe; onClose: ()
                 const unit = t(`nutrition.unitShort.${food?.unit ?? "g"}`);
                 return (
                   <li key={i.id} className="flex items-center gap-2">
-                    <span className="min-w-0 flex-1 truncate font-bold">{name}</span>
+                    <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
                     <span className="shrink-0 text-sm text-ink-muted tabular-nums">{food && i.amount ? text.kcal(nutrientsFor(food.per100, i.amount).calories) : ""}</span>
                     <span className="w-24 shrink-0">
                       <NumberInput
@@ -123,7 +123,7 @@ export function RecipeDialog({ recipe, onClose }: { recipe?: Recipe; onClose: ()
             </ul>
           )}
           {showErrors && (form.ingredients.length === 0 || missing) && (
-            <p role="alert" className="text-sm font-bold text-danger">
+            <p role="alert" className="text-sm font-semibold text-danger">
               {t(missing ? "nutrition.ingredientAmountRequired" : "nutrition.ingredientRequired")}
             </p>
           )}

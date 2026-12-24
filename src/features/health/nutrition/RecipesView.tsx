@@ -27,7 +27,7 @@ export function RecipesView() {
         {recipes.length > 0 && (
           <div className="relative min-w-52 flex-1">
             <Search size={18} strokeWidth={2.4} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-muted" />
-            <input type="search" autoComplete="off" spellCheck={false} aria-label={t("nutrition.findRecipe")} placeholder={t("nutrition.findRecipe")} value={query} onChange={(e) => setQuery(e.target.value)} className="ui-input w-full py-2 pr-3 pl-10" />
+            <input type="search" autoComplete="off" spellCheck={false} aria-label={t("nutrition.findRecipe")} placeholder={t("nutrition.findRecipe")} value={query} onChange={(e) => setQuery(e.target.value)} className="ui-input min-h-10 w-full py-1 pr-3 pl-10" />
           </div>
         )}
         <Button variant="primary" icon={Plus} onClick={() => setOpen({})}>
@@ -45,7 +45,7 @@ export function RecipesView() {
                 <button type="button" onClick={() => setOpen({ recipe: r })} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-control py-2.5 pl-4 text-left">
                   <CookingPot size={18} strokeWidth={2.4} aria-hidden="true" className="shrink-0 text-ink-muted" />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-bold">{r.name}</span>
+                    <span className="block truncate font-medium">{r.name}</span>
                     <span className="block truncate text-xs text-ink-muted tabular-nums">
                       {[t("nutrition.serving", { amount: text.amount(servingWeight) }), text.kcal(perServing.calories), text.macros(perServing)].filter(Boolean).join(" · ")}
                     </span>

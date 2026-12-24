@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Check, Sparkles, X } from "lucide-react";
+import { Check, Scale, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../../components/toast/ToastProvider";
 import { Button } from "../../../components/ui/Button";
@@ -49,7 +49,7 @@ export function SuggestionCard({ always = false }: { always?: boolean }) {
   };
 
   return (
-    <Card title={t("nutrition.adaptive")} icon={Sparkles} color="var(--color-section-stats)">
+    <Card title={t("nutrition.adaptive")} icon={Scale} color="var(--color-section-health)">
       <div className="grid grid-cols-1 gap-3">
         {result ? (
           <>
@@ -62,7 +62,7 @@ export function SuggestionCard({ always = false }: { always?: boolean }) {
               })}
             </p>
             {due ? (
-              <p className="font-bold">{t("nutrition.adaptiveSuggestion", { value: text.kcal(result.calories), now: text.kcal(target.calories) })}</p>
+              <p className="font-semibold">{t("nutrition.adaptiveSuggestion", { value: text.kcal(result.calories), now: text.kcal(target.calories) })}</p>
             ) : (
               <p className="text-ink-muted">{t(target ? "nutrition.adaptiveLater" : "nutrition.adaptiveNoTarget")}</p>
             )}
@@ -82,9 +82,9 @@ export function SuggestionCard({ always = false }: { always?: boolean }) {
           <>
             <p>{t("nutrition.adaptiveHint")}</p>
             {estimate ? (
-              <p className="font-bold tabular-nums">{t("nutrition.adaptiveProgress", { days: estimate.loggedDays, needDays: ADAPTIVE.minLogged, weighings: estimate.weighings, needWeighings: ADAPTIVE.minWeighings })}</p>
+              <p className="font-semibold tabular-nums">{t("nutrition.adaptiveProgress", { days: estimate.loggedDays, needDays: ADAPTIVE.minLogged, weighings: estimate.weighings, needWeighings: ADAPTIVE.minWeighings })}</p>
             ) : (
-              <p className="font-bold">{t("nutrition.adaptiveNoProfile")}</p>
+              <p className="font-semibold">{t("nutrition.adaptiveNoProfile")}</p>
             )}
           </>
         )}

@@ -49,7 +49,7 @@ export function FoodsView() {
               setQuery(e.target.value);
               setLimit(PAGE);
             }}
-            className="ui-input w-full py-2 pr-3 pl-10"
+            className="ui-input min-h-10 w-full py-1 pr-3 pl-10"
           />
         </div>
         <Select
@@ -78,7 +78,7 @@ export function FoodsView() {
           {t("nutrition.found", { n: found.length })}
         </p>
         {hiddenCount > 0 && (
-          <label className="flex cursor-pointer items-center gap-2 font-bold">
+          <label className="flex cursor-pointer items-center gap-2 font-medium">
             <input type="checkbox" className="ui-checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
             {t("workouts.showHidden", { n: hiddenCount })}
           </label>
@@ -92,12 +92,12 @@ export function FoodsView() {
             <li key={f.id}>
               <button type="button" onClick={() => setOpen(f.id)} className="ui-task-chip flex h-full w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left">
                 <span className={`min-w-0 flex-1 ${f.hidden ? "opacity-60" : ""}`}>
-                  <span className="block truncate font-bold">{f.name}</span>
+                  <span className="block truncate font-medium">{f.name}</span>
                   <span className="block truncate text-xs text-ink-muted tabular-nums">{[t(`nutrition.groups.${f.group}`), text.macros(f.per100)].filter(Boolean).join(" · ")}</span>
                 </span>
                 {f.hidden && <EyeOff size={16} strokeWidth={2.4} role="img" aria-label={t("workouts.hiddenMark")} className="shrink-0 text-ink-muted" />}
                 {!f.builtin && <span className="ui-chip shrink-0 px-2 py-0.5 text-xs">{t("nutrition.own")}</span>}
-                <span className="shrink-0 text-sm font-bold tabular-nums">{text.kcal(f.per100.calories)}</span>
+                <span className="shrink-0 text-sm font-semibold tabular-nums">{text.kcal(f.per100.calories)}</span>
               </button>
             </li>
           ))}

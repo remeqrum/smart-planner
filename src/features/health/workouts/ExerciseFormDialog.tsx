@@ -113,11 +113,11 @@ export function ExerciseFormDialog({ exercise, onSaved, onClose }: ExerciseFormD
 function Group({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-1 gap-1.5">
-      <span className="text-sm font-bold">{label}</span>
+      <span className="text-sm font-semibold">{label}</span>
       {children}
       {hint && <p className="text-sm text-ink-muted">{hint}</p>}
       {error && (
-        <p role="alert" className="text-sm font-bold text-danger">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {error}
         </p>
       )}

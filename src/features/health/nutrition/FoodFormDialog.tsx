@@ -138,7 +138,7 @@ export function FoodFormDialog({ food, initialName = "", onSaved, onClose }: Foo
           </div>
           <p className="text-sm text-ink-muted">{t("nutrition.valuesHint")}</p>
           {problem && (
-            <p role="status" className="flex items-start gap-2 text-sm font-bold">
+            <p role="status" className="flex items-start gap-2 text-sm font-semibold">
               <TriangleAlert size={16} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0 text-danger" />
               {problem}
             </p>
@@ -166,7 +166,7 @@ export function FoodFormDialog({ food, initialName = "", onSaved, onClose }: Foo
             </div>
           ))}
           {showErrors && unfinished && (
-            <p role="alert" className="text-sm font-bold text-danger">
+            <p role="alert" className="text-sm font-semibold text-danger">
               {t("nutrition.portionUnfinished")}
             </p>
           )}

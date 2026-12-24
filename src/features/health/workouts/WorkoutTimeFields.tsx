@@ -55,7 +55,7 @@ export function WorkoutTimeFields({ value, onChange, dateLabel, children }: Work
         </Field>
       </div>
       <div className="grid grid-cols-1 gap-1.5">
-        <span className="text-sm font-bold">{t("workouts.location")}</span>
+        <span className="text-sm font-semibold">{t("workouts.location")}</span>
         <SegmentedControl size="sm" label={t("workouts.location")} value={value.location} onChange={(location) => onChange({ location })} options={WORKOUT_LOCATIONS.map((l) => ({ value: l, label: t(`workouts.locations.${l}`) }))} />
       </div>
       {children}

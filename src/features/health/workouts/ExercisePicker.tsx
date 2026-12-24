@@ -64,7 +64,7 @@ export function ExercisePicker({ location, onPick, onClose }: ExercisePickerProp
                 <label className="flex cursor-pointer items-center gap-3 rounded-control px-3 py-2 hover:bg-surface-alt has-checked:bg-surface-alt">
                   <input type="checkbox" className="ui-checkbox" checked={picked.includes(e.id)} onChange={() => toggle(e.id)} />
                   <span className="min-w-0">
-                    <span className="block font-bold">{e.name}</span>
+                    <span className="block font-medium">{e.name}</span>
                     <span className="block text-xs text-ink-muted">{[...e.primary.map((m) => t(`workouts.muscles.${m}`)), ...e.equipment.map((q) => t(`workouts.equipment.${q}`))].join(" · ")}</span>
                   </span>
                 </label>

@@ -175,7 +175,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
 
         {empty ? (
           <div className="grid justify-items-start gap-2">
-            <p className="text-sm font-bold">{t("quickEntry.try")}</p>
+            <p className="text-sm font-semibold">{t("quickEntry.try")}</p>
             {EXAMPLES.map((id) => (
               <button
                 key={id}
@@ -195,7 +195,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
             <div className="flex items-center gap-3 rounded-card bg-surface-alt px-4 py-3" aria-live="polite">
               <IconTile icon={isEvent ? CalendarDays : ListChecks} color={`var(--color-section-${isEvent ? "calendar" : "tasks"})`} size="sm" />
               <p className="min-w-0 flex-1">
-                <span className="block truncate font-bold">{form.title || t("quickEntry.noTitle")}</span>
+                <span className="block truncate font-medium">{form.title || t("quickEntry.noTitle")}</span>
                 <span className="block text-sm text-ink-muted tabular-nums">{summary()}</span>
               </p>
             </div>
@@ -222,7 +222,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
             </Field>
 
             {isEvent && (
-              <label className="flex w-fit cursor-pointer items-center gap-2 font-bold">
+              <label className="flex w-fit cursor-pointer items-center gap-2 font-medium">
                 <input type="checkbox" className="ui-checkbox" checked={allDay} onChange={(e) => move(form.date, e.target.checked ? "" : parsed.time || "09:00")} />
                 {t("calendar.allDay")}
               </label>
@@ -271,7 +271,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
               )}
               {!isEvent && (
                 <div className="grid content-start gap-1.5">
-                  <span className="text-sm font-bold">{t("tasks.priority")}</span>
+                  <span className="text-sm font-semibold">{t("tasks.priority")}</span>
                   <SegmentedControl
                     label={t("tasks.priority")}
                     size="sm"
@@ -294,7 +294,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
 
             {isEvent ? (
               <div className="grid grid-cols-1 gap-1.5">
-                <span className="text-sm font-bold">{t("calendar.category")}</span>
+                <span className="text-sm font-semibold">{t("calendar.category")}</span>
                 <ColorItemPicker
                   label={t("calendar.category")}
                   items={categories}
@@ -308,7 +308,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
             ) : (
               <>
                 <div className="grid grid-cols-1 gap-1.5">
-                  <span className="text-sm font-bold">{t("tasks.project")}</span>
+                  <span className="text-sm font-semibold">{t("tasks.project")}</span>
                   <ColorItemPicker
                     label={t("tasks.project")}
                     items={withNew(projects, [form.projectId ?? "", parsed.projectId ?? ""])}
@@ -320,7 +320,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-1.5">
-                  <span className="text-sm font-bold">{t("tasks.tags")}</span>
+                  <span className="text-sm font-semibold">{t("tasks.tags")}</span>
                   <ColorItemPicker
                     label={t("tasks.tags")}
                     items={withNew(tags, [...form.tagIds, ...parsed.tagIds])}

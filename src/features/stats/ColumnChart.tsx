@@ -42,12 +42,12 @@ export function ColumnChart({ label, series, rows, format, formatTick = String, 
     if (!active || !row) return null;
     return (
       <div className="ui-card grid gap-1 px-3 py-2 text-sm">
-        <p className="font-bold">{row.title}</p>
+        <p className="font-semibold">{row.title}</p>
         {series.map((s) => (
           <p key={s.key} className="flex items-center gap-2">
             <Swatch color={s.color} />
             <span className="flex-1 text-ink-muted">{s.name}</span>
-            <span className="font-bold tabular-nums">{format(row.values[s.key])}</span>
+            <span className="font-semibold tabular-nums">{format(row.values[s.key])}</span>
           </p>
         ))}
       </div>
@@ -81,7 +81,7 @@ export function ColumnChart({ label, series, rows, format, formatTick = String, 
         </ResponsiveContainer>
       </div>
       <details className="text-sm">
-        <summary className="w-fit cursor-pointer rounded-control font-bold text-ink-muted">{t("stats.showTable")}</summary>
+        <summary className="w-fit cursor-pointer rounded-control font-medium text-ink-muted">{t("stats.showTable")}</summary>
         <div className="mt-2 max-h-72 overflow-auto">
           <table className="w-full text-left tabular-nums">
             <thead>
@@ -106,7 +106,7 @@ export function ColumnChart({ label, series, rows, format, formatTick = String, 
                       {format(row.values[s.key])}
                     </td>
                   ))}
-                  {series.length > 1 && <td className="py-1 pr-2 text-right font-bold">{format(total(row))}</td>}
+                  {series.length > 1 && <td className="py-1 pr-2 text-right font-semibold">{format(total(row))}</td>}
                 </tr>
               ))}
             </tbody>

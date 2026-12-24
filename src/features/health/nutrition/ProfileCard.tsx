@@ -67,7 +67,7 @@ export function ProfileCard({ stored }: { stored: StoredProfile | null }) {
     <Card title={t("nutrition.profile")} icon={UserRound} color="var(--color-section-health)">
       <div className="grid grid-cols-1 gap-5">
         <div>
-          <p className="mb-1.5 text-sm font-bold">{t("nutrition.sex")}</p>
+          <p className="mb-1.5 text-sm font-semibold">{t("nutrition.sex")}</p>
           <SegmentedControl size="sm" label={t("nutrition.sex")} value={form.sex ?? ""} onChange={(value) => value !== "" && update({ sex: value })} options={SEXES.map((s) => ({ value: s as Sex | "", label: t(`nutrition.sexes.${s}`) }))} />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -85,9 +85,9 @@ export function ProfileCard({ stored }: { stored: StoredProfile | null }) {
             />
           </Field>
           <div className="grid content-start gap-1.5 sm:col-span-2">
-            <span className="text-sm font-bold">{t("body.types.weight")}</span>
+            <span className="text-sm font-semibold">{t("body.types.weight")}</span>
             <div className="flex items-center gap-3">
-              {weight !== null && <span className="font-bold tabular-nums">{healthText.amount(weight, "weight")}</span>}
+              {weight !== null && <span className="font-semibold tabular-nums">{healthText.amount(weight, "weight")}</span>}
               <Button size="sm" icon={Ruler} onClick={() => setWeighing(true)}>
                 {t("body.record")}
               </Button>
@@ -95,7 +95,7 @@ export function ProfileCard({ stored }: { stored: StoredProfile | null }) {
           </div>
         </div>
         <div>
-          <p id={`${id}-activity`} className="text-sm font-bold">
+          <p id={`${id}-activity`} className="text-sm font-semibold">
             {t("nutrition.activityLevel")}
           </p>
           <p className="mb-2 text-sm text-ink-muted">{t("nutrition.activityLevelHint")}</p>
@@ -103,17 +103,17 @@ export function ProfileCard({ stored }: { stored: StoredProfile | null }) {
             {ACTIVITY_LEVELS.map((level) => (
               <button key={level} type="button" role="radio" aria-checked={form.activity === level} tabIndex={form.activity === level ? 0 : -1} onClick={() => update({ activity: level })} className="ui-choice px-4 py-2 text-left">
                 <span className="block text-sm">{t(`nutrition.levels.${level}`)}</span>
-                <span className="block text-xs font-medium opacity-80">{t(`nutrition.levelHints.${level}`)}</span>
+                <span className="ui-choice-hint block text-xs">{t(`nutrition.levelHints.${level}`)}</span>
               </button>
             ))}
           </div>
         </div>
         <div className="grid grid-cols-1 gap-3">
-          <p className="-mb-1.5 text-sm font-bold">{t("nutrition.goal")}</p>
+          <p className="-mb-1.5 text-sm font-semibold">{t("nutrition.goal")}</p>
           <SegmentedControl size="sm" label={t("nutrition.goal")} value={form.goal} onChange={(goal) => update({ goal, pace: DEFAULT_PACE[goal] })} options={GOALS.map((g) => ({ value: g, label: t(`nutrition.goals.${g}`) }))} />
           {form.goal !== "maintain" && (
             <>
-              <p className="-mb-1.5 text-sm font-bold">{t("nutrition.pace")}</p>
+              <p className="-mb-1.5 text-sm font-semibold">{t("nutrition.pace")}</p>
               <SegmentedControl
                 size="sm"
                 label={t("nutrition.pace")}
@@ -133,7 +133,7 @@ export function ProfileCard({ stored }: { stored: StoredProfile | null }) {
               {t("nutrition.resultDetails", { bmr: text.kcal(result.bmr), expenditure: text.kcal(result.expenditure), water: text.amount(result.values.water ?? 0, "ml") })}
             </p>
             {result.limit && (
-              <p className="flex items-start gap-2 text-sm font-bold">
+              <p className="flex items-start gap-2 text-sm font-semibold">
                 <Info size={16} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0 text-info" />
                 {t(`nutrition.limits.${result.limit}`)}
               </p>

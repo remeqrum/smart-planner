@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateString, formatTime } from "./format";
+import { formatDate, formatDateString, formatPercent, formatTime } from "./format";
 
 describe("formatDate", () => {
   const date = new Date(2026, 6, 5); // 5 July 2026
@@ -14,6 +14,13 @@ describe("formatDate", () => {
 
   it("uses MM/DD/YYYY", () => {
     expect(formatDate(date, "MM/DD/YYYY")).toBe("07/05/2026");
+  });
+});
+
+describe("formatPercent", () => {
+  it("rounds and follows the language", () => {
+    expect(formatPercent(0.824, "en")).toBe("82%");
+    expect(formatPercent(0.824, "ru")).toBe("82\u00a0%");
   });
 });
 

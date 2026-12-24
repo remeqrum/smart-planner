@@ -34,7 +34,7 @@ export function ExercisesView() {
           {t("workouts.exercisesFound", { n: found.length })}
         </p>
         {hiddenCount > 0 && (
-          <label className="flex cursor-pointer items-center gap-2 font-bold">
+          <label className="flex cursor-pointer items-center gap-2 font-medium">
             <input type="checkbox" className="ui-checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
             {t("workouts.showHidden", { n: hiddenCount })}
           </label>
@@ -48,7 +48,7 @@ export function ExercisesView() {
             <li key={e.id} className="[content-visibility:auto] [contain-intrinsic-size:auto_64px]">
               <button type="button" onClick={() => editors.openExercise(e.id)} className="ui-task-chip flex h-full w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left">
                 <span className={`min-w-0 flex-1 ${e.hidden ? "opacity-60" : ""}`}>
-                  <span className="block truncate font-bold">{e.name}</span>
+                  <span className="block truncate font-medium">{e.name}</span>
                   <span className="block truncate text-xs text-ink-muted">{[...e.primary.map((m) => t(`workouts.muscles.${m}`)), ...e.equipment.map((q) => t(`workouts.equipment.${q}`))].join(" · ")}</span>
                 </span>
                 {e.hidden && <EyeOff size={16} strokeWidth={2.4} role="img" aria-label={t("workouts.hiddenMark")} className="shrink-0 text-ink-muted" />}

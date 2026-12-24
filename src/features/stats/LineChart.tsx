@@ -41,7 +41,7 @@ export function LineChart({ label, points, color, formatDate, formatShortDate, f
     return (
       <div className="ui-card px-3 py-2 text-sm">
         <p className="text-ink-muted tabular-nums">{formatDate(point.date)}</p>
-        <p className="font-bold tabular-nums">{format(point.value)}</p>
+        <p className="font-semibold tabular-nums">{format(point.value)}</p>
       </div>
     );
   };
@@ -71,7 +71,7 @@ export function LineChart({ label, points, color, formatDate, formatShortDate, f
         </ResponsiveContainer>
       </div>
       <details className="text-sm">
-        <summary className="w-fit cursor-pointer rounded-control font-bold text-ink-muted">{t("stats.showTable")}</summary>
+        <summary className="w-fit cursor-pointer rounded-control font-medium text-ink-muted">{t("stats.showTable")}</summary>
         <div className="mt-2 max-h-72 overflow-auto">
           <table className="w-full max-w-md text-left tabular-nums">
             <thead>

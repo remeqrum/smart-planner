@@ -174,7 +174,7 @@ function ExerciseRow({ item, index, exercise, onChange, onRemove, onView }: Exer
       <button ref={handleRef} type="button" aria-label={t("workouts.moveExercise", { name })} className="ui-button-ghost grid cursor-grab place-items-center p-1.5">
         <GripVertical size={18} strokeWidth={2.4} aria-hidden="true" />
       </button>
-      <p className="self-center font-bold">{name}</p>
+      <p className="self-center font-semibold">{name}</p>
       <span className="flex">
         <IconButton icon={Info} label={t("workouts.about", { name })} onClick={onView} />
         <IconButton icon={X} label={t("workouts.removeExercise", { name })} onClick={onRemove} />

@@ -126,7 +126,7 @@ export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onC
               {form.templates.map((template) => (
                 <li key={template.id} className="ui-board-card flex items-center gap-1 py-1.5 pr-1.5 pl-3">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-bold">{template.name}</span>
+                    <span className="block truncate font-medium">{template.name}</span>
                     <span className="block text-xs text-ink-muted">{t("workouts.exercisesCount", { n: template.exercises.length })}</span>
                   </span>
                   <IconButton icon={Pencil} label={t("workouts.editNamed", { name: template.name })} onClick={() => setEditing({ template, isNew: false })} />
@@ -175,7 +175,7 @@ export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onC
                   <tr>
                     {cycle > 1 && <th className="w-16" />}
                     {WEEKDAYS.map((d) => (
-                      <th key={d} scope="col" className="px-1 pb-1 font-bold">
+                      <th key={d} scope="col" className="px-1 pb-1 font-semibold">
                         {weekdayName(d, language)}
                       </th>
                     ))}
@@ -194,7 +194,7 @@ export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onC
                         return (
                           <td key={d} className="p-0.5">
                             <Select
-                              className={`w-full px-1.5! py-1.5! ${value ? "font-bold" : "text-ink-muted"}`}
+                              className={`w-full px-1.5! py-1.5! ${value ? "font-semibold" : "text-ink-muted"}`}
                               aria-label={`${t("workouts.weekNumber", { n: week })}, ${weekdayName(d, language)}`}
                               value={value}
                               onChange={(e) => setDay(week, d, e.target.value)}
@@ -217,7 +217,7 @@ export function ProgramDialog({ program, isNew = false, ahead = 0, onDelete, onC
           </section>
         )}
         {showErrors && noDays && (
-          <p role="alert" className="text-sm font-bold text-danger">
+          <p role="alert" className="text-sm font-semibold text-danger">
             {t("workouts.scheduleRequired")}
           </p>
         )}

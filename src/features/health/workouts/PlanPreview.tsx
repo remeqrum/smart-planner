@@ -48,8 +48,8 @@ export function PlanPreview({ template, date }: { template: WorkoutTemplate; dat
         {rows.map(({ plan, type, name, last, suggestion }) => (
           <li key={plan.id} className="grid gap-0.5 border-b border-line-soft py-2 last:border-0">
             <div className="flex flex-wrap items-baseline gap-x-3">
-              <span className="min-w-0 flex-1 font-bold">{name}</span>
-              <span className="font-bold tabular-nums">{text.plan({ ...planWithLast(plan, last?.exercise ?? null), sets: plan.sets }, type)}</span>
+              <span className="min-w-0 flex-1 font-medium">{name}</span>
+              <span className="font-semibold tabular-nums">{text.plan({ ...planWithLast(plan, last?.exercise ?? null), sets: plan.sets }, type)}</span>
             </div>
             {plan.note && <p className="text-sm text-ink-muted">{plan.note}</p>}
             {last && (
@@ -61,7 +61,7 @@ export function PlanPreview({ template, date }: { template: WorkoutTemplate; dat
               <p className="flex flex-wrap items-center gap-2 text-sm">
                 <TrendingUp size={16} strokeWidth={2.4} aria-hidden="true" className="text-success" />
                 <span>{t("workouts.suggestion", { value: text.suggestion(suggestion) })}</span>
-                <Button size="sm" className="py-0.5!" onClick={() => apply(plan, suggestion)}>
+                <Button size="sm" className="min-h-7!" onClick={() => apply(plan, suggestion)}>
                   {t("workouts.putInPlan")}
                 </Button>
               </p>

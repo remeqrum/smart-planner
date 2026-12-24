@@ -17,14 +17,14 @@ export function RankBars({ label, items, max = Math.max(...items.map((i) => i.va
       {items.map((item) => (
         <li key={item.id} className="grid grid-cols-1 gap-1">
           <div className="flex items-baseline gap-3">
-            <span className="min-w-0 flex-1 truncate font-bold">{item.name}</span>
-            <span className="shrink-0 font-bold tabular-nums">{item.text}</span>
+            <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
+            <span className="shrink-0 font-semibold tabular-nums">{item.text}</span>
           </div>
           <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-surface-alt">
             <div className="h-full rounded-full" style={{ width: `${max > 0 ? (item.value / max) * 100 : 0}%`, minWidth: item.value > 0 ? 6 : 0, backgroundColor: item.color }} />
           </div>
           {item.hint && (
-            <span className={`flex items-center gap-1.5 text-sm tabular-nums ${item.warn ? "font-bold" : "text-ink-muted"}`}>
+            <span className={`flex items-center gap-1.5 text-sm tabular-nums ${item.warn ? "font-semibold" : "text-ink-muted"}`}>
               {item.warn && <TriangleAlert size={14} strokeWidth={2.6} aria-hidden="true" className="text-danger" />}
               {item.hint}
             </span>

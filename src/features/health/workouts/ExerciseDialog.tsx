@@ -92,7 +92,7 @@ export function ExerciseDialog({ exerciseId, onClose }: { exerciseId: string; on
           {facts.map(([name, value]) => (
             <div key={name} className="contents">
               <dt className="text-ink-muted">{name}</dt>
-              <dd className="font-bold">{value}</dd>
+              <dd className="font-semibold">{value}</dd>
             </div>
           ))}
         </dl>

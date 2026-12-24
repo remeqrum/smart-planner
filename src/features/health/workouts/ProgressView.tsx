@@ -6,9 +6,10 @@ import { EmptyState } from "../../../components/ui/EmptyState";
 import { Select } from "../../../components/ui/fields";
 import { SegmentedControl } from "../../../components/ui/SegmentedControl";
 import { useExercises, usePlannedWorkouts, useSessions } from "../../../data/useQuery";
-import { formatDateString } from "../../../lib/format";
+import { formatDateString, formatPercent } from "../../../lib/format";
 import { weekStartOf } from "../../../lib/habitStats";
 import { addDays, dateToJs } from "../../../lib/time";
+import { useMinutesText } from "../../../lib/useMinutesText";
 import { useToday } from "../../../lib/useToday";
 import { MUSCLES, type ExerciseType } from "../../../lib/workouts";
 import { adherence, daysSinceTrained, exerciseProgress, METRICS, muscleSets, weeklyStats, type Metric } from "../../../lib/workoutStats";
@@ -16,7 +17,7 @@ import { useSettings } from "../../../settings/SettingsProvider";
 import { ColumnChart } from "../../stats/ColumnChart";
 import { LineChart } from "../../stats/LineChart";
 import { RankBars } from "../../stats/RankBars";
-import { StatTile } from "../../stats/StatTile";
+import { StatList, StatTile } from "../../stats/StatTile";
 import { useHealthText } from "../useHealthText";
 
 const COLOR = "var(--color-section-health)";
@@ -70,22 +71,23 @@ export function ProgressView() {
 
   const dayMonth = useMemo(() => new Intl.DateTimeFormat(language, { day: "numeric", month: "numeric" }), [language]);
   const monthYear = useMemo(() => new Intl.DateTimeFormat(language, { day: "numeric", month: "numeric", year: "2-digit" }), [language]);
-  const percent = (share: number) => new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(share);
+  const percent = (share: number) => formatPercent(share, language);
+  const duration = useMinutesText();
 
   if (sessions.length === 0) return <EmptyState text={t("workouts.progressEmpty")} />;
 
-  const weeklyFormat = { workouts: text.count, volume: (kg: number) => text.metricText(kg, "volume"), minutes: (n: number) => t("workouts.minutesShort", { n: text.count(n) }) }[weekly];
+  const weeklyFormat = { workouts: text.count, volume: (kg: number) => text.metricText(kg, "volume"), minutes: duration }[weekly];
   return (
     <div className="grid grid-cols-1 gap-5">
       <Card title={t("workouts.byWeek")} icon={ChartColumn} color={COLOR}>
         <div className="grid grid-cols-1 gap-4">
           <SegmentedControl size="sm" label={t("workouts.period")} value={weeks} onChange={setWeeks} options={WEEKS.map((n) => ({ value: n, label: t("workouts.weeksShort", { n }) }))} />
-          <dl className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <StatList>
             <StatTile label={t("workouts.workoutsDone")} value={text.count(total("workouts"))} hint={t("workouts.perWeek", { n: text.count(Math.round((total("workouts") / weeks) * 10) / 10) })} />
             <StatTile label={t("workouts.adherence")} value={plan === null ? "-" : percent(plan)} hint={t("workouts.adherenceHint")} />
             <StatTile label={t("workouts.volume")} value={text.metric(total("volume"), "volume")} hint={t("workouts.volumeHint")} />
-            <StatTile label={t("workouts.totalTime")} value={t("workouts.hoursShort", { n: text.count(Math.round(total("minutes") / 6) / 10) })} hint={t("workouts.totalTimeHint")} />
-          </dl>
+            <StatTile label={t("workouts.totalTime")} value={duration(total("minutes"))} hint={t("workouts.totalTimeHint")} />
+          </StatList>
           <SegmentedControl size="sm" label={t("workouts.whatToShow")} value={weekly} onChange={setWeekly} options={WEEKLY.map((w) => ({ value: w, label: t(`workouts.weekly.${w}`) }))} />
           <ColumnChart
             label={t(`workouts.weekly.${weekly}`)}

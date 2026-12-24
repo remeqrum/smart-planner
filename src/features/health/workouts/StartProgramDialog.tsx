@@ -63,7 +63,7 @@ export function StartProgramDialog({ program, onClose }: { program: Program; onC
         <div aria-live="polite" className="grid gap-1 rounded-control bg-surface-alt p-3 text-sm">
           {workouts.length > 0 && (
             <>
-              <p className="font-bold tabular-nums">
+              <p className="font-semibold tabular-nums">
                 {t("workouts.programSpan", { n: workouts.length, from: formatDateString(workouts[0].date, dateFormat), to: formatDateString(workouts.at(-1)!.date, dateFormat) })}
               </p>
               <p>{t("workouts.programFirst", { name: templates.get(workouts[0].templateId)?.name ?? "" })}</p>

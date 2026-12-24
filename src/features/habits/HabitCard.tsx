@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { IconButton } from "../../components/ui/Button";
 import { ColorDot } from "../../components/ui/ColorSwatches";
 import { habitsRepository, type Habit } from "../../data/habitsRepository";
-import { formatDateString } from "../../lib/format";
+import { formatDateString, formatPercent } from "../../lib/format";
 import { habitStats, isScheduled } from "../../lib/habitStats";
 import { weekdayOf } from "../../lib/recurrence";
 import { weekdayName } from "../../lib/recurrenceText";
@@ -70,7 +70,7 @@ export const HabitCard = memo(function HabitCard({ habit, done, week, today, onE
         <dl className="flex flex-wrap gap-x-8 gap-y-2">
           <Stat label={t("habits.current")} value={length(stats.current)} />
           <Stat label={t("habits.best")} value={length(stats.best)} />
-          <Stat label={t(`habits.rate.${stats.unit}`)} value={stats.rate === null ? "-" : `${Math.round(stats.rate * 100)}%`} />
+          <Stat label={t(`habits.rate.${stats.unit}`)} value={stats.rate === null ? "-" : formatPercent(stats.rate, settings.language)} />
         </dl>
       </div>
       <HabitHeatmap habit={habit} done={done} today={today} />

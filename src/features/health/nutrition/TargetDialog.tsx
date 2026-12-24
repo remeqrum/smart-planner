@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { TriangleAlert, Wand } from "lucide-react";
+import { Calculator, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../components/ui/Button";
 import { Dialog } from "../../../components/ui/Dialog";
@@ -84,7 +84,7 @@ export function TargetDialog({ target, current, profile, onClose }: TargetDialog
         <div id={`${id}-warnings`} role="status" className="grid grid-cols-1 gap-2 empty:hidden">
           {facts &&
             warnings.map((w) => (
-              <p key={w} className="flex items-start gap-2 rounded-control bg-surface-alt p-3 text-sm font-bold">
+              <p key={w} className="flex items-start gap-2 rounded-control bg-surface-alt p-3 text-sm font-semibold">
                 <TriangleAlert size={16} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0 text-danger" />
                 {t(`nutrition.warnings.${w}`, { value: text.kcal(w === "bmr" ? facts.bmr : facts.expenditure) })}
               </p>
@@ -103,7 +103,7 @@ export function TargetDialog({ target, current, profile, onClose }: TargetDialog
         {mismatch && (
           <div className="flex flex-wrap items-center gap-3">
             <p className="min-w-0 flex-1 text-sm">{t("nutrition.macrosMismatch", { value: text.kcal(macroCalories) })}</p>
-            <Button size="sm" icon={Wand} onClick={() => setForm(withCalories({ ...form, calories: initial.calories ?? calories }, calories))}>
+            <Button size="sm" icon={Calculator} onClick={() => setForm(withCalories({ ...form, calories: initial.calories ?? calories }, calories))}>
               {t("nutrition.fitMacros")}
             </Button>
           </div>

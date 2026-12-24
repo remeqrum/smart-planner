@@ -90,7 +90,7 @@ export function BodyTab() {
                 >
                   <span className="w-full truncate text-sm">{name}</span>
                   <span className="text-lg font-extrabold tabular-nums">{last ? text.amount(last.value, quantityOf(id)) : "-"}</span>
-                  <span className="text-xs tabular-nums opacity-80">{last ? [formatDateString(last.date, dateFormat), change(last, list.at(-2))].filter(Boolean).join(", ") : t("body.noValues")}</span>
+                  <span className="ui-choice-hint text-xs tabular-nums">{last ? [formatDateString(last.date, dateFormat), change(last, list.at(-2))].filter(Boolean).join(", ") : t("body.noValues")}</span>
                 </button>
               </li>
             );
@@ -136,7 +136,7 @@ export function BodyTab() {
                     return (
                       <li key={m.id} className="flex items-center gap-3 border-b border-line-soft last:border-0">
                         <span className="w-24 text-ink-muted">{date}</span>
-                        <span className="font-bold">{text.amount(m.value, quantity)}</span>
+                        <span className="font-semibold">{text.amount(m.value, quantity)}</span>
                         <span className="flex-1 text-ink-muted">{change}</span>
                         <IconButton icon={Pencil} size={16} label={t("body.editValue", { date })} onClick={() => setMeasuring({ date: m.date })} />
                         <IconButton icon={Trash2} size={16} label={t("body.deleteValue", { date })} onClick={() => removeValue(m)} />

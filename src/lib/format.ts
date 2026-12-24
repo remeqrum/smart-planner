@@ -37,6 +37,11 @@ export function formatFileSize(bytes: number, language: string): string {
   return new Intl.NumberFormat(language, { style: "unit", unit: units[unit], unitDisplay: "short", maximumFractionDigits: value < 10 && unit > 0 ? 1 : 0 }).format(value);
 }
 
+/** Whole percent of a share from 0 to 1, e.g. "82 %" or "82%" as the language writes it. */
+export function formatPercent(share: number, language: string): string {
+  return new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(share);
+}
+
 /** Long weekday + day + month in the UI language, e.g. "среда, 3 декабря". */
 export function formatLongDay(date: Date, language: string): string {
   return new Intl.DateTimeFormat(language, {

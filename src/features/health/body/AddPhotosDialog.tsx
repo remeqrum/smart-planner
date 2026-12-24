@@ -89,7 +89,7 @@ export function AddPhotosDialog({ files, onClose }: { files: File[]; onClose: ()
     >
       <div className="grid grid-cols-1 gap-4">
         {failed.length > 0 && (
-          <p role="alert" className="text-sm font-bold text-danger">
+          <p role="alert" className="text-sm font-semibold text-danger">
             {t("body.photoFailed", { list: failed.join(", ") })}
           </p>
         )}
