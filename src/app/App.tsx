@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ComingSoon } from "../components/ComingSoon";
 import { Sidebar } from "../components/Sidebar";
@@ -13,6 +13,9 @@ import { TodayPage } from "../features/today/TodayPage";
 import { useEditors } from "./editors";
 import { getSection, SECTIONS, type SectionId } from "./sections";
 
+// The phrase parser and the charts are loaded when they are first needed.
+const QuickEntryDialog = lazy(() => import("../features/quickEntry/QuickEntryDialog").then((m) => ({ default: m.QuickEntryDialog })));
+
 /** Sections that are placeholders for now, with the stage they arrive in. */
 const PLANNED: Partial<Record<SectionId, number>> = {
   stats: 4,
@@ -23,8 +26,9 @@ export function App() {
   const editors = useEditors();
   const [active, setActive] = useState<SectionId>("today");
   const [searching, setSearching] = useState(false);
+  const [quickEntry, setQuickEntry] = useState(false);
 
-  // Ctrl+1...7 switches sections, Ctrl+K searches, Ctrl+N creates an event or a task.
+  // Ctrl+1...7 switches sections, Ctrl+K searches, Ctrl+E opens quick entry, Ctrl+N creates an event or a task.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
@@ -34,6 +38,8 @@ export function App() {
         setActive(SECTIONS[index].id);
       } else if (e.code === "KeyK") {
         setSearching(true);
+      } else if (e.code === "KeyE") {
+        setQuickEntry(true);
       } else if (e.code === "KeyN") {
         if (active === "calendar") editors.newEvent();
         else editors.newTask();
@@ -70,11 +76,16 @@ export function App() {
       >
         {t("nav.skipToContent")}
       </a>
-      <Sidebar active={active} onSelect={setActive} onSearch={() => setSearching(true)} />
+      <Sidebar active={active} onSelect={setActive} onSearch={() => setSearching(true)} onQuickEntry={() => setQuickEntry(true)} />
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto px-10 py-8 focus:outline-none">
         <SectionContent id={active} />
       </main>
       {searching && <SearchDialog onClose={() => setSearching(false)} />}
+      {quickEntry && (
+        <Suspense fallback={null}>
+          <QuickEntryDialog onClose={() => setQuickEntry(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

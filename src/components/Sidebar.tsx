@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Search, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SECTIONS, type SectionId } from "../app/sections";
 import { IconTile } from "./ui/IconTile";
@@ -7,15 +7,26 @@ interface SidebarProps {
   active: SectionId;
   onSelect: (id: SectionId) => void;
   onSearch: () => void;
+  onQuickEntry: () => void;
 }
 
-export function Sidebar({ active, onSelect, onSearch }: SidebarProps) {
+export function Sidebar({ active, onSelect, onSearch, onQuickEntry }: SidebarProps) {
   const { t } = useTranslation();
   return (
     <aside className="ui-sidebar flex w-60 shrink-0 flex-col px-3 py-5">
       <div translate="no" className="ui-sidebar-brand px-3 pb-4 text-lg">
         {t("app.name")}
       </div>
+      <button
+        type="button"
+        onClick={onQuickEntry}
+        aria-keyshortcuts="Control+E"
+        className="ui-button-primary mb-2 flex items-center gap-3 px-3 py-2 text-left text-sm"
+      >
+        <Zap size={18} strokeWidth={2.4} aria-hidden="true" />
+        <span className="flex-1">{t("quickEntry.title")}</span>
+        <kbd className="font-sans text-xs">Ctrl E</kbd>
+      </button>
       <button
         type="button"
         onClick={onSearch}
