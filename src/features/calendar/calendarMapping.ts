@@ -48,15 +48,21 @@ export function toCalendarItem(e: EventOccurrence, categories: Map<string, Color
   };
 }
 
+/** Look of a tinted item. What is done steps back behind what is still ahead. */
+const tinted = (className: string, done: boolean) => ({
+  contrastColor: done ? "var(--color-ink-muted)" : "var(--color-ink)",
+  className: done ? `${className} ui-fc-done` : className,
+});
+
 /** Workouts are events with a look of their own. */
 export function toWorkoutItem(e: EventOccurrence, workout: PlannedWorkout, today: string): CalendarItem {
+  const status = workoutStatus(workout, today);
   return {
     ...toCalendarItem(e, new Map()),
     color: "var(--color-section-health)",
-    contrastColor: "var(--color-ink)",
     display: "block",
-    className: "ui-fc-workout",
-    extendedProps: { workout: { status: workoutStatus(workout, today) } },
+    ...tinted("ui-fc-workout", status === "done"),
+    extendedProps: { workout: { status } },
   };
 }
 
@@ -83,14 +89,15 @@ export function toBlockItem(block: TaskBlock, projects: Map<string, ColorItem>):
     end: block.end,
     allDay: false,
     color: projectColor(block.projectId, projects),
-    contrastColor: "var(--color-ink)",
-    className: "ui-fc-block",
+    display: "block",
+    ...tinted("ui-fc-block", block.done),
     extendedProps: { block },
   };
 }
 
 /** A marker on the day a task is due. */
 export function toDueItem(task: Task & { dueDate: string }, projects: Map<string, ColorItem>): CalendarItem {
+  const done = task.completedAt !== null;
   return {
     id: PREFIXES.due + task.id,
     title: task.title,
@@ -98,10 +105,9 @@ export function toDueItem(task: Task & { dueDate: string }, projects: Map<string
     end: addDays(task.dueDate, 1),
     allDay: true,
     color: projectColor(task.projectId, projects),
-    contrastColor: "var(--color-ink)",
-    className: "ui-fc-due",
+    ...tinted("ui-fc-due", done),
     editable: false,
-    extendedProps: { dueTask: { done: task.completedAt !== null } },
+    extendedProps: { dueTask: { done } },
   };
 }
 

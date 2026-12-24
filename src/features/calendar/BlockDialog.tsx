@@ -67,7 +67,7 @@ export function BlockDialog({ target, onClose }: { target: BlockTarget; onClose:
       <div className="grid grid-cols-1 gap-4">
         <div className="flex items-start gap-3">
           {block && <input type="checkbox" className="ui-checkbox mt-0.5" checked={done} aria-label={t("tasks.markDone", { title: task.title })} onChange={(e) => setDone(e.target.checked)} />}
-          <p className={`min-w-0 flex-1 font-bold break-words ${done ? "text-ink-muted line-through" : ""}`}>{task.title}</p>
+          <p className={`min-w-0 flex-1 font-medium break-words ${done ? "text-ink-muted line-through" : ""}`}>{task.title}</p>
           <Button
             size="sm"
             variant="ghost"

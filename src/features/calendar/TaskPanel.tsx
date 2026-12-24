@@ -70,7 +70,7 @@ export function TaskPanel({ tasks, projects, onSchedule }: TaskPanelProps) {
         aria-label={t("tasks.project")}
         value={selected}
         onChange={(e) => setProjectState((lastProject = e.target.value))}
-        className="mb-2 w-full py-1.5 text-sm"
+        className="mb-2 w-full text-sm"
       >
         <option value="">{t("tasks.allTasks")}</option>
         <option value={INBOX}>{t("tasks.inbox")}</option>
@@ -81,7 +81,7 @@ export function TaskPanel({ tasks, projects, onSchedule }: TaskPanelProps) {
         ))}
       </Select>
       <p className="mb-2 px-1 text-xs text-ink-muted">{t("calendar.taskPanelHint")}</p>
-      <ul ref={list} className="-mx-1 grid min-h-0 grid-cols-1 flex-1 content-start gap-1 overflow-y-auto px-1">
+      <ul ref={list} className="relative -mx-1 grid min-h-0 grid-cols-1 flex-1 content-start gap-1 overflow-y-auto px-1">
         {visible.map((task) => {
           const color = task.projectId ? projectMap.get(task.projectId)?.color : undefined;
           const rel = task.dueDate && relativeDayKey(task.dueDate, today, addDays(today, 1), addDays(today, -1));
@@ -91,12 +91,12 @@ export function TaskPanel({ tasks, projects, onSchedule }: TaskPanelProps) {
                 <ColorDot color={color ?? "var(--color-ink-muted)"} size={8} />
               </span>
               <span className="min-w-0 flex-1">
-                <button type="button" onClick={() => editors.openTask(task.id)} className="line-clamp-2 w-full cursor-pointer text-left font-bold break-words">
+                <button type="button" onClick={() => editors.openTask(task.id)} className="line-clamp-2 w-full cursor-pointer text-left font-medium break-words">
                   {task.title}
                 </button>
                 <span className="flex flex-wrap gap-x-2 text-xs text-ink-muted tabular-nums">
                   {task.dueDate && (
-                    <span className={isOverdue(task, today) ? "font-bold text-danger" : ""}>
+                    <span className={isOverdue(task, today) ? "font-semibold text-danger" : ""}>
                       <span className="sr-only">{t(isOverdue(task, today) ? "tasks.overdue" : "tasks.due")}: </span>
                       {rel ? t(`common.${rel}`) : formatDateString(task.dueDate, settings.dateFormat)}
                     </span>

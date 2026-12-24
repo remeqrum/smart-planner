@@ -24,7 +24,7 @@ import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
 import { DEFAULT_BLOCK_MINUTES } from "../tasks/blockForm";
 import { BlockDialog, type BlockTarget } from "./BlockDialog";
-import { BlockContent, DueContent, WorkoutContent } from "./CalendarItemContent";
+import { BlockContent, DueContent, EventContent, WorkoutContent } from "./CalendarItemContent";
 import { itemRef, movedEvent, rangeOf, toBlockItem, toCalendarItem, toDueItem, toLabelItem, toWorkoutItem, type CalendarItem } from "./calendarMapping";
 import { DayLabelDialog } from "./DayLabelDialog";
 import { ScopeDialog } from "./ScopeDialog";
@@ -67,6 +67,9 @@ function isTyping(target: EventTarget | null): boolean {
 }
 
 const DAY_MS = 25 * 60 * 60 * 1000; // up to 25 hours when clocks change
+
+/** The calendar writes "Декабрь 2026 г.", the rest of the app does not. */
+const yearOnly = (title: string) => title.replace(/\s?г\.$/, "");
 
 /** Labels are background events under the day cells, which FullCalendar does not make clickable. */
 function labelItemAt(e: MouseEvent): string | undefined {
@@ -246,7 +249,7 @@ export function CalendarPage() {
 
   return (
     <div className="flex h-full min-h-[560px] flex-col">
-      <header className="mb-4 flex flex-wrap items-center gap-3">
+      <header className="mb-4 flex min-h-10 flex-wrap items-center gap-3">
         <div className="flex items-center gap-1">
           <Button size="sm" onClick={() => controller.today()} aria-keyshortcuts="T">
             {t("calendar.today")}
@@ -255,7 +258,7 @@ export function CalendarPage() {
           <IconButton icon={ChevronRight} label={t("calendar.next")} onClick={() => controller.next()} aria-keyshortcuts="ArrowRight" />
         </div>
         <h1 className="ui-page-title min-w-48 flex-1 first-letter:uppercase" aria-live="polite">
-          {controller.view?.title ?? ""}
+          {yearOnly(controller.view?.title ?? "")}
         </h1>
         <SegmentedControl
           size="sm"
@@ -266,19 +269,20 @@ export function CalendarPage() {
         />
         {canPlan && (
           <Button
+            size="sm"
             icon={ListChecks}
             aria-pressed={panelOpen}
             title={t("calendar.taskPanel")}
-            className={`px-3! text-sm ${panelOpen ? "bg-surface-alt!" : ""}`}
+            className={panelOpen ? "bg-surface-alt!" : ""}
             onClick={togglePanel}
           >
             <span className="max-2xl:sr-only">{t("nav.tasks")}</span>
           </Button>
         )}
-        <Button icon={Tag} title={t("dayLabels.add")} className="px-3! text-sm" onClick={() => setLabelDialog({ date: firstUsefulDate() })}>
+        <Button size="sm" icon={Tag} title={t("dayLabels.add")} onClick={() => setLabelDialog({ date: firstUsefulDate() })}>
           <span className="max-2xl:sr-only">{t("dayLabels.button")}</span>
         </Button>
-        <Button variant="primary" icon={Plus} title={t("calendar.newEvent")} className="text-sm" onClick={() => editors.newEvent()}>
+        <Button size="sm" variant="primary" icon={Plus} title={t("calendar.newEvent")} onClick={() => editors.newEvent()}>
           {t("calendar.event")}
         </Button>
       </header>
@@ -307,10 +311,12 @@ export function CalendarPage() {
             multiMonthMaxColumns={3}
             singleMonthMinWidth={260}
             views={YEAR_OPTIONS}
+            // Filled events stand out more than what is done. The year has no room for that.
+            eventDisplay={view === "dayGridMonth" ? "block" : "auto"}
             backgroundEventContent={(info) =>
               // No room for names in the year view: the color is enough there.
               info.view.type === "multiMonthYear" ? null : (
-                <span data-label-item={info.event.id} className="pointer-events-auto block max-w-full cursor-pointer truncate px-1.5 py-0.5 text-xs font-bold text-ink hover:underline">
+                <span data-label-item={info.event.id} className="pointer-events-auto block max-w-full cursor-pointer truncate px-1.5 py-0.5 text-xs font-semibold text-ink hover:underline">
                   {info.event.title}
                 </span>
               )
@@ -342,7 +348,8 @@ export function CalendarPage() {
               if (block) return <BlockContent block={block} timeText={info.timeText} short={info.isShort || !canPlan} />;
               if (dueTask) return <DueContent title={info.event.title} done={dueTask.done} />;
               if (workout) return <WorkoutContent title={info.event.title} status={workout.status} timeText={canPlan ? info.timeText : ""} short={info.isShort || !canPlan} />;
-              return true;
+              if (view === "multiMonthYear") return true;
+              return <EventContent title={info.event.title} timeText={info.timeText} short={info.isShort || !canPlan} />;
             }}
           />
         </div>

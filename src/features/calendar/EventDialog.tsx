@@ -140,7 +140,7 @@ export function EventDialog({ eventId, occurrenceDate = null, draft, onClose }: 
           />
         </Field>
 
-        <label className="flex w-fit cursor-pointer items-center gap-2 font-bold">
+        <label className="flex w-fit cursor-pointer items-center gap-2 font-medium">
           <input type="checkbox" className="ui-checkbox" checked={form.allDay} onChange={(e) => update(setAllDay(form, e.target.checked))} />
           {t("calendar.allDay")}
         </label>
@@ -207,7 +207,7 @@ export function EventDialog({ eventId, occurrenceDate = null, draft, onClose }: 
         <ReminderFields value={form.reminders} allDay={form.allDay} onChange={(reminders) => update({ reminders })} />
 
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("calendar.category")}</span>
+          <span className="text-sm font-semibold">{t("calendar.category")}</span>
           <ColorItemPicker
             label={t("calendar.category")}
             items={categories}

@@ -77,7 +77,7 @@ export function DayLabelDialog({ label, date, visible, onEdit, onClose }: DayLab
     >
       <div className="grid grid-cols-1 gap-4">
         <div className="grid grid-cols-1 gap-1.5">
-          <span className="text-sm font-bold">{t("dayLabels.type")}</span>
+          <span className="text-sm font-semibold">{t("dayLabels.type")}</span>
           <ColorItemPicker
             label={t("dayLabels.type")}
             items={types}
@@ -86,7 +86,7 @@ export function DayLabelDialog({ label, date, visible, onEdit, onClose }: DayLab
             createTitle={t("dayLabels.newType")}
             onCreate={(input) => dayLabelTypesRepository.create(input)}
           />
-          <p id={ids.type} role={showErrors && typeMissing ? "alert" : undefined} className={`text-sm ${showErrors && typeMissing ? "font-bold text-danger" : "text-ink-muted"}`}>
+          <p id={ids.type} role={showErrors && typeMissing ? "alert" : undefined} className={`text-sm ${showErrors && typeMissing ? "font-semibold text-danger" : "text-ink-muted"}`}>
             {typeMissing && t(types.length === 0 ? "dayLabels.createType" : "dayLabels.chooseType")}
           </p>
         </div>
