@@ -4,8 +4,8 @@
  * Styles are implemented in styles/index.css under [data-style="..."].
  */
 
-export type ThemeStyleId = "flat" | "clay" | "bold";
-export type PaletteId = "amber" | "teal" | "tangerine" | "violet" | "rose" | "ocean" | "forest";
+export type ThemeStyleId = "sheet" | "flat" | "clay" | "bold";
+export type PaletteId = "ink" | "amber" | "teal" | "tangerine" | "violet" | "rose" | "ocean" | "forest";
 export type ColorMode = "light" | "dark" | "system";
 export type ResolvedMode = "light" | "dark";
 
@@ -21,9 +21,16 @@ export interface Palette {
   brand: Record<ResolvedMode, string>;
 }
 
-export const THEME_STYLES: readonly ThemeStyleId[] = ["clay", "flat", "bold"];
+export const THEME_STYLES: readonly ThemeStyleId[] = ["sheet", "clay", "flat", "bold"];
 
 export const PALETTES: readonly Palette[] = [
+  {
+    id: "ink",
+    hue: 0,
+    tint: 0,
+    primary: { light: "#161616", dark: "#f2f2f2" },
+    brand: { light: "#161616", dark: "#f2f2f2" },
+  },
   {
     id: "amber",
     hue: 75,
@@ -81,10 +88,16 @@ export const PALETTE_IDS: readonly PaletteId[] = PALETTES.map((p) => p.id);
 
 /** Palette each style was designed with; offered as the default for that style. */
 export const STYLE_DEFAULT_PALETTE: Record<ThemeStyleId, PaletteId> = {
+  sheet: "ink",
   clay: "amber",
   flat: "teal",
   bold: "tangerine",
 };
+
+/** Styles with the sections in a bar at the top and the day as a calendar sheet. The others have a sidebar and cards. */
+export function hasTopBar(style: ThemeStyleId): boolean {
+  return style === "sheet";
+}
 
 export function getPalette(id: PaletteId): Palette {
   return PALETTES.find((p) => p.id === id) ?? PALETTES[0];

@@ -5,7 +5,7 @@ import { onRadioGroupKeyDown } from "../../components/ui/radioGroup";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { useSettings } from "../../settings/SettingsProvider";
 import { resolveMode } from "../../theme/applyTheme";
-import { COLOR_MODES, PALETTES, THEME_STYLES, type ThemeStyleId } from "../../theme/catalog";
+import { COLOR_MODES, hasTopBar, PALETTES, STYLE_DEFAULT_PALETTE, THEME_STYLES, type ThemeStyleId } from "../../theme/catalog";
 import { buildColorTokens } from "../../theme/tokens";
 import type { AppSettings } from "../../settings/model";
 
@@ -19,6 +19,12 @@ export function AppearanceCard({ save }: AppearanceCardProps) {
   const { settings } = useSettings();
   const mode = resolveMode(settings.colorMode);
 
+  // A style comes with its own colors, unless the user has picked others.
+  const selectStyle = (style: ThemeStyleId) => {
+    if (settings.themePalette === STYLE_DEFAULT_PALETTE[settings.themeStyle]) save("themePalette", STYLE_DEFAULT_PALETTE[style]);
+    save("themeStyle", style);
+  };
+
   return (
     <Card title={t("settings.appearance")} icon={PaletteIcon} color="var(--color-section-settings)">
       <div className="grid gap-6">
@@ -30,7 +36,7 @@ export function AppearanceCard({ save }: AppearanceCardProps) {
             role="radiogroup"
             aria-labelledby="theme-style-label"
             onKeyDown={onRadioGroupKeyDown}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
           >
             {THEME_STYLES.map((style) => (
               <StyleOption
@@ -38,7 +44,7 @@ export function AppearanceCard({ save }: AppearanceCardProps) {
                 style={style}
                 label={t(`themes.styles.${style}`)}
                 selected={settings.themeStyle === style}
-                onSelect={() => save("themeStyle", style)}
+                onSelect={() => selectStyle(style)}
               />
             ))}
           </div>
@@ -126,12 +132,16 @@ function StyleOption({ style, label, selected, onSelect }: StyleOptionProps) {
         selected ? "border-primary ring-2 ring-primary" : "border-line hover:border-ink-muted"
       }`}
     >
-      <div data-style={style} aria-hidden="true" className="pointer-events-none flex h-24 overflow-hidden rounded-tile bg-canvas font-sans">
-        <div className="ui-sidebar flex w-9 flex-col items-center gap-1.5 py-2">
-          <span className="size-3.5 rounded-[4px] bg-section-today" />
-          <span className="size-3.5 rounded-[4px] bg-section-calendar" />
-          <span className="size-3.5 rounded-[4px] bg-section-tasks" />
-        </div>
+      <div data-style={style} aria-hidden="true" className={`pointer-events-none flex h-24 overflow-hidden rounded-tile bg-canvas font-sans ${hasTopBar(style) ? "flex-col" : ""}`}>
+        {hasTopBar(style) ? (
+          <div className="ui-topbar h-4 shrink-0" />
+        ) : (
+          <div className="ui-sidebar flex w-9 flex-col items-center gap-1.5 py-2">
+            <span className="size-3.5 rounded-[4px] bg-section-today" />
+            <span className="size-3.5 rounded-[4px] bg-section-calendar" />
+            <span className="size-3.5 rounded-[4px] bg-section-tasks" />
+          </div>
+        )}
         <div className="flex-1 p-2">
           <div className="ui-card flex h-full flex-col justify-between p-2" style={{ borderRadius: "min(var(--radius-card), 12px)" }}>
             <span className="ui-heading text-xs leading-none text-ink">Aa Бб</span>

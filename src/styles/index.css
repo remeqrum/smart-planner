@@ -56,6 +56,12 @@
 }
 
 @layer base {
+  /* Parts that only some styles change. On every styled element, so a preview of one style inside another gets its own. */
+  [data-style] {
+    --page-bg: var(--color-canvas);
+    --card-top: var(--card-border-width) solid var(--card-border-color);
+  }
+
   /* ---------- Style: Clay (B) ---------- */
   :root,
   [data-style="clay"] {
@@ -174,6 +180,36 @@
     --nav-active-shadow: none;
   }
 
+  /* ---------- Style: Tear-off calendar ----------
+     No boxes: thick rules, big condensed figures. Red means late, now or a day off, nothing else. */
+  [data-style="sheet"] {
+    --font-sans: "Sofia Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Sofia Sans Extra Condensed Variable", ui-sans-serif, system-ui, sans-serif;
+    --heading-weight: 800;
+    --heading-transform: none;
+    --heading-tracking: normal;
+    --page-title-size: 40px;
+    --page-title-weight: 800;
+    --page-bg: color-mix(in oklab, var(--color-ink) 3%, var(--color-canvas));
+
+    --radius-tile: 2px;
+    --radius-control: 3px;
+    --radius-card: 3px;
+
+    --card-border-width: 0px;
+    --card-border-color: transparent;
+    --card-top: 3px solid var(--color-ink);
+    --shadow-card: none;
+    --control-border-width: 1px;
+    --control-border-color: color-mix(in oklab, var(--color-ink) 48%, var(--color-surface));
+    --shadow-control: none;
+    --button-border-color: transparent;
+    --shadow-button: none;
+    --choice-on-border: var(--color-ink);
+    --choice-on-shadow: inset 0 0 0 1px var(--color-ink);
+    --shadow-icon: none;
+  }
+
   html,
   body,
   #root {
@@ -187,7 +223,10 @@
   }
 
   body {
-    @apply bg-canvas font-sans text-ink antialiased;
+    @apply font-sans text-ink antialiased;
+    background-color: var(--page-bg);
+    /* Sofia Sans draws Cyrillic the Bulgarian way unless the text is known to be Russian, also in the English UI. */
+    -webkit-locale: "ru";
     font-size: 15px;
     line-height: 1.5;
   }
@@ -228,6 +267,7 @@
   .ui-card {
     background-color: var(--color-surface);
     border: var(--card-border-width) solid var(--card-border-color);
+    border-top: var(--card-top);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
   }
@@ -319,6 +359,77 @@
     color: var(--nav-active-fg);
     border-color: var(--nav-active-border);
     box-shadow: var(--nav-active-shadow);
+  }
+
+  /* Sections in a bar at the top */
+  .ui-topbar {
+    background-color: var(--color-inverse-bg);
+    color: var(--color-inverse-muted);
+  }
+  .ui-topbar :focus-visible {
+    outline-color: var(--color-inverse-fg);
+    outline-offset: -3px;
+  }
+  .ui-topbar-item {
+    cursor: pointer;
+    transition: color 150ms ease-out;
+  }
+  .ui-topbar-item:hover {
+    color: var(--color-inverse-fg);
+  }
+  .ui-topbar-item[aria-current="page"] {
+    background-color: var(--page-bg);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .ui-topbar-item[aria-current="page"]:focus-visible {
+    outline-color: var(--color-ink);
+  }
+  .ui-topbar-button {
+    cursor: pointer;
+    border-radius: var(--radius-control);
+    background-color: var(--color-inverse-accent);
+    color: var(--color-inverse-bg);
+    font-weight: 700;
+    transition: background-color 150ms ease-out;
+  }
+  .ui-topbar-button:hover {
+    background-color: color-mix(in oklab, var(--color-inverse-accent) 85%, var(--color-inverse-bg));
+  }
+  .ui-topbar .ui-topbar-button:focus-visible {
+    outline-offset: 2px;
+  }
+
+  /* The day as a sheet of a tear-off calendar */
+  .ui-leaf {
+    --number: clamp(150px, min(22vw, 34vh), 296px);
+    border-right: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+  }
+  .ui-leaf-number {
+    margin-left: -0.027em;
+    font-family: var(--font-heading);
+    font-size: var(--number);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.737;
+  }
+  .ui-sheet-title {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .ui-sheet-rule {
+    border-bottom: 3px solid var(--color-ink);
+  }
+  .ui-sheet-row {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .ui-figure {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1;
   }
 
   /* Tabs inside the main area */
@@ -555,6 +666,49 @@
     cursor: pointer;
     accent-color: var(--color-primary);
   }
+  html[data-style="sheet"] .ui-checkbox {
+    display: inline-grid;
+    width: 1.125rem;
+    height: 1.125rem;
+    place-content: center;
+    appearance: none;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 2px;
+    color: var(--color-ink);
+  }
+  html[data-style="sheet"] .ui-checkbox:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  html[data-style="sheet"] .ui-checkbox:checked::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--color-on-primary);
+    clip-path: polygon(12% 48%, 0 62%, 38% 94%, 100% 20%, 86% 8%, 36% 66%);
+  }
+  @media (forced-colors: active) {
+    html[data-style="sheet"] .ui-checkbox {
+      appearance: auto;
+    }
+  }
+
+  /* Section icons lose their colored tile, and card titles are as big as the condensed face needs. */
+  html[data-style="sheet"] .ui-icon-tile {
+    width: auto !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--color-ink) !important;
+  }
+  html[data-style="sheet"] :is(main, .ui-leaf, .ui-dialog, .ui-dialog *) {
+    scrollbar-color: color-mix(in oklab, var(--color-ink) 35%, transparent) transparent;
+  }
+  html[data-style="sheet"] main * {
+    scrollbar-color: inherit;
+  }
+  html[data-style="sheet"] .ui-dialog {
+    border: 1px solid var(--color-ink);
+  }
 
   /* Small pill: tags, projects, categories */
   .ui-chip {
@@ -690,4 +844,10 @@
     --fc-classic-border: var(--color-line);
     --fc-classic-strong-border: color-mix(in oklab, var(--color-ink-muted) 40%, var(--color-line));
   }
+}
+
+/* Outside the layers, so it wins over the size utilities of the titles. */
+html[data-style="sheet"] :is(h2, h3).ui-heading {
+  font-size: 24px;
+  line-height: 1.1;
 }

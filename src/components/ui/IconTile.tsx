@@ -18,7 +18,7 @@ export function IconTile({ icon: Icon, color, size = "md" }: IconTileProps) {
   return (
     <span
       aria-hidden="true"
-      className={`grid shrink-0 place-items-center text-white shadow-icon ${s.box}`}
+      className={`ui-icon-tile grid shrink-0 place-items-center text-white shadow-icon ${s.box}`}
       style={{ backgroundColor: color }}
     >
       <Icon size={s.icon} strokeWidth={2.4} />
