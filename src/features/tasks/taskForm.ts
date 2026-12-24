@@ -1,5 +1,6 @@
 import type { Priority, Task, TaskInput } from "../../data/tasksRepository";
-import { fromInstant, toInstant } from "../../lib/time";
+import { buildRule, defaultRecurrence, formFromRule, occurrenceOnOrAfter, shiftRule, type RecurrenceForm } from "../../lib/recurrence";
+import { daysBetween, fromInstant, todayDate, toInstant } from "../../lib/time";
 
 export interface TaskForm {
   title: string;
@@ -12,6 +13,8 @@ export interface TaskForm {
   dueTime: string;
   tagIds: string[];
   completed: boolean;
+  /** Used only when there is a due date. */
+  recurrence: RecurrenceForm;
 }
 
 export interface TaskDraft {
@@ -32,6 +35,7 @@ export function formFromDraft(draft: TaskDraft = {}): TaskForm {
     dueTime: "",
     tagIds: draft.tagIds ?? [],
     completed: false,
+    recurrence: defaultRecurrence(draft.dueDate ?? todayDate()),
   };
 }
 
@@ -46,11 +50,21 @@ export function formFromTask(task: Task, timeZone: string): TaskForm {
     dueTime: due?.time ?? "",
     tagIds: task.tagIds,
     completed: task.completedAt !== null,
+    recurrence: formFromRule(task.rrule, due?.date ?? task.dueDate ?? todayDate(timeZone)),
   };
 }
 
-export function taskInputFromForm(f: TaskForm, timeZone: string): TaskInput {
-  const dueDate = f.dueDate || null;
+/** The rule and due date to save. A repeating task is due on a date its rule gives. */
+function repeatFromForm(f: TaskForm, original: Task | null, ruleTouched: boolean): { rrule: string | null; dueDate: string | null } {
+  if (!f.dueDate) return { rrule: null, dueDate: null };
+  const kept = !ruleTouched && original?.rrule && original.dueDate ? original : null;
+  const rrule = kept ? shiftRule(kept.rrule!, daysBetween(kept.dueDate!, f.dueDate), f.dueDate) : buildRule(f.recurrence, f.dueDate);
+  return { rrule, dueDate: (rrule && occurrenceOnOrAfter(rrule, f.dueDate, f.dueDate)) || f.dueDate };
+}
+
+/** `original` is the task being edited: its rule is kept as it is unless the user changed it. */
+export function taskInputFromForm(f: TaskForm, timeZone: string, original: Task | null = null, ruleTouched = true): TaskInput {
+  const { rrule, dueDate } = repeatFromForm(f, original, ruleTouched);
   return {
     title: f.title.trim(),
     description: f.description,
@@ -59,5 +73,6 @@ export function taskInputFromForm(f: TaskForm, timeZone: string): TaskInput {
     dueDate,
     dueAt: dueDate && f.dueTime ? toInstant(dueDate, f.dueTime, timeZone) : null,
     timeZone,
+    rrule,
   };
 }

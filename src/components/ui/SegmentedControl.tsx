@@ -10,6 +10,7 @@ interface SegmentedControlProps<T> {
   options: readonly Option<T>[];
   value: T;
   onChange: (value: T) => void;
+  size?: "sm" | "md";
 }
 
 /** Single choice from a few options, rendered as a row of buttons. */
@@ -18,6 +19,7 @@ export function SegmentedControl<T extends string | number>({
   options,
   value,
   onChange,
+  size = "md",
 }: SegmentedControlProps<T>) {
   return (
     <div role="radiogroup" aria-label={label} onKeyDown={onRadioGroupKeyDown} className="flex flex-wrap gap-2">
@@ -31,7 +33,7 @@ export function SegmentedControl<T extends string | number>({
             aria-checked={selected}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
-            className="ui-choice px-4 py-2"
+            className={`ui-choice py-2 ${size === "sm" ? "px-3 text-sm" : "px-4"}`}
           >
             {option.label}
           </button>

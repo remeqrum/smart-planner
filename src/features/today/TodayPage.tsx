@@ -6,11 +6,15 @@ import { Card } from "../../components/ui/Card";
 import { IconButton } from "../../components/ui/Button";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { PageHeader } from "../../components/ui/PageHeader";
-import { eventsRepository, type CalendarEvent } from "../../data/eventsRepository";
+import { ColorDot } from "../../components/ui/ColorSwatches";
+import { dayLabelsRepository, type DayLabel } from "../../data/dayLabelsRepository";
+import { occurrenceKey } from "../../data/eventSeries";
+import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { useEventCategories, useProjects, useQuery, useTags } from "../../data/useQuery";
 import { formatDate, formatInstantTime, formatLongDay } from "../../lib/format";
-import { dayBounds, fromInstant, todayDate } from "../../lib/time";
+import { dateToJs, dayBounds, fromInstant } from "../../lib/time";
+import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
 import { colorsFor } from "../calendar/calendarMapping";
 import { TaskRow } from "../tasks/TaskRow";
@@ -22,15 +26,16 @@ const NUTRIENTS = [
   { key: "water", color: "var(--color-section-calendar)" },
 ] as const;
 
-const NO_EVENTS: CalendarEvent[] = [];
+const NO_EVENTS: EventOccurrence[] = [];
+const NO_LABELS: DayLabel[] = [];
 const NO_TASKS: Task[] = [];
 
 export function TodayPage() {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const editors = useEditors();
-  const today = todayDate();
-  const now = new Date();
+  const today = useToday();
+  const now = dateToJs(today);
 
   const events = useQuery(
     () => {
@@ -41,6 +46,7 @@ export function TodayPage() {
     ["events"],
     today,
   );
+  const labels = useQuery(() => dayLabelsRepository.listInRange(today, today), NO_LABELS, ["dayLabels"], today);
   const allTasks = useQuery(() => tasksRepository.list(), NO_TASKS, ["tasks", "projects", "tags"]);
   const categories = useEventCategories();
   const projects = useProjects();
@@ -60,7 +66,7 @@ export function TodayPage() {
     return sortTasks(relevant, "due", settings.language).sort((a, b) => Number(a.completedAt !== null) - Number(b.completedAt !== null));
   }, [allTasks, today, settings.language]);
 
-  const eventTime = (e: CalendarEvent) => {
+  const eventTime = (e: EventOccurrence) => {
     if (e.allDay) return t("calendar.allDay");
     const start = fromInstant(e.start).date < today ? "…" : formatInstantTime(e.start, settings.timeFormat);
     const end = fromInstant(e.end).date > today ? "…" : formatInstantTime(e.end, settings.timeFormat);
@@ -70,6 +76,16 @@ export function TodayPage() {
   return (
     <>
       <PageHeader title={formatLongDay(now, settings.language)} subtitle={formatDate(now, settings.dateFormat)} />
+      {labels.length > 0 && (
+        <ul aria-label={t("dayLabels.today")} className="-mt-3 mb-6 flex flex-wrap gap-2">
+          {labels.map((label) => (
+            <li key={label.id} className="ui-chip max-w-full px-3 py-1 text-sm">
+              <ColorDot color={label.color} />
+              <span className="truncate">{label.name}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Card
           title={t("today.events")}
@@ -82,10 +98,10 @@ export function TodayPage() {
           ) : (
             <ul className="grid gap-1">
               {events.map((e) => (
-                <li key={e.id}>
+                <li key={occurrenceKey(e)}>
                   <button
                     type="button"
-                    onClick={() => editors.openEvent(e.id)}
+                    onClick={() => editors.openEvent(e.id, e.occurrenceDate)}
                     className="flex w-full cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-left transition-[background-color] duration-150 ease-out hover:bg-surface-alt"
                   >
                     <span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: colorsFor(e.categoryId, categoryMap).color }} />

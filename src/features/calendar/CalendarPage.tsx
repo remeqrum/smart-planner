@@ -2,37 +2,66 @@ import { useEffect, useMemo, useState } from "react";
 import FullCalendar, { useCalendarController, type DateSelectInfo, type EventChangeInfo } from "@fullcalendar/react";
 import classicTheme from "@fullcalendar/react/themes/classic";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
+import multiMonthPlugin from "@fullcalendar/react/multimonth";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
 import interactionPlugin from "@fullcalendar/react/interaction";
 import ruLocale from "@fullcalendar/react/locales/ru";
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEditors } from "../../app/editors";
 import { Button, IconButton } from "../../components/ui/Button";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
-import { eventsRepository, type EventRange } from "../../data/eventsRepository";
+import { dayLabelsRepository, type DayLabel } from "../../data/dayLabelsRepository";
+import { parseOccurrenceKey } from "../../data/eventSeries";
+import { eventsRepository, type EditScope, type EventEdit, type EventOccurrence, type EventRange } from "../../data/eventsRepository";
 import { useEventCategories, useQuery } from "../../data/useQuery";
-import { addDays, dateOf, instantOf, minutesBetween, addMinutesToInstant, systemTimeZone } from "../../lib/time";
+import { addDays, dateOf, instantOf, minutesBetween, addMinutesToInstant, systemTimeZone, todayDate } from "../../lib/time";
 import { useSettings } from "../../settings/SettingsProvider";
-import { movedEvent, rangeOf, toCalendarItem } from "./calendarMapping";
+import { labelIdOf, movedEvent, rangeOf, toCalendarItem, toLabelItem } from "./calendarMapping";
+import { DayLabelDialog } from "./DayLabelDialog";
+import { ScopeDialog } from "./ScopeDialog";
 
 const VIEWS = [
   { id: "timeGridDay", key: "day", shortcut: "KeyD" },
   { id: "timeGridWeek", key: "week", shortcut: "KeyW" },
   { id: "dayGridMonth", key: "month", shortcut: "KeyM" },
+  { id: "multiMonthYear", key: "year", shortcut: "KeyY" },
 ] as const;
 type ViewId = (typeof VIEWS)[number]["id"];
 
-const PLUGINS = [classicTheme, dayGridPlugin, timeGridPlugin, interactionPlugin];
+const PLUGINS = [classicTheme, dayGridPlugin, timeGridPlugin, multiMonthPlugin, interactionPlugin];
+
+// Year cells are too small for times.
+const YEAR_OPTIONS = { multiMonthYear: { displayEventTime: false } };
 
 // Remembered while the app runs, so switching sections keeps the place in the calendar.
 let lastView: ViewId = "timeGridWeek";
 let lastDate: Date | undefined;
 
+const NO_EVENTS: EventOccurrence[] = [];
+const NO_LABELS: DayLabel[] = [];
+
+/** A dragged occurrence of a recurring event, waiting for the user to say what the move applies to. */
+interface PendingMove {
+  id: string;
+  occurrenceDate: string;
+  edit: EventEdit;
+  revert: () => void;
+}
+
 function isTyping(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+}
+
+const DAY_MS = 25 * 60 * 60 * 1000; // up to 25 hours when clocks change
+
+/** Labels are background events under the day cells, which FullCalendar does not make clickable. */
+function labelItemAt(e: MouseEvent): string | undefined {
+  return document
+    .elementsFromPoint(e.clientX, e.clientY)
+    .find((el): el is HTMLElement => el instanceof HTMLElement && el.dataset.labelItem !== undefined)?.dataset.labelItem;
 }
 
 export function CalendarPage() {
@@ -45,17 +74,27 @@ export function CalendarPage() {
   const [range, setRange] = useState<EventRange | null>(null);
   const [view, setView] = useState<ViewId>(lastView);
 
+  const [pendingMove, setPendingMove] = useState<PendingMove | null>(null);
+  const [labelDialog, setLabelDialog] = useState<{ label?: DayLabel; date: string } | null>(null);
+  const rangeKey = range ? `${range.startInstant}/${range.endInstant}` : "";
+
   const events = useQuery(
-    () => (range ? eventsRepository.listInRange(range) : Promise.resolve([])),
-    [],
+    () => (range ? eventsRepository.listInRange(range) : Promise.resolve(NO_EVENTS)),
+    NO_EVENTS,
     ["events"],
-    range ? `${range.startInstant}/${range.endInstant}` : "",
+    rangeKey,
+  );
+  const labels = useQuery(
+    () => (range ? dayLabelsRepository.listInRange(range.startDate, range.endDate) : Promise.resolve(NO_LABELS)),
+    NO_LABELS,
+    ["dayLabels"],
+    rangeKey,
   );
 
   const items = useMemo(() => {
     const byId = new Map(categories.map((c) => [c.id, c]));
-    return events.map((e) => toCalendarItem(e, byId));
-  }, [events, categories]);
+    return [...labels.map(toLabelItem), ...events.map((e) => toCalendarItem(e, byId))];
+  }, [events, labels, categories]);
 
   const changeView = (id: ViewId) => {
     // If today is on screen, keep it on screen in the new view (like most calendars do).
@@ -68,7 +107,7 @@ export function CalendarPage() {
     if (showsToday) controller.gotoDate(now);
   };
 
-  // D, W, M switch views, T goes to today, arrows move back and forward (any keyboard layout).
+  // D, W, M, Y switch views, T goes to today, arrows move back and forward (any keyboard layout).
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.altKey || e.metaKey || isTyping(e.target) || document.querySelector("dialog[open]")) return;
@@ -86,6 +125,8 @@ export function CalendarPage() {
 
   const onSelect = (info: DateSelectInfo) => {
     info.view.calendar.unselect();
+    const labelItem = info.jsEvent && labelItemAt(info.jsEvent);
+    if (labelItem && info.end.getTime() - info.start.getTime() <= DAY_MS) return openItem(labelItem);
     if (info.allDay) {
       editors.newEvent({ allDay: true, start: dateOf(info.start, timeZone), end: addDays(dateOf(info.end, timeZone), -1) });
       return;
@@ -98,10 +139,40 @@ export function CalendarPage() {
   };
 
   const onChange = async (info: EventChangeInfo) => {
-    const original = await eventsRepository.get(info.event.id);
+    const { id, occurrenceDate } = parseOccurrenceKey(info.event.id);
+    const original = await eventsRepository.get(id, occurrenceDate);
     if (!original) return info.revert();
-    const { id, ...input } = original;
-    await eventsRepository.update(id, movedEvent(input, info.event, timeZone));
+    const { id: _id, occurrenceDate: _date, ...input } = original;
+    const moved = movedEvent(input, info.event, timeZone);
+    if (!occurrenceDate) return eventsRepository.update(id, moved);
+    const { rrule: _rule, ...edit } = moved;
+    setPendingMove({ id, occurrenceDate, edit, revert: info.revert });
+  };
+
+  const applyMove = async (scope: EditScope) => {
+    if (!pendingMove) return;
+    setPendingMove(null);
+    await eventsRepository.updateOccurrence(pendingMove.id, pendingMove.occurrenceDate, pendingMove.edit, scope);
+  };
+
+  const openItem = (itemId: string) => {
+    const labelId = labelIdOf(itemId);
+    if (labelId) {
+      const label = labels.find((l) => l.id === labelId);
+      if (label) setLabelDialog({ label, date: label.startDate });
+      return;
+    }
+    const { id, occurrenceDate } = parseOccurrenceKey(itemId);
+    editors.openEvent(id, occurrenceDate);
+  };
+
+  // A new label starts on today when it is on screen, otherwise on the first day shown.
+  const newLabelDate = () => {
+    const today = todayDate(timeZone);
+    const current = controller.view;
+    if (!current) return today;
+    const first = dateOf(current.currentStart, timeZone);
+    return first <= today && today < dateOf(current.currentEnd, timeZone) ? today : first;
   };
 
   const hour12 = settings.timeFormat === "12h";
@@ -121,13 +192,17 @@ export function CalendarPage() {
           {controller.view?.title ?? ""}
         </h1>
         <SegmentedControl
+          size="sm"
           label={t("calendar.view")}
           value={view}
           onChange={changeView}
           options={VIEWS.map((v) => ({ value: v.id, label: t(`calendar.views.${v.key}`) }))}
         />
-        <Button variant="primary" icon={Plus} onClick={() => editors.newEvent()}>
-          {t("calendar.newEvent")}
+        <Button icon={Tag} title={t("dayLabels.add")} className="text-sm" onClick={() => setLabelDialog({ date: newLabelDate() })}>
+          {t("dayLabels.button")}
+        </Button>
+        <Button variant="primary" icon={Plus} title={t("calendar.newEvent")} className="text-sm" onClick={() => editors.newEvent()}>
+          {t("calendar.event")}
         </Button>
       </header>
       <div className="ui-card min-h-0 flex-1 overflow-hidden p-0">
@@ -146,6 +221,22 @@ export function CalendarPage() {
           selectMirror
           editable
           dayMaxEvents
+          navLinks
+          navLinkDayClick={(date) => {
+            changeView("timeGridDay");
+            controller.gotoDate(date);
+          }}
+          multiMonthMaxColumns={3}
+          singleMonthMinWidth={260}
+          views={YEAR_OPTIONS}
+          backgroundEventContent={(info) =>
+            // No room for names in the year view: the color is enough there.
+            info.view.type === "multiMonthYear" ? null : (
+              <span data-label-item={info.event.id} className="pointer-events-auto block max-w-full cursor-pointer truncate px-1.5 py-0.5 text-xs font-bold text-ink hover:underline">
+                {info.event.title}
+              </span>
+            )
+          }
           scrollTime="07:00:00"
           slotHeaderFormat={timeFormat}
           eventTimeFormat={timeFormat}
@@ -155,11 +246,28 @@ export function CalendarPage() {
             setRange(rangeOf(info.start, info.end, timeZone));
           }}
           select={onSelect}
-          eventClick={(info) => editors.openEvent(info.event.id)}
+          eventClick={(info) => openItem(info.event.id)}
           eventDrop={onChange}
           eventResize={onChange}
         />
       </div>
+      {labelDialog && <DayLabelDialog
+          key={labelDialog.label?.id ?? "new"}
+          label={labelDialog.label}
+          date={labelDialog.date}
+          visible={labels}
+          onEdit={(label) => setLabelDialog({ label, date: label.startDate })}
+          onClose={() => setLabelDialog(null)} />}
+      {pendingMove && (
+        <ScopeDialog
+          action="edit"
+          onSelect={applyMove}
+          onClose={() => {
+            pendingMove.revert();
+            setPendingMove(null);
+          }}
+        />
+      )}
     </div>
   );
 }

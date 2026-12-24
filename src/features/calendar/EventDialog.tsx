@@ -2,42 +2,52 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ColorItemPicker } from "../../components/ColorItemPicker";
+import { RecurrenceFields } from "../../components/RecurrenceFields";
+import { ReminderFields } from "../../components/ReminderFields";
 import { useToast } from "../../components/toast/ToastProvider";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { Field, TextArea, TextInput } from "../../components/ui/fields";
 import { eventCategoriesRepository } from "../../data/colorListRepository";
-import { eventsRepository } from "../../data/eventsRepository";
+import { eventsRepository, type EditScope, type EventOccurrence } from "../../data/eventsRepository";
 import { useEventCategories } from "../../data/useQuery";
 import { systemTimeZone } from "../../lib/time";
-import { eventFromForm, formFromDraft, formFromEvent, moveStart, validateEventForm, type EventDraft, type EventForm, type EventFormError } from "./eventForm";
+import { eventFromForm, formFromDraft, formFromEvent, moveStart, setAllDay, validateEventForm, type EventDraft, type EventForm, type EventFormError } from "./eventForm";
+import { ScopeDialog } from "./ScopeDialog";
 
 interface EventDialogProps {
   /** Existing event to edit; omit to create one from `draft`. */
   eventId?: string;
+  /** Which occurrence of a recurring event is edited. */
+  occurrenceDate?: string | null;
   draft?: EventDraft;
   onClose: () => void;
 }
 
-export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
+export function EventDialog({ eventId, occurrenceDate = null, draft, onClose }: EventDialogProps) {
   const { t } = useTranslation();
   const toast = useToast();
   const categories = useEventCategories();
   const timeZone = systemTimeZone();
   const [form, setForm] = useState<EventForm | null>(() => (eventId ? null : formFromDraft(draft ?? {}, timeZone)));
   const initial = useRef(form);
+  const [original, setOriginal] = useState<EventOccurrence | null>(null);
+  // The user changed the rule itself, not just a date it is described from.
+  const [ruleTouched, setRuleTouched] = useState(false);
+  const [asking, setAsking] = useState<"edit" | "delete" | null>(null);
   const [error, setError] = useState<EventFormError | null>(null);
   const [showErrors, setShowErrors] = useState(false);
   const ids = { title: useId(), start: useId(), end: useId(), location: useId(), description: useId(), error: useId() };
 
   useEffect(() => {
     if (!eventId) return;
-    eventsRepository.get(eventId).then((e) => {
+    eventsRepository.get(eventId, occurrenceDate).then((e) => {
       if (!e) return onClose();
       initial.current = formFromEvent(e, timeZone);
+      setOriginal(e);
       setForm(initial.current);
     });
-  }, [eventId, timeZone, onClose]);
+  }, [eventId, occurrenceDate, timeZone, onClose]);
 
   if (!form) return null;
 
@@ -47,12 +57,22 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
     if (showErrors) setError(validateEventForm(next, timeZone));
   };
 
+  const recurring = original?.rrule ? original : null;
+  // Set for every occurrence opened from a list or the calendar; the first one stands for the series otherwise.
+  const editedDate = occurrenceDate ?? initial.current?.startDate ?? "";
+  const dirty = JSON.stringify(form) !== JSON.stringify(initial.current);
+
   const save = async () => {
     const problem = validateEventForm(form, timeZone);
     if (problem) {
       setError(problem);
       setShowErrors(true);
-      document.getElementById(problem === "titleRequired" ? ids.title : ids.end)?.focus();
+      if (problem !== "neverHappens") document.getElementById(problem === "titleRequired" ? ids.title : ids.end)?.focus();
+      return;
+    }
+    if (recurring) {
+      if (dirty) setAsking("edit");
+      else onClose();
       return;
     }
     const input = eventFromForm(form, timeZone);
@@ -61,8 +81,21 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
     onClose();
   };
 
+  const saveScope = async (scope: EditScope) => {
+    const { rrule, ...fields } = eventFromForm(form, timeZone);
+    await eventsRepository.updateOccurrence(eventId!, editedDate, ruleTouched ? { ...fields, rrule } : fields, scope);
+    onClose();
+  };
+
+  const removeScope = async (scope: EditScope) => {
+    const undo = await eventsRepository.removeOccurrence(eventId!, editedDate, scope);
+    toast.deleted(t(scope === "this" ? "calendar.deleted" : "calendar.deletedMany"), undo);
+    onClose();
+  };
+
   const remove = async () => {
     if (!eventId) return;
+    if (recurring) return setAsking("delete");
     await eventsRepository.remove(eventId);
     toast.deleted(t("calendar.deleted"), () => eventsRepository.restore(eventId));
     onClose();
@@ -76,7 +109,7 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
       title={eventId ? t("calendar.editEvent") : t("calendar.newEvent")}
       onClose={onClose}
       onSubmit={save}
-      dirty={JSON.stringify(form) !== JSON.stringify(initial.current)}
+      dirty={dirty}
       width="lg"
       footer={
         <>
@@ -108,7 +141,7 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
         </Field>
 
         <label className="flex w-fit cursor-pointer items-center gap-2 font-bold">
-          <input type="checkbox" className="ui-checkbox" checked={form.allDay} onChange={(e) => update({ allDay: e.target.checked })} />
+          <input type="checkbox" className="ui-checkbox" checked={form.allDay} onChange={(e) => update(setAllDay(form, e.target.checked))} />
           {t("calendar.allDay")}
         </label>
 
@@ -160,6 +193,19 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
           </Field>
         </div>
 
+        <RecurrenceFields
+          value={form.recurrence}
+          startDate={form.startDate}
+          storedRule={recurring && !ruleTouched && form.startDate === initial.current?.startDate ? recurring.rrule : undefined}
+          error={showErrors && error === "neverHappens" ? t("recurrence.neverHappens") : undefined}
+          onChange={(recurrence) => {
+            setRuleTouched(true);
+            update({ recurrence });
+          }}
+        />
+
+        <ReminderFields value={form.reminders} allDay={form.allDay} onChange={(reminders) => update({ reminders })} />
+
         <div className="grid grid-cols-1 gap-1.5">
           <span className="text-sm font-bold">{t("calendar.category")}</span>
           <ColorItemPicker
@@ -181,6 +227,14 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
           <TextArea id={ids.description} name="description" value={form.description} onChange={(e) => update({ description: e.target.value })} />
         </Field>
       </div>
+      {asking && (
+        <ScopeDialog
+          action={asking}
+          allowThis={asking === "delete" || !ruleTouched}
+          onSelect={asking === "edit" ? saveScope : removeScope}
+          onClose={() => setAsking(null)}
+        />
+      )}
     </Dialog>
   );
 }

@@ -13,6 +13,7 @@ const task = (patch: Partial<Task>): Task => ({
   dueDate: null,
   dueAt: null,
   timeZone: "Europe/Bratislava",
+  rrule: null,
   completedAt: null,
   createdAt: `2026-12-01T00:00:0${n % 10}Z`,
   tagIds: [],

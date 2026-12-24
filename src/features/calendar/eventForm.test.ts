@@ -14,6 +14,8 @@ describe("event form", () => {
       start: "2026-12-09T08:30:00Z",
       end: "2026-12-09T09:15:00Z",
       timeZone: TZ,
+      rrule: "FREQ=WEEKLY;BYDAY=WE;COUNT=4",
+      reminders: [15],
     };
     const form = formFromEvent(input, TZ);
     expect(form).toMatchObject({ startDate: "2026-12-09", startTime: "09:30", endTime: "10:15" });

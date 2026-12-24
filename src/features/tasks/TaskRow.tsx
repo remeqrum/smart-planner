@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { CalendarClock, Flag, ListChecks, Trash2 } from "lucide-react";
+import { CalendarClock, Flag, ListChecks, Repeat, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../components/toast/ToastProvider";
 import { IconButton } from "../../components/ui/Button";
@@ -10,6 +10,7 @@ import { formatDateString, formatInstantTime, relativeDayKey } from "../../lib/f
 import { addDays } from "../../lib/time";
 import { useSettings } from "../../settings/SettingsProvider";
 import { isOverdue } from "./taskFilters";
+import { useCompleteTask } from "./useCompleteTask";
 
 export const PRIORITY_COLORS: Record<Priority, string> = {
   0: "var(--color-ink-muted)",
@@ -32,6 +33,7 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
   const { t } = useTranslation();
   const toast = useToast();
   const { settings } = useSettings();
+  const completeTask = useCompleteTask();
   const done = task.completedAt !== null;
   const overdue = isOverdue(task, today);
   const project = task.projectId ? projects.get(task.projectId) : undefined;
@@ -56,7 +58,7 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
         className="ui-checkbox mt-0.5"
         checked={done}
         aria-label={t("tasks.markDone", { title: task.title })}
-        onChange={(e) => tasksRepository.setCompleted(task.id, e.target.checked)}
+        onChange={(e) => completeTask(task.id, e.target.checked)}
       />
       <div className="min-w-0 flex-1">
         <button
@@ -73,6 +75,12 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
                 <CalendarClock size={14} strokeWidth={2.4} aria-hidden="true" />
                 {overdue && <span className="sr-only">{t("tasks.overdue")}: </span>}
                 {dueText}
+                {task.rrule && (
+                  <>
+                    <Repeat size={13} strokeWidth={2.4} aria-hidden="true" />
+                    <span className="sr-only">, {t("tasks.repeats")}</span>
+                  </>
+                )}
               </span>
             )}
             {project && !hideProject && (

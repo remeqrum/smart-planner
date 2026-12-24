@@ -2,15 +2,18 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Plus, Trash2, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ColorItemPicker } from "../../components/ColorItemPicker";
+import { RecurrenceFields } from "../../components/RecurrenceFields";
 import { useToast } from "../../components/toast/ToastProvider";
 import { Button, IconButton } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { Field, TextArea, TextInput } from "../../components/ui/fields";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { projectsRepository, tagsRepository } from "../../data/colorListRepository";
-import { tasksRepository, type ChecklistItem, type Priority } from "../../data/tasksRepository";
+import { tasksRepository, type ChecklistItem, type Priority, type Task } from "../../data/tasksRepository";
 import { useProjects, useTags } from "../../data/useQuery";
+import { buildRule, defaultRecurrence, moveRecurrence, occurrenceOnOrAfter } from "../../lib/recurrence";
 import { systemTimeZone } from "../../lib/time";
+import { useCompleteTask } from "./useCompleteTask";
 import { formFromDraft, formFromTask, taskInputFromForm, type TaskDraft, type TaskForm } from "./taskForm";
 
 interface TaskDialogProps {
@@ -41,6 +44,9 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
   const [items, setItems] = useState<DraftItem[]>([]);
   const savedItems = useRef<ChecklistItem[]>([]);
   const savedCompleted = useRef(false);
+  const completeTask = useCompleteTask();
+  const [original, setOriginal] = useState<Task | null>(null);
+  const [ruleTouched, setRuleTouched] = useState(false);
   const [newItem, setNewItem] = useState("");
   const [showError, setShowError] = useState(false);
   const ids = { title: useId(), description: useId(), due: useId(), error: useId(), newItem: useId() };
@@ -51,6 +57,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
       if (!task) return onClose();
       const loaded = formFromTask(task, timeZone);
       initial.current = loaded;
+      setOriginal(task);
       setForm(loaded);
       savedCompleted.current = loaded.completed;
       savedItems.current = checklist;
@@ -62,6 +69,14 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
 
   const update = (patch: Partial<TaskForm>) => setForm({ ...form, ...patch });
   const titleInvalid = form.title.trim() === "";
+  const newRule = form.dueDate ? buildRule(form.recurrence, form.dueDate) : null;
+  const neverHappens = newRule !== null && !occurrenceOnOrAfter(newRule, form.dueDate, form.dueDate);
+  const setDueDate = (dueDate: string) =>
+    update({
+      dueDate,
+      dueTime: dueDate ? form.dueTime : "",
+      recurrence: dueDate && form.dueDate ? moveRecurrence(form.recurrence, form.dueDate, dueDate) : dueDate && !ruleTouched && !original?.rrule ? defaultRecurrence(dueDate) : form.recurrence,
+    });
 
   const addItem = () => {
     if (newItem.trim() === "") return;
@@ -97,7 +112,8 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
       document.getElementById(ids.title)?.focus();
       return;
     }
-    const input = taskInputFromForm(form, timeZone);
+    if (neverHappens) return setShowError(true);
+    const input = taskInputFromForm(form, timeZone, original, ruleTouched);
     let id = taskId;
     if (id) {
       await tasksRepository.update(id, input);
@@ -108,7 +124,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
     // A typed but not yet added checklist item is kept too.
     const pending = newItem.trim() ? [{ key: "pending", title: newItem.trim(), done: false }] : [];
     await saveChecklist(id, [...items, ...pending]);
-    if (form.completed !== savedCompleted.current) await tasksRepository.setCompleted(id, form.completed);
+    if (form.completed !== savedCompleted.current) await completeTask(id, form.completed);
     onClose();
   };
 
@@ -170,7 +186,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("tasks.due")} htmlFor={ids.due}>
             <div className="flex gap-2">
-              <TextInput id={ids.due} type="date" value={form.dueDate} onChange={(e) => update({ dueDate: e.target.value, dueTime: e.target.value ? form.dueTime : "" })} />
+              <TextInput id={ids.due} type="date" value={form.dueDate} onChange={(e) => setDueDate(e.target.value)} />
               {form.dueDate && (
                 <TextInput type="time" className="w-32" aria-label={t("tasks.dueTime")} value={form.dueTime} onChange={(e) => update({ dueTime: e.target.value })} />
               )}
@@ -186,6 +202,19 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
             />
           </div>
         </div>
+
+        {form.dueDate && (
+          <RecurrenceFields
+            value={form.recurrence}
+            startDate={form.dueDate}
+            storedRule={!ruleTouched && form.dueDate === original?.dueDate ? original.rrule : undefined}
+            error={showError && neverHappens ? t("recurrence.neverHappens") : undefined}
+            onChange={(recurrence) => {
+              setRuleTouched(true);
+              update({ recurrence });
+            }}
+          />
+        )}
 
         <div className="grid grid-cols-1 gap-1.5">
           <span className="text-sm font-bold">{t("tasks.project")}</span>

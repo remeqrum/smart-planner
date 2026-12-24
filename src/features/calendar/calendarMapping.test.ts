@@ -14,11 +14,13 @@ const timed: EventInput = {
   start: "2026-12-09T08:00:00Z",
   end: "2026-12-09T09:00:00Z",
   timeZone: TZ,
+  rrule: null,
+  reminders: [],
 };
 
 describe("calendar mapping", () => {
   it("makes all-day ends exclusive for FullCalendar", () => {
-    const item = toCalendarItem({ ...timed, id: "1", allDay: true, start: "2026-12-24", end: "2026-12-26" }, categories);
+    const item = toCalendarItem({ ...timed, id: "1", occurrenceDate: null, allDay: true, start: "2026-12-24", end: "2026-12-26" }, categories);
     expect(item).toMatchObject({ start: "2026-12-24", end: "2026-12-27", allDay: true });
   });
 

@@ -13,7 +13,8 @@ import { Select, TextInput } from "../../components/ui/fields";
 import { projectsRepository, tagsRepository, type ColorItem, type ColorListRepository } from "../../data/colorListRepository";
 import { tasksRepository, type Priority, type Task } from "../../data/tasksRepository";
 import { useProjects, useQuery, useTags } from "../../data/useQuery";
-import { systemTimeZone, todayDate } from "../../lib/time";
+import { systemTimeZone } from "../../lib/time";
+import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
 import { TaskRow } from "./TaskRow";
 import {
@@ -55,7 +56,7 @@ export function TasksPage() {
   const [sorting, setSortingState] = useState(lastSorting);
   const [quickTitle, setQuickTitle] = useState("");
   const [editingList, setEditingList] = useState<EditingList>(null);
-  const today = todayDate();
+  const today = useToday();
 
   const setFilter = (patch: Partial<TaskFilter>) => {
     lastFilter = { ...filter, ...patch };
@@ -91,6 +92,7 @@ export function TasksPage() {
         priority: filter.priority ?? 0,
         dueDate: filter.due === "today" ? today : null,
         dueAt: null,
+        rrule: null,
         timeZone: systemTimeZone(),
       },
       tagId ? [tagId] : [],

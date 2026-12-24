@@ -3,13 +3,13 @@ import { CalendarDays, ListChecks, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEditors } from "../../app/editors";
 import { Dialog } from "../../components/ui/Dialog";
-import { eventsRepository, type CalendarEvent } from "../../data/eventsRepository";
+import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { formatDateString, formatInstantTime } from "../../lib/format";
 import { fromInstant } from "../../lib/time";
 import { useSettings } from "../../settings/SettingsProvider";
 
-type Result = { kind: "event"; item: CalendarEvent } | { kind: "task"; item: Task };
+type Result = { kind: "event"; item: EventOccurrence } | { kind: "task"; item: Task };
 
 const DEBOUNCE_MS = 120;
 
@@ -44,7 +44,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
 
   const open = (result: Result) => {
     onClose();
-    if (result.kind === "event") editors.openEvent(result.item.id);
+    if (result.kind === "event") editors.openEvent(result.item.id, result.item.occurrenceDate);
     else editors.openTask(result.item.id);
   };
 

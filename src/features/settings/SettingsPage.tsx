@@ -1,20 +1,26 @@
 import { useState, type ReactNode } from "react";
-import { CalendarClock, HardDrive, Languages } from "lucide-react";
+import { CalendarClock, HardDrive, Languages, Tag, Tags } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card } from "../../components/ui/Card";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
+import { eventCategoriesRepository } from "../../data/colorListRepository";
+import { dayLabelTypesRepository } from "../../data/dayLabelsRepository";
+import { useDayLabelTypes, useEventCategories } from "../../data/useQuery";
 import { formatDate, formatTime } from "../../lib/format";
 import { DATE_FORMATS, type AppSettings } from "../../settings/model";
 import { useSettings } from "../../settings/SettingsProvider";
 import { AppearanceCard } from "./AppearanceCard";
-import { EventCategoriesCard } from "./EventCategoriesCard";
+import { BackgroundCard } from "./BackgroundCard";
+import { ColorListCard } from "./ColorListCard";
 
 const COLOR = "var(--color-section-settings)";
 
 export function SettingsPage() {
   const { t } = useTranslation();
   const { settings, updateSetting } = useSettings();
+  const categories = useEventCategories();
+  const labelTypes = useDayLabelTypes();
   const [error, setError] = useState<string | null>(null);
 
   const save = <K extends keyof AppSettings>(key: K, value: AppSettings[K]) => {
@@ -83,7 +89,27 @@ export function SettingsPage() {
           </div>
         </Card>
 
-        <EventCategoriesCard />
+        <ColorListCard
+          title={t("settings.eventCategories")}
+          icon={Tags}
+          items={categories}
+          repository={eventCategoriesRepository}
+          emptyText={t("settings.eventCategoriesEmpty")}
+          createTitle={t("calendar.newCategory")}
+          deletedText={t("calendar.categoryDeleted")}
+        />
+
+        <ColorListCard
+          title={t("settings.dayLabels")}
+          icon={Tag}
+          items={labelTypes}
+          repository={dayLabelTypesRepository}
+          emptyText={t("settings.dayLabelsEmpty")}
+          createTitle={t("dayLabels.newType")}
+          deletedText={t("dayLabels.typeDeleted")}
+        />
+
+        <BackgroundCard save={save} onError={setError} />
 
         {error && (
           <p role="alert" className="rounded-control border-2 border-danger bg-surface px-4 py-3 font-bold text-danger">
