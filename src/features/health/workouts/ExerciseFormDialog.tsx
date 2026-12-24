@@ -28,6 +28,7 @@ export function ExerciseFormDialog({ exercise, onSaved, onClose }: ExerciseFormD
   const [used, setUsed] = useState(false);
   const ids = { name: useId(), description: useId(), error: useId() };
   const update = (patch: Partial<ExerciseInput>) => setForm({ ...form, ...patch });
+  const dirty = JSON.stringify(form) !== JSON.stringify(initial);
   const noName = form.name.trim() === "";
   const noMuscle = form.primary.length === 0;
 
@@ -41,8 +42,10 @@ export function ExerciseFormDialog({ exercise, onSaved, onClose }: ExerciseFormD
       if (noName) document.getElementById(ids.name)?.focus();
       return;
     }
-    if (exercise) await exercisesRepository.update(exercise, form);
-    else onSaved?.(await exercisesRepository.create(form));
+    // An untouched built-in exercise must stay as it is in the library, in both languages.
+    if (exercise) {
+      if (dirty) await exercisesRepository.update(exercise, form);
+    } else onSaved?.(await exercisesRepository.create(form));
     onClose();
   };
 
@@ -57,7 +60,7 @@ export function ExerciseFormDialog({ exercise, onSaved, onClose }: ExerciseFormD
       width="lg"
       onClose={onClose}
       onSubmit={save}
-      dirty={JSON.stringify(form) !== JSON.stringify(initial)}
+      dirty={dirty}
       footer={
         <>
           <span className="flex-1" />

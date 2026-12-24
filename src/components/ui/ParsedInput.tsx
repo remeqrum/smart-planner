@@ -18,20 +18,21 @@ interface ParsedInputProps<T> extends InputProps {
  * the field is left. A wrong text is marked and does not change the value.
  */
 function ParsedInput({ value, onChange, format, parse, onBlur, ...rest }: ParsedInputProps<number>) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const shown = value === null ? "" : format(value);
-  const parsed = draft === null ? value : parse(draft);
-  // The value was changed from outside, e.g. by a button: the draft is outdated.
-  const text = draft !== null && (parsed === undefined || parsed === value) ? draft : shown;
+  // `pending` waits for the value to follow what was typed. It may come back rounded, or not change at all.
+  const [draft, setDraft] = useState<{ text: string; seen: number | null; pending: boolean } | null>(null);
+  if (draft && draft.seen !== value) {
+    // Any other change comes from outside, e.g. from a button: the draft is outdated.
+    setDraft(draft.pending ? { ...draft, seen: value, pending: false } : null);
+  }
   return (
     <TextInput
       {...rest}
       type="text"
-      value={text}
-      aria-invalid={rest["aria-invalid"] ?? (draft !== null && parsed === undefined)}
+      value={draft ? draft.text : value === null ? "" : format(value)}
+      aria-invalid={rest["aria-invalid"] ?? (draft !== null && parse(draft.text) === undefined)}
       onChange={(e) => {
-        setDraft(e.target.value);
         const next = parse(e.target.value);
+        setDraft({ text: e.target.value, seen: value, pending: next !== undefined && next !== value });
         if (next !== undefined) onChange(next);
       }}
       onBlur={(e) => {

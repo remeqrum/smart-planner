@@ -55,7 +55,7 @@ export function TemplateDialog({ title, template, isNew = false, onSave, onDelet
       document.getElementById(ids.name)?.focus();
       return;
     }
-    if (dirty || isNew) await onSave(form);
+    if (dirty || isNew) await onSave({ ...form, exercises: form.exercises.map((e) => ({ ...e, sets: Math.max(1, e.sets) })) });
     onClose();
   };
 

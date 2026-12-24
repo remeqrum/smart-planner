@@ -11,7 +11,7 @@ const CM_IN_INCH = 2.54;
 /** Stored amount of one shown unit, and the decimals that are shown. */
 const FACTORS: Record<UnitSystem, Record<Quantity, { factor: number; digits: number }>> = {
   metric: { weight: { factor: 1, digits: 2 }, distance: { factor: 1000, digits: 2 }, length: { factor: 1, digits: 1 } },
-  imperial: { weight: { factor: KG_IN_LB, digits: 1 }, distance: { factor: M_IN_MILE, digits: 2 }, length: { factor: CM_IN_INCH, digits: 1 } },
+  imperial: { weight: { factor: KG_IN_LB, digits: 2 }, distance: { factor: M_IN_MILE, digits: 2 }, length: { factor: CM_IN_INCH, digits: 1 } },
 };
 
 const round = (value: number, digits: number) => Math.round(value * 10 ** digits + Number.EPSILON) / 10 ** digits;
