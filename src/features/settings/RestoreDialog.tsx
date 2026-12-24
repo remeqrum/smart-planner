@@ -21,7 +21,7 @@ export function RestoreDialog({ backup, onClose }: { backup: Backup; onClose: ()
   // Files of deleted tasks are not copied.
   const tasks = new Set(alive("tasks").map((row) => row.id));
   const attachments = alive("attachments").filter((row) => tasks.has(row.task_id));
-  const withoutFiles = attachments.some((row) => backup.files[String(row.id)] === undefined);
+  const withoutFiles = [...attachments, ...alive("progress_photos")].some((row) => backup.files[String(row.id)] === undefined);
 
   const restore = async () => {
     if (working) return;
@@ -59,7 +59,7 @@ export function RestoreDialog({ backup, onClose }: { backup: Backup; onClose: ()
       <div className="grid gap-4">
         <p>{t("data.madeAt", { date: formatDateString(fromInstant(backup.exportedAt).date, settings.dateFormat), time: formatInstantTime(backup.exportedAt, settings.timeFormat) })}</p>
         <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
-          {(["events", "tasks", "habits", "attachments"] as const).map((table) => (
+          {(["events", "tasks", "habits", "workout_sessions", "attachments", "progress_photos"] as const).map((table) => (
             <div key={table} className="contents">
               <dt className="text-ink-muted">{t(`data.counts.${table}`)}</dt>
               <dd className="text-right font-bold tabular-nums">{(table === "attachments" ? attachments : alive(table)).length}</dd>

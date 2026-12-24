@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { ChartColumn, ChevronLeft, ChevronRight, Clock, FolderKanban, Repeat, Tags } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ChartColumn, ChevronLeft, ChevronRight, Clock, Dumbbell, FolderKanban, Repeat, Tags } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button, IconButton } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
@@ -10,7 +10,7 @@ import type { ColorItem } from "../../data/colorListRepository";
 import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
-import { useEventCategories, useHabits, useProjects, useQuery, useTags } from "../../data/useQuery";
+import { useEventCategories, useExercises, useHabits, usePlannedWorkouts, useProjects, useQuery, useSessions, useTags } from "../../data/useQuery";
 import { formatDateString } from "../../lib/format";
 import { habitRate, habitStats } from "../../lib/habitStats";
 import { comparedSpan, periodAt, taskStats, timeStats, type DateSpan, type Period, type PeriodKind, type Share } from "../../lib/plannerStats";
@@ -18,16 +18,21 @@ import { weekdayOf } from "../../lib/recurrence";
 import { weekdayName } from "../../lib/recurrenceText";
 import { dateToJs, dayBounds, systemTimeZone } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
+import { adherence, sessionVolume } from "../../lib/workoutStats";
 import { useSettings } from "../../settings/SettingsProvider";
+import { useHealthText } from "../health/useHealthText";
 import { isOverdue } from "../tasks/taskFilters";
 import { ColumnChart, type ChartRow } from "./ColumnChart";
 import { RankBars } from "./RankBars";
+import { StatTile } from "./StatTile";
 
 const KINDS: readonly PeriodKind[] = ["week", "month", "quarter", "year"];
 const GROUPS = ["category", "project", "tag"] as const;
 const COLOR = "var(--color-section-stats)";
 /** Bars of things without a color of their own ("no project"). */
 const NEUTRAL = "var(--color-ink-muted)";
+/** Workouts have no category; in the statistics they are one of their own. */
+const WORKOUTS = "workouts";
 const NOTHING_DONE: ReadonlySet<string> = new Set();
 
 const NO_TASKS: Task[] = [];
@@ -57,6 +62,10 @@ export function StatsPage() {
   const tags = useTags();
   const categories = useEventCategories();
   const { habits, logs } = useHabits();
+  const workouts = usePlannedWorkouts();
+  const sessions = useSessions();
+  const { byId: exercises } = useExercises();
+  const healthText = useHealthText();
   const tasks = useQuery(() => tasksRepository.list(), NO_TASKS, ["tasks", "projects", "tags"]);
 
   const period = useMemo(() => periodAt(kind, today, offset, weekStart), [kind, today, offset, weekStart]);
@@ -68,8 +77,12 @@ export function StatsPage() {
   const done = useMemo(() => taskStats(tasks, period, period.buckets, timeZone), [tasks, period, timeZone]);
   const doneBefore = useMemo(() => taskStats(tasks, compared, [], timeZone), [tasks, compared.start, compared.end, timeZone]);
   const tagsOfTask = useMemo(() => new Map(tasks.map((task) => [task.id, task.tagIds])), [tasks]);
-  const time = useMemo(() => timeStats(planned.events, planned.blocks, tagsOfTask, period, period.buckets, timeZone), [planned, tagsOfTask, period, timeZone]);
-  const timeBefore = useMemo(() => timeStats(planned.events, planned.blocks, tagsOfTask, previous, [], timeZone), [planned, tagsOfTask, previous, timeZone]);
+  const events = useMemo(() => {
+    const ids = new Set(workouts.map((w) => w.eventId));
+    return planned.events.map((e) => (ids.has(e.id) ? { ...e, categoryId: WORKOUTS } : e));
+  }, [planned, workouts]);
+  const time = useMemo(() => timeStats(events, planned.blocks, tagsOfTask, period, period.buckets, timeZone), [events, planned, tagsOfTask, period, timeZone]);
+  const timeBefore = useMemo(() => timeStats(events, planned.blocks, tagsOfTask, previous, [], timeZone), [events, planned, tagsOfTask, previous, timeZone]);
   const habitRows = useMemo(
     () =>
       habits.map((habit) => {
@@ -78,6 +91,15 @@ export function StatsPage() {
       }),
     [habits, logs, today, weekStart, period],
   );
+  const training = useMemo(() => {
+    const done = sessions.filter((s) => s.date >= period.start && s.date <= period.end);
+    return {
+      count: done.length,
+      minutes: done.reduce((n, s) => n + (s.minutes ?? 0), 0),
+      volume: done.reduce((n, s) => n + sessionVolume(s, exercises), 0),
+      plan: adherence(workouts, period, today),
+    };
+  }, [sessions, workouts, exercises, period, today]);
   const rates = habitRows.map((r) => r.rate).filter((r): r is number => r !== null);
   const overdue = tasks.filter((task) => isOverdue(task, today)).length;
 
@@ -111,7 +133,7 @@ export function StatsPage() {
     return rest > 0 ? [...known, { id: "none", name: none, color: NEUTRAL, value: rest, text: format(rest) }] : known;
   };
   const timeBars = {
-    category: bars(time.byCategory, categories, t("calendar.noCategory"), duration),
+    category: bars(time.byCategory, [...categories, { id: WORKOUTS, name: t("health.workouts"), color: "var(--color-section-health)" }], t("calendar.noCategory"), duration),
     project: bars(time.byProject, projects, t("stats.noProject"), duration),
     tag: bars(time.byTag, tags, t("stats.noTag"), duration),
   }[group];
@@ -146,11 +168,11 @@ export function StatsPage() {
 
       <div className="grid grid-cols-1 gap-5">
         <dl className="grid grid-cols-2 gap-4 xl:grid-cols-5">
-          <Tile label={t("stats.completed")} value={number.format(done.completed)} hint={versus(done.completed - doneBefore.completed, signed.format(done.completed - doneBefore.completed), offset === 0)} />
-          <Tile label={t("stats.onTime")} value={done.completed === 0 ? "-" : percent((done.completed - done.late) / done.completed)} hint={t("stats.onTimeHint")} />
-          <Tile label={t("stats.overdue")} value={number.format(overdue)} hint={t("stats.overdueHint")} />
-          <Tile label={t("stats.planned")} value={duration(time.total)} hint={versus(time.total - timeBefore.total, `${time.total > timeBefore.total ? "+" : "-"}${duration(Math.abs(time.total - timeBefore.total))}`, false)} />
-          <Tile label={t("stats.habits")} value={rates.length === 0 ? "-" : percent(rates.reduce((a, b) => a + b, 0) / rates.length)} hint={t("stats.habitsHint")} />
+          <StatTile label={t("stats.completed")} value={number.format(done.completed)} hint={versus(done.completed - doneBefore.completed, signed.format(done.completed - doneBefore.completed), offset === 0)} />
+          <StatTile label={t("stats.onTime")} value={done.completed === 0 ? "-" : percent((done.completed - done.late) / done.completed)} hint={t("stats.onTimeHint")} />
+          <StatTile label={t("stats.overdue")} value={number.format(overdue)} hint={t("stats.overdueHint")} />
+          <StatTile label={t("stats.planned")} value={duration(time.total)} hint={versus(time.total - timeBefore.total, `${time.total > timeBefore.total ? "+" : "-"}${duration(Math.abs(time.total - timeBefore.total))}`, false)} />
+          <StatTile label={t("stats.habits")} value={rates.length === 0 ? "-" : percent(rates.reduce((a, b) => a + b, 0) / rates.length)} hint={t("stats.habitsHint")} />
         </dl>
 
         <Card title={t("stats.tasksTitle")} icon={ChartColumn} color={COLOR}>
@@ -203,6 +225,19 @@ export function StatsPage() {
           </Card>
         </div>
 
+        <Card title={t("health.workouts")} icon={Dumbbell} color={COLOR}>
+          {training.count === 0 && training.plan === null ? (
+            <EmptyState text={t("stats.workoutsEmpty")} />
+          ) : (
+            <dl className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+              <StatTile label={t("workouts.workoutsDone")} value={number.format(training.count)} />
+              <StatTile label={t("workouts.adherence")} value={training.plan === null ? "-" : percent(training.plan)} hint={t("workouts.adherenceHint")} />
+              <StatTile label={t("workouts.volume")} value={healthText.metric(training.volume, "volume")} hint={t("workouts.volumeHint")} />
+              <StatTile label={t("workouts.totalTime")} value={duration(training.minutes)} hint={t("workouts.totalTimeHint")} />
+            </dl>
+          )}
+        </Card>
+
         <Card title={t("stats.habitsTitle")} icon={Repeat} color={COLOR}>
           {habitRows.length === 0 ? (
             <EmptyState text={t("stats.habitsEmpty")} />
@@ -226,16 +261,6 @@ export function StatsPage() {
         </Card>
       </div>
     </>
-  );
-}
-
-function Tile({ label, value, hint }: { label: string; value: string; hint: ReactNode }) {
-  return (
-    <div className="ui-card flex flex-col px-4 py-3">
-      <dt className="text-sm font-bold text-ink-muted">{label}</dt>
-      <dd className="text-2xl font-extrabold">{value}</dd>
-      <dd className="text-xs text-ink-muted">{hint}</dd>
-    </div>
   );
 }
 

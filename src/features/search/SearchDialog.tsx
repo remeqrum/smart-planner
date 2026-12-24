@@ -1,23 +1,29 @@
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
-import { CalendarDays, ListChecks, Search } from "lucide-react";
+import { CalendarDays, Dumbbell, ListChecks, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEditors } from "../../app/editors";
 import { Dialog } from "../../components/ui/Dialog";
 import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
+import type { Exercise } from "../../data/exercisesRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
+import { useExercises } from "../../data/useQuery";
 import { formatDateString, formatInstantTime } from "../../lib/format";
+import { matchesQuery } from "../../lib/search";
 import { fromInstant } from "../../lib/time";
 import { useSettings } from "../../settings/SettingsProvider";
 
-type Result = { kind: "event"; item: EventOccurrence } | { kind: "task"; item: Task };
+type Result = { kind: "event"; item: EventOccurrence } | { kind: "task"; item: Task } | { kind: "exercise"; item: Exercise };
+
+const ICONS = { event: CalendarDays, task: ListChecks, exercise: Dumbbell };
 
 const DEBOUNCE_MS = 120;
 
-/** Search across events and tasks (Ctrl+K). Arrow keys move through results, Enter opens one. */
+/** Search across events, tasks and exercises (Ctrl+K). Arrow keys move through results, Enter opens one. */
 export function SearchDialog({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const editors = useEditors();
+  const { list: exercises } = useExercises();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Result[]>([]);
   const [active, setActive] = useState(0);
@@ -33,19 +39,25 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
     const timer = window.setTimeout(async () => {
       const [events, tasks] = await Promise.all([eventsRepository.search(query, 8), tasksRepository.search(query, 8)]);
       if (!alive) return;
-      setResults([...events.map((item) => ({ kind: "event" as const, item })), ...tasks.map((item) => ({ kind: "task" as const, item }))]);
+      const found = exercises.filter((e) => !e.hidden && !e.deleted && matchesQuery(query, e.name, e.aliases)).slice(0, 8);
+      setResults([
+        ...events.map((item) => ({ kind: "event" as const, item })),
+        ...tasks.map((item) => ({ kind: "task" as const, item })),
+        ...found.map((item) => ({ kind: "exercise" as const, item })),
+      ]);
       setActive(0);
     }, DEBOUNCE_MS);
     return () => {
       alive = false;
       window.clearTimeout(timer);
     };
-  }, [query]);
+  }, [query, exercises]);
 
   const open = (result: Result) => {
     onClose();
     if (result.kind === "event") editors.openEvent(result.item.id, result.item.occurrenceDate);
-    else editors.openTask(result.item.id);
+    else if (result.kind === "task") editors.openTask(result.item.id);
+    else editors.openExercise(result.item.id);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -63,6 +75,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
       if (e.allDay) return formatDateString(e.start, settings.dateFormat);
       return `${formatDateString(fromInstant(e.start).date, settings.dateFormat)}, ${formatInstantTime(e.start, settings.timeFormat)}`;
     }
+    if (r.kind === "exercise") return r.item.primary.map((m) => t(`workouts.muscles.${m}`)).join(", ");
     const task = r.item;
     const parts = [task.completedAt ? t("tasks.statuses.completed") : ""];
     if (task.dueDate) parts.push(formatDateString(task.dueDate, settings.dateFormat));
@@ -96,7 +109,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         </div>
         <ul id={listId} role="listbox" aria-label={t("search.results")} className="grid max-h-[50vh] gap-0.5 overflow-y-auto">
           {results.map((r, i) => {
-            const Icon = r.kind === "event" ? CalendarDays : ListChecks;
+            const Icon = ICONS[r.kind];
             const meta = describe(r);
             return (
               <li
@@ -110,9 +123,9 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
               >
                 <Icon size={18} strokeWidth={2.4} aria-hidden="true" className="shrink-0 text-ink-muted" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold">{r.item.title}</span>
+                  <span className="block truncate font-bold">{r.kind === "exercise" ? r.item.name : r.item.title}</span>
                   <span className="block text-xs text-ink-muted tabular-nums">
-                    {t(r.kind === "event" ? "search.event" : "search.task")}
+                    {t(`search.${r.kind}`)}
                     {meta && ` · ${meta}`}
                   </span>
                 </span>

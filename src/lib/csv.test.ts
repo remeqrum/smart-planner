@@ -9,6 +9,11 @@ it("does not let text run as a formula", () => {
   expect(toCsv([["=1+1", "-5 кг", "+cmd|' /C calc'!A0", -5]], ";")).toBe("\uFEFF'=1+1;-5 кг;'+cmd|' /C calc'!A0;-5\r\n");
 });
 
+it("writes decimals the way the spreadsheet reads them", () => {
+  expect(toCsv([[2.5, "2.5"]], ";")).toBe("\uFEFF2,5;2.5\r\n");
+  expect(toCsv([[2.5]], ",")).toBe("\uFEFF2.5\r\n");
+});
+
 it("follows the locale", () => {
   expect(csvSeparator("ru")).toBe(";");
   expect(csvSeparator("en-US")).toBe(",");

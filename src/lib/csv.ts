@@ -6,7 +6,8 @@ export function csvSeparator(locale?: string): "," | ";" {
 }
 
 function cell(value: string | number, separator: string): string {
-  let text = String(value);
+  // Where the separator is a semicolon, decimals have a comma: Excel reads 2.5 as a date there.
+  let text = typeof value === "number" && separator === ";" ? String(value).replace(".", ",") : String(value);
   // Excel runs cells that look like formulas. Text pasted into a task must not do that.
   if (typeof value === "string" && /^([=@\t\r]|[+-]\S*[(!|])/.test(text)) text = `'${text}`;
   return text.includes(separator) || /["\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;

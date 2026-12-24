@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
-import { CalendarDays, HardDrive, ListChecks, RotateCcw, Save } from "lucide-react";
+import { CalendarDays, Dumbbell, HardDrive, ListChecks, RotateCcw, Ruler, Save } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../components/toast/ToastProvider";
 import { Button } from "../../components/ui/Button";
@@ -9,14 +9,14 @@ import { useQuery } from "../../data/useQuery";
 import { formatFileSize } from "../../lib/format";
 import { useSettings } from "../../settings/SettingsProvider";
 import { useStatusName } from "../tasks/useStatusName";
-import { exportEvents, exportTasks, saveBackup } from "./exportFiles";
+import { exportEvents, exportMeasurements, exportTasks, exportWorkouts, saveBackup } from "./exportFiles";
 import { RestoreDialog } from "./RestoreDialog";
 
 /** A bigger copy would not fit into one string of text. */
 const MAX_FILES_BYTES = 300 * 1024 * 1024;
 const NO_FILES: AttachedFile[] = [];
 
-type Action = "backup" | "restore" | "events" | "tasks";
+type Action = "backup" | "restore" | "events" | "tasks" | "workouts" | "measurements";
 
 /** Export, backup and restore. */
 export function DataCard() {
@@ -24,7 +24,7 @@ export function DataCard() {
   const { settings } = useSettings();
   const toast = useToast();
   const statusName = useStatusName();
-  const files = useQuery(listAttachedFiles, NO_FILES, ["tasks"]);
+  const files = useQuery(listAttachedFiles, NO_FILES, ["tasks", "body"]);
   const filesSize = files.reduce((sum, f) => sum + f.size, 0);
   const tooBig = filesSize > MAX_FILES_BYTES;
   const [filesWanted, setFilesWanted] = useState(true);
@@ -108,6 +108,12 @@ export function DataCard() {
             </Button>
             <Button size="sm" icon={ListChecks} disabled={busy !== null} onClick={() => run("tasks", save(() => exportTasks(t, settings, statusName)))}>
               {t("data.exportTasks")}
+            </Button>
+            <Button size="sm" icon={Dumbbell} disabled={busy !== null} onClick={() => run("workouts", save(() => exportWorkouts(t, settings)))}>
+              {t("data.exportWorkouts")}
+            </Button>
+            <Button size="sm" icon={Ruler} disabled={busy !== null} onClick={() => run("measurements", save(() => exportMeasurements(t, settings)))}>
+              {t("data.exportMeasurements")}
             </Button>
           </div>
         </Part>
