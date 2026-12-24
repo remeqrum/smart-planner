@@ -4,6 +4,7 @@
  * Data lives until the dev server stops. Not used by the desktop app or the build.
  */
 import type { Plugin } from "vite";
+import type { DbStatement } from "../src/data/db.ts";
 import { createSqliteClient, type SqliteClient } from "./sqliteClient.ts";
 
 export const DEV_DB_PATH = "/__dev-db";
@@ -20,13 +21,16 @@ export function devDbPlugin(): Plugin {
           res.end();
           return;
         }
-        let body = "";
-        req.on("data", (chunk: Buffer) => (body += chunk.toString("utf8")));
+        const chunks: Buffer[] = [];
+        req.on("data", (chunk: Buffer) => chunks.push(chunk));
         req.on("end", async () => {
           try {
-            const { kind, sql, params } = JSON.parse(body) as { kind: "select" | "execute"; sql: string; params?: unknown[] };
+            const body = Buffer.concat(chunks).toString("utf8");
+            const { kind, sql, params, statements } = JSON.parse(body) as { kind: string; sql: string; params?: unknown[]; statements: DbStatement[] };
             client ??= createSqliteClient();
-            const result = kind === "select" ? await client.select(sql, params) : await client.execute(sql, params);
+            let result: unknown = null;
+            if (kind === "transaction") await client.transaction(statements);
+            else result = kind === "select" ? await client.select(sql, params) : await client.execute(sql, params);
             res.setHeader("Content-Type", "application/json");
             res.end(JSON.stringify(result));
           } catch (err) {

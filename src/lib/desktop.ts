@@ -48,6 +48,23 @@ export async function saveAttachment(id: string, file: File): Promise<string> {
   });
 }
 
+/** Content of a stored file, null when it is not there. */
+export async function readAttachment(id: string, name: string): Promise<Blob | null> {
+  if (!isDesktop) return browserFiles.get(id) ?? null;
+  const content = await invoke<ArrayBuffer | null>("read_attachment", { id, name });
+  return content instanceof ArrayBuffer ? new Blob([content]) : null;
+}
+
+/** Lets the user choose where to save a file. Returns false when they cancel. */
+export async function exportFile(name: string, content: Blob): Promise<boolean> {
+  if (isDesktop) return invoke<boolean>("export_file", new Uint8Array(await content.arrayBuffer()), { headers: { "x-name": encodeURIComponent(name) } });
+  const url = URL.createObjectURL(content);
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  return true;
+}
+
 /** Opens a stored file in its default app. Throws when the file is not there. */
 export async function openAttachment(id: string, name: string): Promise<void> {
   if (isDesktop) return invoke("open_attachment", { id, name });

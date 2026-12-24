@@ -85,7 +85,7 @@ export function Dialog({ title, onClose, onSubmit, dirty = false, footer, width 
         </p>
       )}
       {(footer || confirming) && (
-        <div className="flex flex-wrap items-center gap-2 border-t border-line-soft px-6 py-4">{confirming ? discardPrompt : footer}</div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-line-soft px-6 py-4">{confirming ? discardPrompt : open && footer}</div>
       )}
     </>
   );

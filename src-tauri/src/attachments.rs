@@ -8,7 +8,7 @@ use std::{
 use percent_encoding::percent_decode_str;
 use tauri::{
     AppHandle, Manager,
-    ipc::{InvokeBody, Request},
+    ipc::{InvokeBody, Request, Response},
 };
 use tauri_plugin_opener::OpenerExt;
 
@@ -37,12 +37,27 @@ pub async fn save_attachment(app: AppHandle, request: Request<'_>) -> Result<Str
     let dir = attachment_dir(&app, header("x-id")?)?;
     let name = safe_name(&percent_decode_str(header("x-name")?).decode_utf8_lossy());
 
+    // Restoring a backup can write a file that is already there: a failure must not remove it.
+    let is_new = !dir.exists();
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     if let Err(err) = fs::write(dir.join(&name), bytes) {
-        let _ = fs::remove_dir_all(&dir);
+        if is_new {
+            let _ = fs::remove_dir_all(&dir);
+        }
         return Err(err.to_string());
     }
     Ok(name)
+}
+
+/// Content of a stored file, or null when it is missing.
+#[tauri::command]
+pub async fn read_attachment(app: AppHandle, id: String, name: String) -> Result<Response, String> {
+    let path = attachment_dir(&app, &id)?.join(safe_name(&name));
+    if !path.is_file() {
+        return Ok(Response::new("null".to_string()));
+    }
+    let bytes = fs::read(path).map_err(|e| e.to_string())?;
+    Ok(Response::new(bytes))
 }
 
 /// Opens a stored file in its default app, or shows it in the folder.

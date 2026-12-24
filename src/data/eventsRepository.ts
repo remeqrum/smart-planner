@@ -316,6 +316,11 @@ export const eventsRepository = {
     notifyChange("events");
   },
 
+  /** All events with their exceptions, by start. */
+  async listAll(): Promise<EventSeries[]> {
+    return (await loadSeries()).sort((a, b) => (a.event.start < b.event.start ? -1 : a.event.start > b.event.start ? 1 : 0));
+  },
+
   /** Events that may need a reminder, with their exceptions. */
   async listForReminders(): Promise<EventSeries[]> {
     return (await loadSeries()).filter((s) => s.event.reminders.length > 0 || s.exceptions.some((x) => x.changed && x.changed.reminders.length > 0));

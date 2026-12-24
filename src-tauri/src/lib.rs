@@ -1,5 +1,7 @@
 mod attachments;
 mod background;
+mod export;
+mod transaction;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
@@ -45,6 +47,7 @@ pub fn run() {
             background::show_main_window(app);
         }))
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(
             tauri_plugin_autostart::Builder::new()
@@ -58,8 +61,11 @@ pub fn run() {
         )
         .invoke_handler(tauri::generate_handler![
             attachments::open_attachment,
+            attachments::read_attachment,
             attachments::save_attachment,
             background::configure_background,
+            export::export_file,
+            transaction::db_transaction,
         ])
         .on_window_event(background::on_window_event)
         .setup(|app| {

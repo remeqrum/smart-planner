@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import type { DbClient } from "../src/data/db";
+import type { DbClient, DbStatement } from "../src/data/db";
 
 const MIGRATIONS_DIR = resolve(process.cwd(), "src-tauri/migrations");
 
@@ -49,6 +49,16 @@ export function createSqliteClient(): SqliteClient {
     async execute(sql: string, params: unknown[] = []) {
       const result = db.prepare(toSqlite(sql)).run(...params.map(toValue));
       return { rowsAffected: Number(result.changes) };
+    },
+    async transaction(statements: DbStatement[]) {
+      db.exec("BEGIN");
+      try {
+        for (const { sql, params = [] } of statements) db.prepare(toSqlite(sql)).run(...params.map(toValue));
+        db.exec("COMMIT");
+      } catch (err) {
+        db.exec("ROLLBACK");
+        throw err;
+      }
     },
     close: () => db.close(),
   };

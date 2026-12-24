@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { CalendarClock, HardDrive, Languages, Tag, Tags } from "lucide-react";
+import { CalendarClock, Languages, Tag, Tags } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card } from "../../components/ui/Card";
 import { PageHeader } from "../../components/ui/PageHeader";
@@ -13,6 +13,7 @@ import { useSettings } from "../../settings/SettingsProvider";
 import { AppearanceCard } from "./AppearanceCard";
 import { BackgroundCard } from "./BackgroundCard";
 import { ColorListCard } from "./ColorListCard";
+import { DataCard } from "./DataCard";
 
 const COLOR = "var(--color-section-settings)";
 
@@ -111,16 +112,13 @@ export function SettingsPage() {
 
         <BackgroundCard save={save} onError={setError} />
 
+        <DataCard />
+
         {error && (
           <p role="alert" className="rounded-control border-2 border-danger bg-surface px-4 py-3 font-bold text-danger">
             {t("settings.saveError")}: {error}
           </p>
         )}
-
-        <p className="flex items-center gap-2 text-sm text-ink-muted">
-          <HardDrive size={16} aria-hidden="true" />
-          {t("settings.storage")}
-        </p>
       </div>
     </>
   );
