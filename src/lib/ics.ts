@@ -114,6 +114,9 @@ function zoneLines(timeZone: string, from: string, today: string): string[] {
   const changes: Temporal.ZonedDateTime[] = [];
   for (let next = start.getTimeZoneTransition("next"); next && Temporal.ZonedDateTime.compare(next, end) < 0; next = next.getTimeZoneTransition("next")) changes.push(next);
 
+  // Some zones have given up changing their clocks.
+  const goesOn = changes.length >= 2 && end.getTimeZoneTransition("next") !== null;
+
   const lines = ["BEGIN:VTIMEZONE", `TZID:${timeZone}`];
   if (changes.length === 0) {
     lines.push("BEGIN:STANDARD", "DTSTART:19700101T000000", `TZOFFSETFROM:${offset(start)}`, `TZOFFSETTO:${offset(start)}`, "END:STANDARD");
@@ -127,7 +130,7 @@ function zoneLines(timeZone: string, from: string, today: string): string[] {
     const day = `${lastWeek ? -1 : Math.ceil(wall.day / 7)}${DAYS[wall.dayOfWeek - 1]}`;
     const kind = summer ? "DAYLIGHT" : "STANDARD";
     lines.push(`BEGIN:${kind}`, `DTSTART:${local(wall.toPlainDate().toString(), wall.toPlainTime().toString({ smallestUnit: "minute" }))}`);
-    if (i >= changes.length - 2 && changes.length >= 2) lines.push(`RRULE:FREQ=YEARLY;BYMONTH=${wall.month};BYDAY=${day}`);
+    if (goesOn && i >= changes.length - 2) lines.push(`RRULE:FREQ=YEARLY;BYMONTH=${wall.month};BYDAY=${day}`);
     lines.push(`TZOFFSETFROM:${offset(before)}`, `TZOFFSETTO:${offset(change)}`, `END:${kind}`);
   });
   return [...lines, "END:VTIMEZONE"];

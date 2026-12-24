@@ -68,6 +68,12 @@ describe("iCalendar export", () => {
     expect(write({ rrule: "FREQ=DAILY", timeZone: "Asia/Tashkent" })).toContain("TZOFFSETFROM:+0500\r\nTZOFFSETTO:+0500");
   });
 
+  it("does not repeat clock changes that a zone has given up", () => {
+    const ics = write({ rrule: "FREQ=WEEKLY", timeZone: "America/Mexico_City", start: "2023-07-06T15:00:00Z", end: "2023-07-06T16:00:00Z" });
+    expect(ics).toContain("BEGIN:STANDARD\r\nDTSTART:20221030T020000\r\nTZOFFSETFROM:-0500");
+    expect(ics).not.toContain("FREQ=YEARLY");
+  });
+
   it("folds long lines at 75 bytes", () => {
     const ics = write({ title: "Очень длинное название ".repeat(10).trim() });
     for (const line of ics.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);

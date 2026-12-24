@@ -42,6 +42,8 @@ const DAY = 24 * 60;
 const DEFAULT_MINUTES = 60;
 /** Replaces recognized text, so nothing matches it twice. Not a letter, a digit or a space. */
 const TAKEN = "\u0000";
+/** Stands for a digit that is not a part of a date or a time. */
+const HIDDEN = "\u0001";
 const START = "(?<![\\p{L}\\p{N}])";
 const END = "(?![\\p{L}\\p{N}])";
 
@@ -133,9 +135,15 @@ class Phrase {
     this.text = this.text.slice(0, start) + TAKEN.repeat(length) + this.text.slice(start + length);
   }
 
+  /** Hides the numbers in the source from everything that looks for dates and times. */
+  hideNumbers(source: string): void {
+    this.text = this.text.replace(new RegExp(`${START}(?:${source})${END}`, "gu"), (found) => found.replace(/\d/g, HIDDEN));
+  }
+
   title(): string {
     let title = "";
-    [...this.text].forEach((char, i) => (title += char === TAKEN ? " " : this.original[i]));
+    // By index, not by character: an emoji takes two places in both strings.
+    for (let i = 0; i < this.text.length; i++) title += this.text[i] === TAKEN ? " " : this.original[i];
     title = title
       .replace(/\s+([,.;:!?])/g, "$1")
       .replace(/([,;:])(?:\s*[,;:])+/g, "$1")
@@ -204,7 +212,8 @@ class LanguageParser {
       "\\d{4}-\\d{2}-\\d{2}",
       `\\d{1,2}${l.dayEnding}\\s*${this.month}${END}${year}`,
       ...(l.monthBeforeDay ? [`${this.month}\\s+\\d{1,2}(?:st|nd|rd|th)?${END}(?!:)${year}`] : []),
-      "\\d{1,2}[./]\\s?\\d{1,2}(?:[./]\\s?(?:\\d{4}|\\d{2}))?(?!\\d)\\.?",
+      // "24/7" means always, not the 24th of July.
+      "(?!24/7(?![\\d/]))\\d{1,2}[./]\\s?\\d{1,2}(?:[./]\\s?(?:\\d{4}|\\d{2}))?(?!\\d)\\.?",
       ...l.relativeDays.map(([s]) => s),
       `(?:(?:${l.next}|${l.this})\\s+)?${this.weekday}`,
       ...(l.shortWeekdays ? [`(?<=${START}(?:${l.on}|${l.deadline}|${l.from}|${l.to}|${l.next}|${l.this})\\s+)${group(l.shortWeekdays)}`, `(?:${l.next}|${l.this})\\s+${group(l.shortWeekdays)}`] : []),
@@ -215,6 +224,7 @@ class LanguageParser {
   }
 
   parse(): Omit<ParsedPhrase, keyof Marks | "title"> | null {
+    this.p.hideNumbers(this.l.counted);
     this.readRule();
     this.readDateRange();
     if (this.rule) this.readRuleEnd();
@@ -469,6 +479,7 @@ class LanguageParser {
     const half = regex(`^(?:${l.half.pattern})(${group(l.half.hours)})`).exec(text);
     const am = regex(`(?:${l.am})$`).test(text);
     const pm = regex(`(?:${l.pm})$`).test(text);
+    const night = regex(`(?:${l.night})$`).test(text);
     let hour: number;
     let minute: number;
     if (half) {
@@ -482,7 +493,8 @@ class LanguageParser {
       minute = Number(digits?.[2] ?? 0);
     }
     if (hour > 24 || minute > 59 || (hour === 24 && minute > 0)) return null;
-    if (pm && hour < 12) hour += 12;
+    if (night && hour >= 6 && hour < 12) hour += 12;
+    else if (pm && hour < 12) hour += 12;
     else if (am && hour === 12) hour = 0;
     // "at 3" is in the afternoon; "03:00" and "at 7" are taken as written.
     else if (!am && !pm && afternoon && hour >= 1 && hour <= 5 && !text.startsWith("0")) hour += 12;
@@ -594,6 +606,11 @@ class LanguageParser {
     const passed = this.time !== null && this.time <= minutesOf(ctx.now);
     const from = this.date ?? (passed ? addDays(ctx.today, 1) : ctx.today);
     const date = (rule && this.firstOf(rule, from)) || from;
+    // "every day for 2 weeks" says how long to repeat, not how long each one is.
+    if (rule && minutes !== null && minutes < 0) {
+      if (!this.until && !this.count) this.until = addDays(date, -minutes - 1);
+      minutes = null;
+    }
     const recurrence = rule ? this.recurrenceOf(rule, date) : null;
 
     let { endDate, endTime } = this;
@@ -645,8 +662,8 @@ class LanguageParser {
 }
 
 const SLOVAK_LETTERS = /[áäčďéíĺľňóôŕšťúýž]/i;
-/** Short Slovak words that English does not have ("do" and "a" it does). */
-const SLOVAK_WORDS = /(?<!\p{L})(?:o|v|vo|s|so|na|sa|si|pre|od|je|k|ku|pri|cez|za|zo|z)(?!\p{L})/u;
+/** Short Slovak words that English does not have ("do", "so" and "a" it does). */
+const SLOVAK_WORDS = /(?<![\p{L}'’])(?:o|v|vo|s|na|sa|si|pre|od|je|k|ku|pri|cez|za|zo|z)(?!\p{L})/u;
 
 export function parsePhrase(input: string, ctx: PhraseContext): ParsedPhrase {
   const text = input.normalize("NFC").replace(/\s/g, " ");

@@ -47,6 +47,10 @@ export interface LanguageWords {
   clockUnit: string;
   am: string;
   pm: string;
+  /** Also listed in `am`: 11 at night is in the evening, 2 at night is not. */
+  night: string;
+  /** Words that make a number a count, not a time: "table for 5 people". With the words before the number. */
+  counted: string;
   /** Hours written as words, 1 to 12, and what may follow them. */
   hourWords: string[];
   hourWordNeedsUnit: boolean;
@@ -128,6 +132,8 @@ export const RU: LanguageWords = {
   clockUnit: "час(?:ов|а|у|ам)?|ч\\.?",
   am: "утра|ночи",
   pm: "дня|вечера",
+  night: "ночи",
+  counted: "(?:на|до)\\s+\\d+\\s+(?:(?!часов)\\p{L}{2,}ов|\\p{L}*(?:людей|гостей|детей|рублей)|(?:человек|персон|мест|страниц|штук|порци|глав|тысяч)\\p{L}*|шт|лет|евро)",
   hourWords: ["час", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять", "одиннадцать", "двенадцать"],
   hourWordNeedsUnit: true,
   half: {
@@ -196,8 +202,10 @@ export const EN: LanguageWords = {
   to: "to|until|till|through",
   at: "at|@",
   clockUnit: "o'?clock|h",
-  am: "a\\.?m\\.?|in\\s+the\\s+morning",
-  pm: "p\\.?m\\.?|in\\s+the\\s+(?:afternoon|evening)|at\\s+night",
+  am: "a\\.?m\\.?|in\\s+the\\s+morning|at\\s+night",
+  pm: "p\\.?m\\.?|in\\s+the\\s+(?:afternoon|evening)",
+  night: "at\\s+night",
+  counted: "(?:(?<=look(?:ing)?\\s+)at\\s+\\d+\\s+\\p{L}+|\\p{L}+\\s+\\d+\\s+(?:people|persons|guests|options|pages|items|percent|pounds|kilos|dollars|euros|points|places|seats|others))",
   hourWords: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
   hourWordNeedsUnit: false,
   half: { pattern: "half\\s+past\\s+", hours: ["one|1", "two|2", "three|3", "four|4", "five|5", "six|6", "seven|7", "eight|8", "nine|9", "ten|10", "eleven|11", "twelve|12"], shift: 30 },
@@ -264,6 +272,8 @@ export const SK: LanguageWords = {
   clockUnit: "hod(?:in[aey]?|in)?\\.?|h",
   am: "rano|doobeda|dopoludnia|v\\s+noci",
   pm: "poobede|popoludni|vecer",
+  night: "v\\s+noci",
+  counted: "(?:na|do)\\s+\\d+\\s+(?:\\p{L}{2,}ov|ludi|osob|osoby|miest|stran|strany|kusy|rokov|eur|eura)",
   hourWords: ["jednej", "druhej", "tretej", "stvrtej", "piatej", "siestej", "siedmej", "osmej", "deviatej", "desiatej", "jedenastej", "dvanastej"],
   hourWordNeedsUnit: false,
   half: { pattern: "pol\\s+", hours: ["jednej|1", "druhej|2", "tretej|3", "stvrtej|4", "piatej|5", "siestej|6", "siedmej|7", "osmej|8", "deviatej|9", "desiatej|10", "jedenastej|11", "dvanastej|12"], shift: -30 },
