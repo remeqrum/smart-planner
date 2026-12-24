@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { buildRule, isLastOfMonth, MAX_COUNT, MAX_INTERVAL, nthOfMonth, weekdayOf, type Frequency, type RecurrenceForm } from "../lib/recurrence";
-import { describeRule, monthWeekdayText, weekdayName } from "../lib/recurrenceText";
+import { describeRule, monthWeekdayText } from "../lib/recurrenceText";
 import { useSettings } from "../settings/SettingsProvider";
 import { Field, Select, TextInput } from "./ui/fields";
+import { WeekdayPicker } from "./WeekdayPicker";
 
 const FREQUENCIES: Frequency[] = ["none", "daily", "weekly", "monthly", "yearly"];
-const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
 
 interface RecurrenceFieldsProps {
   value: RecurrenceForm;
@@ -33,13 +33,6 @@ export function RecurrenceFields({ value, onChange, startDate, storedRule, error
   const rule = storedRule ?? buildRule(value, startDate);
   const weekday = weekdayOf(startDate);
   const nth = nthOfMonth(startDate);
-  const ordered = settings.weekStart === 1 ? WEEKDAYS : [7, ...WEEKDAYS.slice(0, 6)];
-
-  const toggleDay = (day: number) => {
-    const next = value.weekdays.includes(day) ? value.weekdays.filter((d) => d !== day) : [...value.weekdays, day].sort((a, b) => a - b);
-    // At least one day stays selected.
-    if (next.length > 0) update({ weekdays: next });
-  };
 
   return (
     <div className="grid grid-cols-1 gap-3">
@@ -73,20 +66,7 @@ export function RecurrenceFields({ value, onChange, startDate, storedRule, error
       </div>
 
       {frequency === "weekly" && (
-        <div role="group" aria-label={t("recurrence.weekdays")} className="flex flex-wrap gap-2">
-          {ordered.map((day) => (
-            <button
-              key={day}
-              type="button"
-              aria-pressed={value.weekdays.includes(day)}
-              aria-label={weekdayName(day, settings.language, "long")}
-              onClick={() => toggleDay(day)}
-              className="ui-choice min-w-11 px-2 py-1.5 text-sm"
-            >
-              {weekdayName(day, settings.language)}
-            </button>
-          ))}
-        </div>
+        <WeekdayPicker label={t("recurrence.weekdays")} value={value.weekdays} onChange={(weekdays) => update({ weekdays })} />
       )}
 
       {frequency === "monthly" && (

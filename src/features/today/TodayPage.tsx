@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { CalendarDays, Dumbbell, ListChecks, Plus, Repeat, Salad } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEditors } from "../../app/editors";
@@ -11,14 +11,17 @@ import { dayLabelsRepository, type DayLabel } from "../../data/dayLabelsReposito
 import { occurrenceKey } from "../../data/eventSeries";
 import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
+import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
 import { useEventCategories, useProjects, useQuery, useTags } from "../../data/useQuery";
 import { formatDate, formatInstantTime, formatLongDay } from "../../lib/format";
 import { dateToJs, dayBounds, fromInstant } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
 import { colorsFor } from "../calendar/calendarMapping";
+import { TodayHabits } from "../habits/TodayHabits";
 import { TaskRow } from "../tasks/TaskRow";
 import { sortTasks } from "../tasks/taskFilters";
+import { useCompleteTask } from "../tasks/useCompleteTask";
 
 const NUTRIENTS = [
   { key: "calories", color: "var(--color-section-today)" },
@@ -28,6 +31,7 @@ const NUTRIENTS = [
 
 const NO_EVENTS: EventOccurrence[] = [];
 const NO_LABELS: DayLabel[] = [];
+const NO_BLOCKS: TaskBlock[] = [];
 const NO_TASKS: Task[] = [];
 
 export function TodayPage() {
@@ -46,8 +50,18 @@ export function TodayPage() {
     ["events"],
     today,
   );
+  const blocks = useQuery(
+    () => {
+      const { start, end } = dayBounds(today);
+      return timeBlocksRepository.listInRange(start, end);
+    },
+    NO_BLOCKS,
+    ["timeBlocks", "tasks"],
+    today,
+  );
   const labels = useQuery(() => dayLabelsRepository.listInRange(today, today), NO_LABELS, ["dayLabels"], today);
   const allTasks = useQuery(() => tasksRepository.list(), NO_TASKS, ["tasks", "projects", "tags"]);
+  const completeTask = useCompleteTask();
   const categories = useEventCategories();
   const projects = useProjects();
   const tags = useTags();
@@ -66,12 +80,21 @@ export function TodayPage() {
     return sortTasks(relevant, "due", settings.language).sort((a, b) => Number(a.completedAt !== null) - Number(b.completedAt !== null));
   }, [allTasks, today, settings.language]);
 
-  const eventTime = (e: EventOccurrence) => {
-    if (e.allDay) return t("calendar.allDay");
-    const start = fromInstant(e.start).date < today ? "…" : formatInstantTime(e.start, settings.timeFormat);
-    const end = fromInstant(e.end).date > today ? "…" : formatInstantTime(e.end, settings.timeFormat);
+  const timeRange = (e: { start: string; end: string }) => {
+    const day = dayBounds(today);
+    const start = Date.parse(e.start) < Date.parse(day.start) ? "…" : formatInstantTime(e.start, settings.timeFormat);
+    const end = Date.parse(e.end) > Date.parse(day.end) ? "…" : formatInstantTime(e.end, settings.timeFormat);
     return `${start} - ${end}`;
   };
+
+  // Events and planned time together: all-day events first, then by start.
+  const schedule = useMemo(() => {
+    const entries = [
+      ...events.map((event) => ({ key: occurrenceKey(event), at: event.allDay ? "" : event.start, event, block: null })),
+      ...blocks.map((block) => ({ key: block.id, at: block.start, event: null, block })),
+    ];
+    return entries.sort((a, b) => (a.at === "" || b.at === "" ? a.at.length - b.at.length : Date.parse(a.at) - Date.parse(b.at)));
+  }, [events, blocks]);
 
   return (
     <>
@@ -93,28 +116,38 @@ export function TodayPage() {
           color="var(--color-section-calendar)"
           action={<IconButton icon={Plus} label={t("calendar.newEvent")} onClick={() => editors.newEvent()} />}
         >
-          {events.length === 0 ? (
+          {schedule.length === 0 ? (
             <EmptyState text={t("today.eventsEmpty")} />
           ) : (
-            <ul className="grid gap-1">
-              {events.map((e) => (
-                <li key={occurrenceKey(e)}>
-                  <button
-                    type="button"
-                    onClick={() => editors.openEvent(e.id, e.occurrenceDate)}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-left transition-[background-color] duration-150 ease-out hover:bg-surface-alt"
-                  >
-                    <span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: colorsFor(e.categoryId, categoryMap).color }} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-bold">{e.title}</span>
-                      <span className="block text-xs text-ink-muted tabular-nums">
-                        {eventTime(e)}
-                        {e.location && ` · ${e.location}`}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              ))}
+            <ul className="grid grid-cols-1 gap-1">
+              {schedule.map(({ key, event, block }) =>
+                event ? (
+                  <ScheduleRow
+                    key={key}
+                    title={event.title}
+                    details={`${event.allDay ? t("calendar.allDay") : timeRange(event)}${event.location ? ` · ${event.location}` : ""}`}
+                    marker={<span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: colorsFor(event.categoryId, categoryMap).color }} />}
+                    onOpen={() => editors.openEvent(event.id, event.occurrenceDate)}
+                  />
+                ) : (
+                  <ScheduleRow
+                    key={key}
+                    title={block.title}
+                    details={`${timeRange(block)} · ${t("blocks.block")}`}
+                    done={block.done}
+                    marker={
+                      <input
+                        type="checkbox"
+                        className="ui-checkbox"
+                        checked={block.done}
+                        aria-label={t("tasks.markDone", { title: block.title })}
+                        onChange={(e) => completeTask(block.taskId, e.target.checked)}
+                      />
+                    }
+                    onOpen={() => editors.openTask(block.taskId)}
+                  />
+                ),
+              )}
             </ul>
           )}
         </Card>
@@ -127,7 +160,7 @@ export function TodayPage() {
           {tasks.length === 0 ? (
             <EmptyState text={t("today.tasksEmpty")} />
           ) : (
-            <ul className="-mx-3 grid">
+            <ul className="-mx-3 grid grid-cols-1">
               {tasks.map((task) => (
                 <TaskRow key={task.id} task={task} today={today} projects={projectMap} tags={tagMap} onOpen={editors.openTask} />
               ))}
@@ -135,7 +168,7 @@ export function TodayPage() {
           )}
         </Card>
         <Card title={t("today.habits")} icon={Repeat} color="var(--color-section-habits)">
-          <EmptyState text={t("today.habitsEmpty")} />
+          <TodayHabits today={today} />
         </Card>
         <Card title={t("today.workout")} icon={Dumbbell} color="var(--color-section-health)">
           <EmptyState text={t("today.workoutEmpty")} />
@@ -155,5 +188,26 @@ export function TodayPage() {
         </Card>
       </div>
     </>
+  );
+}
+
+interface ScheduleRowProps {
+  title: string;
+  details: string;
+  /** Color bar of an event or checkbox of a time block. */
+  marker: ReactNode;
+  done?: boolean;
+  onOpen: () => void;
+}
+
+function ScheduleRow({ title, details, marker, done = false, onOpen }: ScheduleRowProps) {
+  return (
+    <li className="flex items-center gap-3 rounded-control pl-3 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
+      <span className="grid w-5 shrink-0 place-items-center">{marker}</span>
+      <button type="button" onClick={onOpen} className="min-w-0 flex-1 cursor-pointer rounded-control py-2 pr-3 text-left">
+        <span className={`block truncate font-bold ${done ? "text-ink-muted line-through" : ""}`}>{title}</span>
+        <span className="block text-xs text-ink-muted tabular-nums">{details}</span>
+      </button>
+    </li>
   );
 }

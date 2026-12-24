@@ -4,6 +4,7 @@ import { ComingSoon } from "../components/ComingSoon";
 import { Sidebar } from "../components/Sidebar";
 import { PageHeader } from "../components/ui/PageHeader";
 import { CalendarPage } from "../features/calendar/CalendarPage";
+import { HabitsPage } from "../features/habits/HabitsPage";
 import { HealthPage } from "../features/health/HealthPage";
 import { SearchDialog } from "../features/search/SearchDialog";
 import { SettingsPage } from "../features/settings/SettingsPage";
@@ -14,7 +15,6 @@ import { getSection, SECTIONS, type SectionId } from "./sections";
 
 /** Sections that are placeholders for now, with the stage they arrive in. */
 const PLANNED: Partial<Record<SectionId, number>> = {
-  habits: 3,
   stats: 4,
 };
 
@@ -46,6 +46,22 @@ export function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [active, editors]);
 
+  // A file dropped past the attachments field must not replace the app with that file.
+  useEffect(() => {
+    const ignore = (e: DragEvent) => {
+      if (!e.defaultPrevented && e.dataTransfer?.types.includes("Files")) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "none";
+      }
+    };
+    window.addEventListener("dragover", ignore);
+    window.addEventListener("drop", ignore);
+    return () => {
+      window.removeEventListener("dragover", ignore);
+      window.removeEventListener("drop", ignore);
+    };
+  }, []);
+
   return (
     <div className="flex h-full">
       <a
@@ -72,6 +88,8 @@ function SectionContent({ id }: { id: SectionId }) {
       return <CalendarPage />;
     case "tasks":
       return <TasksPage />;
+    case "habits":
+      return <HabitsPage />;
     case "health":
       return <HealthPage />;
     case "settings":
