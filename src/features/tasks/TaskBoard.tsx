@@ -10,9 +10,10 @@ import { Button, IconButton } from "../../components/ui/Button";
 import type { ColorItem } from "../../data/colorListRepository";
 import { isDoneStatus, type TaskStatus } from "../../data/taskStatusesRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
+import { useSheet } from "../../theme/useSheet";
 import { boardColumns, placeOf, type BoardColumns } from "./boardModel";
 import { StatusDialog } from "./StatusDialog";
-import { PriorityFlag, TaskMeta } from "./TaskMeta";
+import { PlainTaskMeta, PriorityFlag, TaskMeta } from "./TaskMeta";
 import { useCompleteTask } from "./useCompleteTask";
 import { useStatusName } from "./useStatusName";
 
@@ -115,7 +116,7 @@ export function TaskBoard({ tasks, statuses, projects, tags, today, hideProject,
             {t("board.newColumn")}
           </Button>
         </div>
-        <div className="flex items-stretch gap-3 overflow-x-auto pb-1">
+        <div className="ui-board flex items-stretch gap-3 overflow-x-auto pb-1">
           {statuses.map((status) => (
             <Column
               key={status.id}
@@ -186,6 +187,7 @@ interface BoardCardProps {
 const BoardCard = memo(function BoardCard({ task, index, column, today, projects, tags, hideProject, onOpen }: BoardCardProps) {
   const { t } = useTranslation();
   const completeTask = useCompleteTask();
+  const sheet = useSheet();
   const { ref, handleRef, isDragging } = useSortable({ id: task.id, index, group: column, type: "task", accept: "task" });
   const done = task.completedAt !== null;
   return (
@@ -205,9 +207,13 @@ const BoardCard = memo(function BoardCard({ task, index, column, today, projects
         >
           {task.title}
         </button>
-        <TaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} />
+        {sheet ? (
+          <PlainTaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} showDate />
+        ) : (
+          <TaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} />
+        )}
       </div>
-      <PriorityFlag priority={task.priority} />
+      <PriorityFlag priority={task.priority} plain={sheet} />
       <button
         ref={handleRef}
         type="button"

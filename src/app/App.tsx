@@ -67,8 +67,8 @@ export function App() {
   }, []);
 
   const Navigation = topBar ? TopBar : Sidebar;
-  // The calendar sheet fills the window, every other screen has margins.
-  const full = topBar && active === "today";
+  // Sheets with a leaf on the left fill the window, every other screen has margins.
+  const full = topBar && (active === "today" || active === "tasks");
   return (
     <div className={`flex h-full ${topBar ? "flex-col" : ""}`}>
       <a

@@ -68,7 +68,7 @@ export function AttachmentFields({ value, onChange }: AttachmentFieldsProps) {
         add([...e.dataTransfer.files]);
       }}
     >
-      <legend className="mb-1.5 text-sm font-bold">{t("attachments.title")}</legend>
+      <legend className="ui-subheading mb-1.5 text-sm font-bold">{t("attachments.title")}</legend>
       {value.length > 0 && (
         <ul className="grid gap-1">
           {value.map((item) => (

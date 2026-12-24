@@ -289,7 +289,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
           )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="ui-due-row grid gap-4 sm:grid-cols-2">
           <Field label={t("tasks.due")} htmlFor={ids.due}>
             <div className="flex gap-2">
               <TextInput id={ids.due} type="date" value={form.dueDate} onChange={(e) => setDueDate(e.target.value)} />
@@ -354,7 +354,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         </div>
 
         <fieldset className="grid gap-2">
-          <legend className="mb-1.5 text-sm font-bold">{t("tasks.checklist")}</legend>
+          <legend className="ui-subheading mb-1.5 text-sm font-bold">{t("tasks.checklist")}</legend>
           {items.map((item, index) => (
             <div key={item.key} className="flex items-center gap-2">
               <input
@@ -393,7 +393,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         </fieldset>
 
         <fieldset className="grid grid-cols-1 gap-2">
-          <legend className="mb-1.5 text-sm font-bold">{t("blocks.title")}</legend>
+          <legend className="ui-subheading mb-1.5 text-sm font-bold">{t("blocks.title")}</legend>
           {blocks.map((block) => (
             <div key={block.key} className="flex items-start gap-2">
               <BlockFields value={block} showError={showError} onChange={(value) => setBlocks(blocks.map((b) => (b.key === block.key ? { ...b, ...value } : b)))} />

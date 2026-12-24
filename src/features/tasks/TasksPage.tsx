@@ -17,6 +17,7 @@ import { useProjects, useQuery, useTags, useTaskStatuses } from "../../data/useQ
 import { systemTimeZone } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
+import { useSheet } from "../../theme/useSheet";
 import { TaskBoard } from "./TaskBoard";
 import { TaskRow } from "./TaskRow";
 import { useStatusName } from "./useStatusName";
@@ -66,6 +67,7 @@ export function TasksPage() {
   const [quickTitle, setQuickTitle] = useState("");
   const [editingList, setEditingList] = useState<EditingList>(null);
   const today = useToday();
+  const sheet = useSheet();
 
   const setFilter = (patch: Partial<TaskFilter>) => {
     lastFilter = { ...filter, ...patch };
@@ -149,116 +151,135 @@ export function TasksPage() {
   const scopeTitle = scope.kind === "project" ? projectMap.get(scope.id)?.name : scope.kind === "inbox" ? t("tasks.inbox") : t("tasks.allTasks");
   const listRepo: Record<"project" | "tag", ColorListRepository> = { project: projectsRepository, tag: tagsRepository };
 
+  const actions = (
+    <div className={`flex flex-wrap items-center gap-4 ${sheet ? "justify-between" : ""}`}>
+      <SegmentedControl size="sm" label={t("tasks.view")} value={view} onChange={setView} options={VIEWS.map((v) => ({ value: v, label: t(`tasks.views.${v}`) }))} />
+      <Button size="sm" variant="primary" icon={Plus} onClick={() => newTask()}>
+        {t("tasks.newTask")}
+      </Button>
+    </div>
+  );
+  const lists = (
+    <nav aria-label={t("tasks.lists")} className="grid gap-5">
+      <div className="grid gap-1">
+        <ScopeButton icon={Layers} label={t("tasks.allTasks")} count={activeCount(() => true)} selected={scope.kind === "all"} onClick={() => setFilter({ scope: { kind: "all" } })} />
+        <ScopeButton icon={Inbox} label={t("tasks.inbox")} count={activeCount((task) => task.projectId === null)} selected={scope.kind === "inbox"} onClick={() => setFilter({ scope: { kind: "inbox" } })} />
+      </div>
+      <ListSection title={t("tasks.projects")} addLabel={t("tasks.newProject")} onAdd={() => setEditingList({ kind: "project" })}>
+        {projects.map((p) => (
+          <ScopeButton
+            key={p.id}
+            color={p.color}
+            label={p.name}
+            count={activeCount((task) => task.projectId === p.id)}
+            selected={scope.kind === "project" && scope.id === p.id}
+            onClick={() => setFilter({ scope: { kind: "project", id: p.id } })}
+            onEdit={() => setEditingList({ kind: "project", item: p })}
+            editLabel={t("tasks.editNamed", { name: p.name })}
+          />
+        ))}
+      </ListSection>
+      <ListSection title={t("tasks.tags")} addLabel={t("tasks.newTag")} onAdd={() => setEditingList({ kind: "tag" })}>
+        {tags.map((g) => (
+          <ScopeButton
+            key={g.id}
+            color={g.color}
+            label={g.name}
+            count={activeCount((task) => task.tagIds.includes(g.id))}
+            selected={tagId === g.id}
+            onClick={() => setFilter({ tagId: tagId === g.id ? null : g.id })}
+            onEdit={() => setEditingList({ kind: "tag", item: g })}
+            editLabel={t("tasks.editNamed", { name: g.name })}
+          />
+        ))}
+      </ListSection>
+    </nav>
+  );
+  const content = (
+    <section aria-label={scopeTitle} className={`grid grid-cols-1 gap-4 ${sheet ? "" : "ui-card p-5"}`}>
+      <form onSubmit={quickAdd} className="flex gap-2">
+        <TextInput
+          name="quick-task"
+          aria-label={t("tasks.quickAdd")}
+          placeholder={t("tasks.quickAddPlaceholder")}
+          value={quickTitle}
+          onChange={(e) => setQuickTitle(e.target.value)}
+        />
+        <Button type="submit" icon={Plus} disabled={quickTitle.trim() === ""}>
+          {t("common.add")}
+        </Button>
+      </form>
+
+      {view === "list" && <SegmentedControl label={t("tasks.status")} value={filter.status} onChange={(status) => setFilter({ status })} options={STATUSES.map((s) => ({ value: s, label: t(`tasks.statuses.${s}`) }))} />}
+      <div className={`grid grid-cols-2 gap-3 ${view === "list" ? (sheet ? "min-[900px]:grid-cols-5" : "xl:grid-cols-5") : ""}`}>
+        {view === "list" && (
+          <LabeledSelect
+            label={t("board.column")}
+            value={statusId ?? ""}
+            disabled={filter.status === "completed"}
+            onChange={(id) => setFilter({ statusId: id || null })}
+            options={[["", t("board.anyColumn")], ...openStatuses.map((s): [string, string] => [s.id, statusName(s)])]}
+          />
+        )}
+        <LabeledSelect label={t("tasks.due")} value={filter.due} onChange={(due) => setFilter({ due: due as DueFilter })} options={DUE_FILTERS.map((d) => [d, t(`tasks.dueFilters.${d}`)])} />
+        <LabeledSelect
+          label={t("tasks.priority")}
+          value={filter.priority === null ? "" : String(filter.priority)}
+          onChange={(p) => setFilter({ priority: p === "" ? null : (Number(p) as Priority) })}
+          options={[["", t("tasks.anyPriority")], ...([3, 2, 1, 0] as const).map((p): [string, string] => [String(p), t(`tasks.priorities.${p}`)])]}
+        />
+        {view === "list" && <LabeledSelect label={t("tasks.groupBy")} value={grouping} onChange={(g) => setGrouping(g as Grouping)} options={GROUPINGS.map((g) => [g, t(`tasks.groupings.${g}`)])} />}
+        {view === "list" && <LabeledSelect label={t("tasks.sortBy")} value={sorting} onChange={(s) => setSorting(s as Sorting)} options={SORTINGS.map((s) => [s, t(`tasks.sortings.${s}`)])} />}
+      </div>
+
+      {view === "board" ? (
+        <TaskBoard tasks={filtered} statuses={statuses} projects={projectMap} tags={tagMap} today={today} hideProject={scope.kind === "project"} onOpen={editors.openTask} onAdd={newTask} />
+      ) : groups.length === 0 ? (
+        <EmptyState text={tasks.length === 0 ? t("tasks.emptyAll") : t("tasks.emptyFiltered")} />
+      ) : (
+        <div className="grid gap-4">
+          {groups.map((group) => (
+            <section key={group.id}>
+              {group.id !== "all" && (
+                <h2 className={sheet ? `ui-sheet-rule ui-figure flex items-baseline gap-2 pt-2 pb-1.5 text-[21px] ${group.id === "due:overdue" ? "text-danger" : ""}` : "mb-1 flex items-center gap-2 px-3 text-sm font-bold text-ink-muted"}>
+                  {groupTitle(group.id)}
+                  <span className="tabular-nums">{group.tasks.length}</span>
+                </h2>
+              )}
+              <ul className="grid grid-cols-1">
+                {group.tasks.map((task) => (
+                  <TaskRow key={task.id} task={task} today={today} projects={projectMap} tags={tagMap} onOpen={editors.openTask} hideProject={scope.kind === "project" || grouping === "project"} plain={sheet} showDate />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+
   return (
     <>
-      <PageHeader
-        title={t("nav.tasks")}
-        actions={
-          <div className="flex flex-wrap items-center gap-4">
-            <SegmentedControl size="sm" label={t("tasks.view")} value={view} onChange={setView} options={VIEWS.map((v) => ({ value: v, label: t(`tasks.views.${v}`) }))} />
-            <Button size="sm" variant="primary" icon={Plus} onClick={() => newTask()}>
-              {t("tasks.newTask")}
-            </Button>
+      {sheet ? (
+        <div className="flex h-full">
+          <aside className="ui-leaf w-60 shrink-0 overflow-y-auto px-7 py-5.5 max-[1180px]:w-52 max-[1180px]:px-4">
+            <h1 className="ui-page-title mb-5">{t("nav.tasks")}</h1>
+            {lists}
+          </aside>
+          <div className="min-w-0 flex-1 overflow-y-auto px-7 pt-5 pb-8">
+            <div className="mb-4">{actions}</div>
+            {content}
           </div>
-        }
-      />
-      <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <nav aria-label={t("tasks.lists")} className="grid gap-5">
-          <div className="grid gap-1">
-            <ScopeButton icon={Layers} label={t("tasks.allTasks")} count={activeCount(() => true)} selected={scope.kind === "all"} onClick={() => setFilter({ scope: { kind: "all" } })} />
-            <ScopeButton icon={Inbox} label={t("tasks.inbox")} count={activeCount((task) => task.projectId === null)} selected={scope.kind === "inbox"} onClick={() => setFilter({ scope: { kind: "inbox" } })} />
+        </div>
+      ) : (
+        <>
+          <PageHeader title={t("nav.tasks")} actions={actions} />
+          <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+            {lists}
+            {content}
           </div>
-          <ListSection title={t("tasks.projects")} addLabel={t("tasks.newProject")} onAdd={() => setEditingList({ kind: "project" })}>
-            {projects.map((p) => (
-              <ScopeButton
-                key={p.id}
-                color={p.color}
-                label={p.name}
-                count={activeCount((task) => task.projectId === p.id)}
-                selected={scope.kind === "project" && scope.id === p.id}
-                onClick={() => setFilter({ scope: { kind: "project", id: p.id } })}
-                onEdit={() => setEditingList({ kind: "project", item: p })}
-                editLabel={t("tasks.editNamed", { name: p.name })}
-              />
-            ))}
-          </ListSection>
-          <ListSection title={t("tasks.tags")} addLabel={t("tasks.newTag")} onAdd={() => setEditingList({ kind: "tag" })}>
-            {tags.map((g) => (
-              <ScopeButton
-                key={g.id}
-                color={g.color}
-                label={g.name}
-                count={activeCount((task) => task.tagIds.includes(g.id))}
-                selected={tagId === g.id}
-                onClick={() => setFilter({ tagId: tagId === g.id ? null : g.id })}
-                onEdit={() => setEditingList({ kind: "tag", item: g })}
-                editLabel={t("tasks.editNamed", { name: g.name })}
-              />
-            ))}
-          </ListSection>
-        </nav>
-
-        <section aria-label={scopeTitle} className="ui-card grid grid-cols-1 gap-4 p-5">
-          <form onSubmit={quickAdd} className="flex gap-2">
-            <TextInput
-              name="quick-task"
-              aria-label={t("tasks.quickAdd")}
-              placeholder={t("tasks.quickAddPlaceholder")}
-              value={quickTitle}
-              onChange={(e) => setQuickTitle(e.target.value)}
-            />
-            <Button type="submit" icon={Plus} disabled={quickTitle.trim() === ""}>
-              {t("common.add")}
-            </Button>
-          </form>
-
-          {view === "list" && <SegmentedControl label={t("tasks.status")} value={filter.status} onChange={(status) => setFilter({ status })} options={STATUSES.map((s) => ({ value: s, label: t(`tasks.statuses.${s}`) }))} />}
-          <div className={`grid grid-cols-2 gap-3 ${view === "list" ? "xl:grid-cols-5" : ""}`}>
-            {view === "list" && (
-              <LabeledSelect
-                label={t("board.column")}
-                value={statusId ?? ""}
-                disabled={filter.status === "completed"}
-                onChange={(id) => setFilter({ statusId: id || null })}
-                options={[["", t("board.anyColumn")], ...openStatuses.map((s): [string, string] => [s.id, statusName(s)])]}
-              />
-            )}
-            <LabeledSelect label={t("tasks.due")} value={filter.due} onChange={(due) => setFilter({ due: due as DueFilter })} options={DUE_FILTERS.map((d) => [d, t(`tasks.dueFilters.${d}`)])} />
-            <LabeledSelect
-              label={t("tasks.priority")}
-              value={filter.priority === null ? "" : String(filter.priority)}
-              onChange={(p) => setFilter({ priority: p === "" ? null : (Number(p) as Priority) })}
-              options={[["", t("tasks.anyPriority")], ...([3, 2, 1, 0] as const).map((p): [string, string] => [String(p), t(`tasks.priorities.${p}`)])]}
-            />
-            {view === "list" && <LabeledSelect label={t("tasks.groupBy")} value={grouping} onChange={(g) => setGrouping(g as Grouping)} options={GROUPINGS.map((g) => [g, t(`tasks.groupings.${g}`)])} />}
-            {view === "list" && <LabeledSelect label={t("tasks.sortBy")} value={sorting} onChange={(s) => setSorting(s as Sorting)} options={SORTINGS.map((s) => [s, t(`tasks.sortings.${s}`)])} />}
-          </div>
-
-          {view === "board" ? (
-            <TaskBoard tasks={filtered} statuses={statuses} projects={projectMap} tags={tagMap} today={today} hideProject={scope.kind === "project"} onOpen={editors.openTask} onAdd={newTask} />
-          ) : groups.length === 0 ? (
-            <EmptyState text={tasks.length === 0 ? t("tasks.emptyAll") : t("tasks.emptyFiltered")} />
-          ) : (
-            <div className="grid gap-4">
-              {groups.map((group) => (
-                <section key={group.id}>
-                  {group.id !== "all" && (
-                    <h2 className="mb-1 flex items-center gap-2 px-3 text-sm font-bold text-ink-muted">
-                      {groupTitle(group.id)}
-                      <span className="tabular-nums">{group.tasks.length}</span>
-                    </h2>
-                  )}
-                  <ul className="grid grid-cols-1">
-                    {group.tasks.map((task) => (
-                      <TaskRow key={task.id} task={task} today={today} projects={projectMap} tags={tagMap} onOpen={editors.openTask} hideProject={scope.kind === "project" || grouping === "project"} />
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          )}
-        </section>
-      </div>
+        </>
+      )}
 
       {editingList && (
         <ColorItemDialog
@@ -309,7 +330,7 @@ function ScopeButton({ label, count, selected, onClick, icon: Icon, color, onEdi
         type="button"
         aria-pressed={selected}
         onClick={onClick}
-        className={`ui-button-ghost flex min-w-0 flex-1 items-center gap-2.5 px-3 py-1.5 text-left text-sm ${selected ? "bg-surface-alt text-ink" : ""}`}
+        className={`ui-scope ui-button-ghost flex min-w-0 flex-1 items-center gap-2.5 px-3 py-1.5 text-left text-sm ${selected ? "bg-surface-alt text-ink" : ""}`}
       >
         {Icon && <Icon size={16} strokeWidth={2.4} aria-hidden="true" />}
         {color && <ColorDot color={color} />}
@@ -332,8 +353,8 @@ function ScopeButton({ label, count, selected, onClick, icon: Icon, color, onEdi
 function ListSection({ title, addLabel, onAdd, children }: { title: string; addLabel: string; onAdd: () => void; children: ReactNode }) {
   return (
     <div className="grid gap-1">
-      <div className="flex items-center justify-between px-3">
-        <h2 className="text-sm font-bold text-ink-muted">{title}</h2>
+      <div className="ui-scope-head flex items-center justify-between px-3">
+        <h2 className="ui-subheading text-sm font-bold text-ink-muted">{title}</h2>
         <IconButton icon={Plus} size={16} label={addLabel} onClick={onAdd} />
       </div>
       {children}

@@ -94,15 +94,16 @@ export function TaskMeta({ task, today, projects, tags, hideProject = false }: T
   );
 }
 
-/** The same details as one line of words. The date is left out for today, the group already says it. */
-export function PlainTaskMeta({ task, today, projects, tags }: Omit<TaskMetaProps, "hideProject">) {
+/** The same details as one line of words. Only a date that has passed is named, unless `showDate` asks for all. */
+export function PlainTaskMeta({ task, today, projects, tags, hideProject = false, showDate = false }: TaskMetaProps & { showDate?: boolean }) {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const time = task.dueAt ? formatInstantTime(task.dueAt, settings.timeFormat) : "";
-  const late = task.dueDate !== null && task.dueDate < today;
-  const due = late ? [formatDayMonth(task.dueDate!, today, settings.language), time].filter(Boolean).join(", ") : time && t("today.until", { time });
+  const named = task.dueDate !== null && (showDate || task.dueDate < today);
+  const rel = named && showDate ? relativeDayKey(task.dueDate!, today, addDays(today, 1), addDays(today, -1)) : null;
+  const due = named ? [rel ? t(`common.${rel}`) : formatDayMonth(task.dueDate!, today, settings.language), time].filter(Boolean).join(", ") : time && t("today.until", { time });
   const rest = [
-    task.projectId && projects.get(task.projectId)?.name,
+    !hideProject && task.projectId && projects.get(task.projectId)?.name,
     ...task.tagIds.map((id) => tags.get(id)?.name),
     task.rrule && t("tasks.repeats"),
     task.checklistTotal > 0 && t("tasks.checklistProgress", { done: task.checklistDone, total: task.checklistTotal }),

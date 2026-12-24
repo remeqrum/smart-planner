@@ -18,9 +18,11 @@ interface TaskRowProps {
   hideProject?: boolean;
   /** A ruled line with the details in words, for the calendar sheet. */
   plain?: boolean;
+  /** In a plain line, name the day even when it is not late. */
+  showDate?: boolean;
 }
 
-export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOpen, hideProject = false, plain = false }: TaskRowProps) {
+export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOpen, hideProject = false, plain = false, showDate = false }: TaskRowProps) {
   const { t } = useTranslation();
   const toast = useToast();
   const completeTask = useCompleteTask();
@@ -49,7 +51,7 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
           {task.title}
         </button>
         {plain ? (
-          <PlainTaskMeta task={task} today={today} projects={projects} tags={tags} />
+          <PlainTaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} showDate={showDate} />
         ) : (
           <TaskMeta task={task} today={today} projects={projects} tags={tags} hideProject={hideProject} />
         )}
