@@ -1,6 +1,7 @@
-import { Flag } from "lucide-react";
+import { Check, Dumbbell, Flag, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TaskBlock } from "../../data/timeBlocksRepository";
+import type { WorkoutStatus } from "../../lib/workouts";
 import { useCompleteTask } from "../tasks/useCompleteTask";
 
 /** Inside of a time block on the calendar: the task can be checked off right there. */
@@ -20,6 +21,22 @@ export function BlockContent({ block, timeText, short }: { block: Pick<TaskBlock
         <span className={`block font-bold ${short ? "truncate" : "break-words"} ${block.done ? "line-through opacity-75" : ""}`}>{block.title}</span>
         {timeText && <span className="block shrink-0 tabular-nums">{timeText}</span>}
       </span>
+    </span>
+  );
+}
+
+/** A workout, with a mark once it is done or missed. */
+export function WorkoutContent({ title, timeText, short, status }: { title: string; timeText: string; short: boolean; status: WorkoutStatus }) {
+  const { t } = useTranslation();
+  const Mark = status === "done" ? Check : X;
+  return (
+    <span className="flex w-full min-w-0 items-start gap-1 px-0.5 text-xs">
+      <Dumbbell size={13} strokeWidth={2.6} role="img" aria-label={t("workouts.workout")} className="ui-fc-workout-icon mt-px shrink-0" />
+      <span className={`min-w-0 flex-1 ${short ? "flex gap-1.5" : ""}`}>
+        <span className={`block font-bold ${short ? "truncate" : "break-words"}`}>{title}</span>
+        {timeText && <span className="block shrink-0 tabular-nums">{timeText}</span>}
+      </span>
+      {status !== "planned" && <Mark size={13} strokeWidth={3} role="img" aria-label={t(`workouts.status.${status}`)} className={`mt-px shrink-0 ${status === "done" ? "text-success" : "text-danger"}`} />}
     </span>
   );
 }

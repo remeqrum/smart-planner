@@ -610,6 +610,16 @@
     ) !important;
     color: var(--color-ink) !important;
   }
+  .ui-fc-workout {
+    overflow: hidden;
+    border: 1px solid var(--fc-event-color) !important;
+    border-left-width: 4px !important;
+    background-color: color-mix(in oklab, var(--fc-event-color) 14%, var(--color-surface)) !important;
+    color: var(--color-ink) !important;
+  }
+  .ui-fc-workout-icon {
+    color: var(--fc-event-color);
+  }
   .ui-fc-due {
     border: 1px dashed var(--fc-event-color) !important;
     background-color: color-mix(in oklab, var(--fc-event-color) 8%, var(--color-surface)) !important;

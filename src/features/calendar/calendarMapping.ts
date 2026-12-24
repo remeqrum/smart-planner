@@ -5,6 +5,7 @@ import type { ColorItem } from "../../data/colorListRepository";
 import type { Task } from "../../data/tasksRepository";
 import type { TaskBlock } from "../../data/timeBlocksRepository";
 import { addDays, addMinutesToInstant, dateOf, instantOf } from "../../lib/time";
+import { workoutStatus, type PlannedWorkout, type WorkoutStatus } from "../../lib/workouts";
 import { readableOn } from "../../theme/tokens";
 
 /** The fields of a FullCalendar event input that the app uses. */
@@ -17,10 +18,11 @@ export interface CalendarItem {
   /** FullCalendar 7 names: event color and the text color on it. */
   color: string;
   contrastColor: string;
-  display?: "background";
+  /** "block" fills the whole item in the month view, instead of a dot. */
+  display?: "background" | "block";
   className?: string;
   editable?: boolean;
-  extendedProps?: { block?: TaskBlock; dueTask?: { done: boolean } };
+  extendedProps?: { block?: TaskBlock; dueTask?: { done: boolean }; workout?: { status: WorkoutStatus } };
 }
 
 const DEFAULT_COLORS = {
@@ -43,6 +45,18 @@ export function toCalendarItem(e: EventOccurrence, categories: Map<string, Color
     end: e.allDay ? addDays(e.end, 1) : e.end,
     allDay: e.allDay,
     ...colorsFor(e.categoryId, categories),
+  };
+}
+
+/** Workouts are events with a look of their own. */
+export function toWorkoutItem(e: EventOccurrence, workout: PlannedWorkout, today: string): CalendarItem {
+  return {
+    ...toCalendarItem(e, new Map()),
+    color: "var(--color-section-health)",
+    contrastColor: "var(--color-ink)",
+    display: "block",
+    className: "ui-fc-workout",
+    extendedProps: { workout: { status: workoutStatus(workout, today) } },
   };
 }
 

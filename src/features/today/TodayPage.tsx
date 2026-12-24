@@ -12,13 +12,14 @@ import { occurrenceKey } from "../../data/eventSeries";
 import { eventsRepository, type EventOccurrence } from "../../data/eventsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
-import { useEventCategories, useProjects, useQuery, useTags } from "../../data/useQuery";
+import { useEventCategories, usePlannedWorkouts, useProjects, useQuery, useTags } from "../../data/useQuery";
 import { formatDate, formatInstantTime, formatLongDay } from "../../lib/format";
 import { dateToJs, dayBounds, fromInstant } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
 import { colorsFor } from "../calendar/calendarMapping";
 import { TodayHabits } from "../habits/TodayHabits";
+import { TodayWorkout } from "../health/workouts/TodayWorkout";
 import { TaskRow } from "../tasks/TaskRow";
 import { sortTasks } from "../tasks/taskFilters";
 import { useCompleteTask } from "../tasks/useCompleteTask";
@@ -65,9 +66,11 @@ export function TodayPage() {
   const categories = useEventCategories();
   const projects = useProjects();
   const tags = useTags();
+  const workouts = usePlannedWorkouts();
 
   const categoryMap = useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories]);
   const projectMap = useMemo(() => new Map(projects.map((p) => [p.id, p])), [projects]);
+  const workoutEvents = useMemo(() => new Set(workouts.map((w) => w.eventId)), [workouts]);
   const tagMap = useMemo(() => new Map(tags.map((g) => [g.id, g])), [tags]);
 
   // Due today or overdue and still open, plus what was due today and is already done.
@@ -126,7 +129,7 @@ export function TodayPage() {
                     key={key}
                     title={event.title}
                     details={`${event.allDay ? t("calendar.allDay") : timeRange(event)}${event.location ? ` · ${event.location}` : ""}`}
-                    marker={<span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: colorsFor(event.categoryId, categoryMap).color }} />}
+                    marker={<span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: workoutEvents.has(event.id) ? "var(--color-section-health)" : colorsFor(event.categoryId, categoryMap).color }} />}
                     onOpen={() => editors.openEvent(event.id, event.occurrenceDate)}
                   />
                 ) : (
@@ -170,8 +173,13 @@ export function TodayPage() {
         <Card title={t("today.habits")} icon={Repeat} color="var(--color-section-habits)">
           <TodayHabits today={today} />
         </Card>
-        <Card title={t("today.workout")} icon={Dumbbell} color="var(--color-section-health)">
-          <EmptyState text={t("today.workoutEmpty")} />
+        <Card
+          title={t("today.workout")}
+          icon={Dumbbell}
+          color="var(--color-section-health)"
+          action={<IconButton icon={Plus} label={t("workouts.planWorkout")} onClick={() => editors.planWorkout({ date: today })} />}
+        >
+          <TodayWorkout today={today} />
         </Card>
         <Card title={t("today.nutrition")} icon={Salad} color="var(--color-section-today)" className="xl:col-span-2">
           <div className="mb-4 grid gap-2.5">

@@ -18,13 +18,14 @@ import { parseOccurrenceKey } from "../../data/eventSeries";
 import { eventsRepository, type EditScope, type EventEdit, type EventOccurrence, type EventRange } from "../../data/eventsRepository";
 import { tasksRepository, type Task } from "../../data/tasksRepository";
 import { timeBlocksRepository, type TaskBlock } from "../../data/timeBlocksRepository";
-import { useEventCategories, useProjects, useQuery } from "../../data/useQuery";
+import { useEventCategories, usePlannedWorkouts, useProjects, useQuery } from "../../data/useQuery";
 import { addDays, dateOf, instantOf, minutesBetween, addMinutesToInstant, systemTimeZone, todayDate } from "../../lib/time";
+import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
 import { DEFAULT_BLOCK_MINUTES } from "../tasks/blockForm";
 import { BlockDialog, type BlockTarget } from "./BlockDialog";
-import { BlockContent, DueContent } from "./CalendarItemContent";
-import { itemRef, movedEvent, rangeOf, toBlockItem, toCalendarItem, toDueItem, toLabelItem, type CalendarItem } from "./calendarMapping";
+import { BlockContent, DueContent, WorkoutContent } from "./CalendarItemContent";
+import { itemRef, movedEvent, rangeOf, toBlockItem, toCalendarItem, toDueItem, toLabelItem, toWorkoutItem, type CalendarItem } from "./calendarMapping";
 import { DayLabelDialog } from "./DayLabelDialog";
 import { ScopeDialog } from "./ScopeDialog";
 import { TaskPanel } from "./TaskPanel";
@@ -111,20 +112,26 @@ export function CalendarPage() {
   );
   const tasks = useQuery(() => tasksRepository.list(), NO_TASKS, ["tasks", "projects"]);
   const projects = useProjects();
+  const workouts = usePlannedWorkouts();
+  const today = useToday();
 
   const items = useMemo(() => {
     const categoryMap = new Map(categories.map((c) => [c.id, c]));
     const projectMap = new Map(projects.map((p) => [p.id, p]));
+    const workoutMap = new Map(workouts.map((w) => [w.eventId, w]));
     const isDue = (task: Task): task is Task & { dueDate: string } =>
       range !== null && task.dueDate !== null && range.startDate <= task.dueDate && task.dueDate <= range.endDate;
     return [
       ...labels.map(toLabelItem),
-      ...events.map((e) => toCalendarItem(e, categoryMap)),
+      ...events.map((e) => {
+        const workout = workoutMap.get(e.id);
+        return workout ? toWorkoutItem(e, workout, today) : toCalendarItem(e, categoryMap);
+      }),
       ...tasks.filter(isDue).map((task) => toDueItem(task, projectMap)),
       // A year of blocks would hide everything else.
       ...(view === "multiMonthYear" ? [] : blocks.map((b) => toBlockItem(b, projectMap))),
     ];
-  }, [events, labels, categories, tasks, blocks, projects, range, view]);
+  }, [events, labels, categories, tasks, blocks, projects, workouts, today, range, view]);
 
   const canPlan = view === "timeGridDay" || view === "timeGridWeek";
   const togglePanel = () => {
@@ -324,15 +331,17 @@ export function CalendarPage() {
             eventDrop={onChange}
             eventResize={onChange}
             eventReceive={onReceive}
-            // Time blocks need a time of day and are shorter than a day.
+            // Time blocks need a time of day and are shorter than a day. A workout belongs to one day.
             eventAllow={(span, event) => {
+              if (event?.extendedProps.workout) return span.end.getTime() - span.start.getTime() <= DAY_MS;
               const isBlock = event?.extendedProps.taskId || event?.extendedProps.block;
               return !isBlock || (!span.allDay && minutesBetween(instantOf(span.start), instantOf(span.end)) < 24 * 60);
             }}
             eventContent={(info) => {
-              const { block, dueTask } = info.event.extendedProps as NonNullable<CalendarItem["extendedProps"]>;
+              const { block, dueTask, workout } = info.event.extendedProps as NonNullable<CalendarItem["extendedProps"]>;
               if (block) return <BlockContent block={block} timeText={info.timeText} short={info.isShort || !canPlan} />;
               if (dueTask) return <DueContent title={info.event.title} done={dueTask.done} />;
+              if (workout) return <WorkoutContent title={info.event.title} status={workout.status} timeText={canPlan ? info.timeText : ""} short={info.isShort || !canPlan} />;
               return true;
             }}
           />
