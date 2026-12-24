@@ -167,7 +167,7 @@ export function StatsPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-5">
+      <div className="ui-sections grid grid-cols-1 gap-5">
         <Card>
           <StatList columns={5}>
             <StatTile label={t("stats.completed")} value={number.format(done.completed)} hint={versus(done.completed - doneBefore.completed, signed.format(done.completed - doneBefore.completed), offset === 0)} />
@@ -215,7 +215,7 @@ export function StatsPage() {
           )}
         </Card>
 
-        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
+        <div className="ui-sections grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
           <Card title={t("stats.byProject")} icon={FolderKanban} color={COLOR}>
             {done.completed === 0 ? <EmptyState text={t("stats.tasksEmpty")} /> : <RankBars label={t("stats.byProject")} items={bars(done.byProject, projects, t("stats.noProject"), (n) => number.format(n))} />}
           </Card>

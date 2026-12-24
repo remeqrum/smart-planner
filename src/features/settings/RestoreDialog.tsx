@@ -66,7 +66,7 @@ export function RestoreDialog({ backup, onClose }: { backup: Backup; onClose: ()
             </div>
           ))}
         </dl>
-        <p className="flex gap-3 rounded-control bg-surface-alt p-3 text-sm">
+        <p className="flex gap-3 ui-note rounded-control bg-surface-alt p-3 text-sm">
           <TriangleAlert size={18} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0 text-danger" />
           <span>{t("data.restoreWarning")}</span>
         </p>

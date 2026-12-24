@@ -39,7 +39,7 @@ export function ColorListCard({ title, icon, items, repository, emptyText, creat
       {items.length === 0 ? (
         <EmptyState text={emptyText} />
       ) : (
-        <ul className="grid gap-1">
+        <ul className="ui-rows grid gap-1">
           {items.map((item) => (
             <li key={item.id} className="flex items-center gap-3 rounded-control px-3 py-1.5 transition-[background-color] duration-150 ease-out hover:bg-surface-alt">
               <ColorDot color={item.color} size={12} />

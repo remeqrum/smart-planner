@@ -20,7 +20,7 @@ export function RankBars({ label, items, max = Math.max(...items.map((i) => i.va
             <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
             <span className="shrink-0 font-semibold tabular-nums">{item.text}</span>
           </div>
-          <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-surface-alt">
+          <div aria-hidden="true" className="ui-bar h-2.5 overflow-hidden rounded-full bg-surface-alt">
             <div className="h-full rounded-full" style={{ width: `${max > 0 ? (item.value / max) * 100 : 0}%`, minWidth: item.value > 0 ? 6 : 0, backgroundColor: item.color }} />
           </div>
           {item.hint && (

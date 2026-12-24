@@ -43,7 +43,7 @@ export function HealthCard({ save }: HealthCardProps) {
           <SegmentedControl label={t("settings.units")} value={units} onChange={changeUnits} options={UNIT_SYSTEMS.map((u) => ({ value: u, label: t(`settings.unitSystems.${u}`) }))} />
         </div>
         <fieldset>
-          <legend className="text-sm font-bold">{t("settings.progression")}</legend>
+          <legend className="ui-subheading text-sm font-bold">{t("settings.progression")}</legend>
           <p className="mb-3 text-sm text-ink-muted">{t("settings.progressionHint")}</p>
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label={t("settings.progressionWeight", { unit: t(`units.${units}.weight`) })} htmlFor={`${id}-weight`}>
@@ -66,7 +66,7 @@ export function HealthCard({ save }: HealthCardProps) {
           <NumberInput id={`${id}-idle`} whole className="max-w-32" max={NUMBER_LIMITS.muscleIdleDays[1]} value={settings.muscleIdleDays} onChange={(v) => saveNumber("muscleIdleDays", v)} />
         </Field>
         <fieldset>
-          <legend className="text-sm font-bold">{t("settings.water")}</legend>
+          <legend className="ui-subheading text-sm font-bold">{t("settings.water")}</legend>
           <p className="mb-3 text-sm text-ink-muted">{t("settings.waterHint")}</p>
           <div className="flex gap-3">
             {settings.waterAmounts.map((amount, i) => (

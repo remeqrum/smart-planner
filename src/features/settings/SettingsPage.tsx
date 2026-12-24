@@ -35,7 +35,7 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title={t("settings.title")} />
-      <div className="grid max-w-3xl gap-6">
+      <div className="ui-settings grid max-w-3xl gap-6">
         <AppearanceCard save={save} />
 
         <Card title={t("settings.language")} icon={Languages} color={COLOR}>

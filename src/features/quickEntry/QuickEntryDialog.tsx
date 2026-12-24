@@ -192,7 +192,7 @@ export function QuickEntryDialog({ onClose }: { onClose: () => void }) {
           </div>
         ) : (
           <>
-            <div className="flex items-center gap-3 rounded-card bg-surface-alt px-4 py-3" aria-live="polite">
+            <div className="flex items-center gap-3 ui-note rounded-card bg-surface-alt px-4 py-3" aria-live="polite">
               <IconTile icon={isEvent ? CalendarDays : ListChecks} color={`var(--color-section-${isEvent ? "calendar" : "tasks"})`} size="sm" />
               <p className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{form.title || t("quickEntry.noTitle")}</span>

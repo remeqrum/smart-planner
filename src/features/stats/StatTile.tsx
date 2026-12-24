@@ -10,7 +10,7 @@ export function StatTile({ label, value, hint }: { label: string; value: string;
   return (
     <div className="row-span-3 grid grid-rows-subgrid py-2">
       <dt className="self-end text-sm text-ink-muted">{label}</dt>
-      <dd className="text-2xl font-extrabold">{value}</dd>
+      <dd className="ui-number text-2xl font-extrabold">{value}</dd>
       {hint && <dd className="text-xs text-ink-muted">{hint}</dd>}
     </div>
   );
