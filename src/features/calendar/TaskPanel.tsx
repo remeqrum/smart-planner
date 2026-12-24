@@ -58,7 +58,7 @@ export function TaskPanel({ tasks, projects, onSchedule }: TaskPanelProps) {
 
   return (
     <aside aria-label={t("calendar.taskPanel")} className="ui-card flex w-60 shrink-0 flex-col p-3">
-      <div className="mb-2 flex items-center justify-between gap-2 pl-1">
+      <div className="ui-card-head mb-2 flex items-center justify-between gap-2 pl-1">
         <h2 className="ui-heading text-base">{t("nav.tasks")}</h2>
         <IconButton
           icon={Plus}
@@ -81,7 +81,7 @@ export function TaskPanel({ tasks, projects, onSchedule }: TaskPanelProps) {
         ))}
       </Select>
       <p className="mb-2 px-1 text-xs text-ink-muted">{t("calendar.taskPanelHint")}</p>
-      <ul ref={list} className="relative -mx-1 grid min-h-0 grid-cols-1 flex-1 content-start gap-1 overflow-y-auto px-1">
+      <ul ref={list} className="ui-rows relative -mx-1 grid min-h-0 grid-cols-1 flex-1 content-start gap-1 overflow-y-auto px-1">
         {visible.map((task) => {
           const color = task.projectId ? projectMap.get(task.projectId)?.color : undefined;
           const rel = task.dueDate && relativeDayKey(task.dueDate, today, addDays(today, 1), addDays(today, -1));

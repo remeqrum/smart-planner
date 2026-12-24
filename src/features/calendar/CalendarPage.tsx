@@ -22,10 +22,12 @@ import { useEventCategories, usePlannedWorkouts, useProjects, useQuery } from ".
 import { addDays, dateOf, instantOf, minutesBetween, addMinutesToInstant, systemTimeZone, todayDate } from "../../lib/time";
 import { useToday } from "../../lib/useToday";
 import { useSettings } from "../../settings/SettingsProvider";
+import { useSheet } from "../../theme/useSheet";
 import { DEFAULT_BLOCK_MINUTES } from "../tasks/blockForm";
 import { BlockDialog, type BlockTarget } from "./BlockDialog";
 import { BlockContent, DueContent, EventContent, WorkoutContent } from "./CalendarItemContent";
 import { itemRef, movedEvent, rangeOf, toBlockItem, toCalendarItem, toDueItem, toLabelItem, toWorkoutItem, type CalendarItem } from "./calendarMapping";
+import { SHEET_OPTIONS } from "./calendarSheet";
 import { DayLabelDialog } from "./DayLabelDialog";
 import { ScopeDialog } from "./ScopeDialog";
 import { TaskPanel } from "./TaskPanel";
@@ -82,6 +84,7 @@ export function CalendarPage() {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const editors = useEditors();
+  const sheet = useSheet();
   const controller = useCalendarController();
   const timeZone = systemTimeZone();
   const categories = useEventCategories();
@@ -250,44 +253,46 @@ export function CalendarPage() {
   return (
     <div className="flex h-full min-h-[560px] flex-col">
       <header className="mb-4 flex min-h-10 flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1">
+        <div className={`flex items-center gap-1 ${sheet ? "order-1 flex-1" : ""}`}>
           <Button size="sm" onClick={() => controller.today()} aria-keyshortcuts="T">
             {t("calendar.today")}
           </Button>
           <IconButton icon={ChevronLeft} label={t("calendar.previous")} onClick={() => controller.prev()} aria-keyshortcuts="ArrowLeft" />
           <IconButton icon={ChevronRight} label={t("calendar.next")} onClick={() => controller.next()} aria-keyshortcuts="ArrowRight" />
         </div>
-        <h1 className="ui-page-title min-w-48 flex-1 first-letter:uppercase" aria-live="polite">
+        <h1 className={`ui-page-title first-letter:uppercase ${sheet ? "min-w-68" : "min-w-48 flex-1"}`} aria-live="polite">
           {yearOnly(controller.view?.title ?? "")}
         </h1>
-        <SegmentedControl
-          size="sm"
-          label={t("calendar.view")}
-          value={view}
-          onChange={changeView}
-          options={VIEWS.map((v) => ({ value: v.id, label: t(`calendar.views.${v.key}`) }))}
-        />
-        {canPlan && (
-          <Button
+        <div className={sheet ? "ui-calendar-actions order-2 flex flex-wrap items-center gap-2" : "contents"}>
+          <SegmentedControl
             size="sm"
-            icon={ListChecks}
-            aria-pressed={panelOpen}
-            title={t("calendar.taskPanel")}
-            className={panelOpen ? "bg-surface-alt!" : ""}
-            onClick={togglePanel}
-          >
-            <span className="max-2xl:sr-only">{t("nav.tasks")}</span>
+            label={t("calendar.view")}
+            value={view}
+            onChange={changeView}
+            options={VIEWS.map((v) => ({ value: v.id, label: t(`calendar.views.${v.key}`) }))}
+          />
+          {canPlan && (
+            <Button
+              size="sm"
+              icon={ListChecks}
+              aria-pressed={panelOpen}
+              title={t("calendar.taskPanel")}
+              className={panelOpen ? "bg-surface-alt!" : ""}
+              onClick={togglePanel}
+            >
+              <span className="max-2xl:sr-only">{t("nav.tasks")}</span>
+            </Button>
+          )}
+          <Button size="sm" icon={Tag} title={t("dayLabels.add")} onClick={() => setLabelDialog({ date: firstUsefulDate() })}>
+            <span className="max-2xl:sr-only">{t("dayLabels.button")}</span>
           </Button>
-        )}
-        <Button size="sm" icon={Tag} title={t("dayLabels.add")} onClick={() => setLabelDialog({ date: firstUsefulDate() })}>
-          <span className="max-2xl:sr-only">{t("dayLabels.button")}</span>
-        </Button>
-        <Button size="sm" variant="primary" icon={Plus} title={t("calendar.newEvent")} onClick={() => editors.newEvent()}>
-          {t("calendar.event")}
-        </Button>
+          <Button size="sm" variant="primary" icon={Plus} title={t("calendar.newEvent")} onClick={() => editors.newEvent()}>
+            {t("calendar.event")}
+          </Button>
+        </div>
       </header>
       <div className="flex min-h-0 flex-1 gap-4">
-        <div className="ui-card min-w-0 flex-1 overflow-hidden p-0">
+        <div className="ui-card ui-calendar min-w-0 flex-1 overflow-hidden p-0">
           <FullCalendar
             controller={controller}
             plugins={PLUGINS}
@@ -310,6 +315,8 @@ export function CalendarPage() {
             }}
             multiMonthMaxColumns={3}
             singleMonthMinWidth={260}
+            {...(sheet ? SHEET_OPTIONS : undefined)}
+            singleMonthHeaderClass="ui-year-month"
             views={YEAR_OPTIONS}
             // Filled events stand out more than what is done. The year has no room for that.
             eventDisplay={view === "dayGridMonth" ? "block" : "auto"}

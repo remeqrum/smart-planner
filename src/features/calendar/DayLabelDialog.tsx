@@ -118,7 +118,7 @@ export function DayLabelDialog({ label, date, visible, onEdit, onClose }: DayLab
         </div>
         {!label && visible.length > 0 && (
           <div className="grid grid-cols-1 gap-1">
-            <h3 className="text-sm font-bold">{t("dayLabels.onScreen")}</h3>
+            <h3 className="ui-subheading text-sm font-bold">{t("dayLabels.onScreen")}</h3>
             <ul className="-mx-3 grid grid-cols-1">
               {visible.map((l) => (
                 <li key={l.id}>
