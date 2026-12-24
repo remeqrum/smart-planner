@@ -1,6 +1,6 @@
 [package]
 name = "smart-planner"
-version = "0.3.1"
+version = "0.3.2"
 description = "Smart Planner"
 authors = ["remeqrum"]
 edition = "2024"
