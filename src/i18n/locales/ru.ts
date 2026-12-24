@@ -31,6 +31,10 @@ const ru = {
     today: "Сегодня",
     tomorrow: "Завтра",
     yesterday: "Вчера",
+    unsavedChanges: "Есть несохранённые изменения.",
+    discard: "Не сохранять",
+    keepEditing: "Продолжить",
+    saveFailed: "Не удалось сохранить. Попробуйте ещё раз.",
   },
   colors: {
     red: "Красный",

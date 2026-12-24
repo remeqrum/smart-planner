@@ -20,7 +20,7 @@ interface ColorItemPickerProps {
 }
 
 const chipClass = (selected: boolean) =>
-  `ui-chip cursor-pointer border-2 px-3 py-1 text-sm transition-[border-color,background-color] duration-150 ease-out ${
+  `ui-chip max-w-full cursor-pointer border-2 px-3 py-1 text-sm transition-[border-color,background-color] duration-150 ease-out ${
     selected ? "border-ink bg-surface" : "border-transparent hover:border-line"
   }`;
 
@@ -43,12 +43,12 @@ export function ColorItemPicker({ label, items, selected, onChange, multiple = f
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
       <div
         role={multiple ? "group" : "radiogroup"}
         aria-label={label}
         onKeyDown={multiple ? undefined : onRadioGroupKeyDown}
-        className="flex flex-wrap gap-2"
+        className="flex min-w-0 flex-wrap gap-2"
       >
         {options.map((item, index) => {
           const isSelected = item.id === "" ? noneSelected : chosen.has(item.id);
@@ -64,7 +64,7 @@ export function ColorItemPicker({ label, items, selected, onChange, multiple = f
               className={chipClass(isSelected)}
             >
               {item.color && <ColorDot color={item.color} />}
-              {item.name}
+              <span className="truncate">{item.name}</span>
             </button>
           );
         })}

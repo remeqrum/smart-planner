@@ -37,6 +37,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
   const tags = useTags();
   const timeZone = systemTimeZone();
   const [form, setForm] = useState<TaskForm | null>(() => (taskId ? null : formFromDraft(draft)));
+  const initial = useRef(form);
   const [items, setItems] = useState<DraftItem[]>([]);
   const savedItems = useRef<ChecklistItem[]>([]);
   const savedCompleted = useRef(false);
@@ -49,6 +50,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
     Promise.all([tasksRepository.get(taskId), tasksRepository.listChecklist(taskId)]).then(([task, checklist]) => {
       if (!task) return onClose();
       const loaded = formFromTask(task, timeZone);
+      initial.current = loaded;
       setForm(loaded);
       savedCompleted.current = loaded.completed;
       savedItems.current = checklist;
@@ -118,12 +120,16 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
   };
 
   const showTitleError = showError && titleInvalid;
+  const checklistKey = (list: { id?: string; title: string; done: boolean }[]) => JSON.stringify(list.map((i) => [i.id, i.title, i.done]));
+  const dirty =
+    JSON.stringify(form) !== JSON.stringify(initial.current) || checklistKey(items) !== checklistKey(savedItems.current) || newItem.trim() !== "";
 
   return (
     <Dialog
       title={taskId ? t("tasks.editTask") : t("tasks.newTask")}
       onClose={onClose}
       onSubmit={save}
+      dirty={dirty}
       width="lg"
       footer={
         <>
@@ -140,7 +146,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
         </>
       }
     >
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <Field label={t("common.title")} htmlFor={ids.title} error={showTitleError ? t("common.titleRequired") : undefined} errorId={ids.error}>
           <TextInput
             id={ids.title}
@@ -181,7 +187,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
           </div>
         </div>
 
-        <div className="grid gap-1.5">
+        <div className="grid grid-cols-1 gap-1.5">
           <span className="text-sm font-bold">{t("tasks.project")}</span>
           <ColorItemPicker
             label={t("tasks.project")}
@@ -194,7 +200,7 @@ export function TaskDialog({ taskId, draft, onClose }: TaskDialogProps) {
           />
         </div>
 
-        <div className="grid gap-1.5">
+        <div className="grid grid-cols-1 gap-1.5">
           <span className="text-sm font-bold">{t("tasks.tags")}</span>
           <ColorItemPicker
             label={t("tasks.tags")}

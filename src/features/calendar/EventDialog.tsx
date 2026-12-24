@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ColorItemPicker } from "../../components/ColorItemPicker";
@@ -25,13 +25,18 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
   const categories = useEventCategories();
   const timeZone = systemTimeZone();
   const [form, setForm] = useState<EventForm | null>(() => (eventId ? null : formFromDraft(draft ?? {}, timeZone)));
+  const initial = useRef(form);
   const [error, setError] = useState<EventFormError | null>(null);
   const [showErrors, setShowErrors] = useState(false);
   const ids = { title: useId(), start: useId(), end: useId(), location: useId(), description: useId(), error: useId() };
 
   useEffect(() => {
     if (!eventId) return;
-    eventsRepository.get(eventId).then((e) => (e ? setForm(formFromEvent(e, timeZone)) : onClose()));
+    eventsRepository.get(eventId).then((e) => {
+      if (!e) return onClose();
+      initial.current = formFromEvent(e, timeZone);
+      setForm(initial.current);
+    });
   }, [eventId, timeZone, onClose]);
 
   if (!form) return null;
@@ -71,6 +76,7 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
       title={eventId ? t("calendar.editEvent") : t("calendar.newEvent")}
       onClose={onClose}
       onSubmit={save}
+      dirty={JSON.stringify(form) !== JSON.stringify(initial.current)}
       width="lg"
       footer={
         <>
@@ -87,7 +93,7 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
         </>
       }
     >
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <Field label={t("common.title")} htmlFor={ids.title} error={titleError ? t("common.titleRequired") : undefined} errorId={ids.error}>
           <TextInput
             id={ids.title}
@@ -114,7 +120,7 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
                 type="date"
                 required
                 value={form.startDate}
-                onChange={(e) => e.target.value && setForm(moveStart(form, e.target.value, form.startTime, timeZone))}
+                onChange={(e) => e.target.value && update(moveStart(form, e.target.value, form.startTime, timeZone))}
               />
               {!form.allDay && (
                 <TextInput
@@ -123,7 +129,7 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
                   aria-label={t("calendar.startTime")}
                   className="w-32"
                   value={form.startTime}
-                  onChange={(e) => e.target.value && setForm(moveStart(form, form.startDate, e.target.value, timeZone))}
+                  onChange={(e) => e.target.value && update(moveStart(form, form.startDate, e.target.value, timeZone))}
                 />
               )}
             </div>
@@ -154,7 +160,7 @@ export function EventDialog({ eventId, draft, onClose }: EventDialogProps) {
           </Field>
         </div>
 
-        <div className="grid gap-1.5">
+        <div className="grid grid-cols-1 gap-1.5">
           <span className="text-sm font-bold">{t("calendar.category")}</span>
           <ColorItemPicker
             label={t("calendar.category")}

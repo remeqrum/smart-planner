@@ -44,6 +44,7 @@ export function ColorItemDialog({ title, item, usedColors, onSave, onDelete, onC
       width="sm"
       onClose={onClose}
       onSubmit={submit}
+      dirty={name !== (item?.name ?? "") || (item !== undefined && color !== item.color)}
       footer={
         <>
           {onDelete && (
@@ -66,7 +67,7 @@ export function ColorItemDialog({ title, item, usedColors, onSave, onDelete, onC
         </>
       }
     >
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <Field label={t("common.name")} htmlFor={nameId} error={showError && invalid ? t("common.nameRequired") : undefined} errorId={errorId}>
           <TextInput
             id={nameId}
@@ -78,7 +79,7 @@ export function ColorItemDialog({ title, item, usedColors, onSave, onDelete, onC
             onChange={(e) => setName(e.target.value)}
           />
         </Field>
-        <div className="grid gap-1.5">
+        <div className="grid grid-cols-1 gap-1.5">
           <span className="text-sm font-bold">{t("common.color")}</span>
           <ColorSwatches label={t("common.color")} value={color} onChange={setColor} />
         </div>

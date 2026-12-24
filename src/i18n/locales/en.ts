@@ -33,6 +33,10 @@ const en: Translation = {
     today: "Today",
     tomorrow: "Tomorrow",
     yesterday: "Yesterday",
+    unsavedChanges: "You have unsaved changes.",
+    discard: "Discard",
+    keepEditing: "Keep editing",
+    saveFailed: "Could not save. Please try again.",
   },
   colors: {
     red: "Red",

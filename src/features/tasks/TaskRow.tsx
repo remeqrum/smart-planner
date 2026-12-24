@@ -76,9 +76,9 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
               </span>
             )}
             {project && !hideProject && (
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex max-w-full items-center gap-1.5">
                 <ColorDot color={project.color} size={8} />
-                {project.name}
+                <span className="truncate">{project.name}</span>
               </span>
             )}
             {task.checklistTotal > 0 && (
@@ -88,9 +88,9 @@ export const TaskRow = memo(function TaskRow({ task, today, projects, tags, onOp
               </span>
             )}
             {taskTags.map((tag) => (
-              <span key={tag.id} className="ui-chip px-2 py-0.5 text-xs">
+              <span key={tag.id} className="ui-chip max-w-full px-2 py-0.5 text-xs">
                 <ColorDot color={tag.color} size={7} />
-                {tag.name}
+                <span className="truncate">{tag.name}</span>
               </span>
             ))}
           </div>
