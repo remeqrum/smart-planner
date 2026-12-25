@@ -21,6 +21,15 @@ Desktop.ini
 .DS_Store
 
 
+# Secrets and personal data
+.env*
+*.pem
+*.key
+*.pfx
+*.db
+*.db-*
+smart-planner-*.json
+
 # Local notes
 SPEC.md
 
