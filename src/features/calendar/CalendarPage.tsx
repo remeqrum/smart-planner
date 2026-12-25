@@ -316,6 +316,8 @@ export function CalendarPage() {
             multiMonthMaxColumns={3}
             singleMonthMinWidth={260}
             {...(sheet ? SHEET_OPTIONS : undefined)}
+            // The all-day row has no line of its own for the name of a day label.
+            dayCellTopClass={canPlan && labels.length > 0 ? "h-5" : ""}
             singleMonthHeaderClass="ui-year-month"
             views={YEAR_OPTIONS}
             // Filled events stand out more than what is done. The year has no room for that.
