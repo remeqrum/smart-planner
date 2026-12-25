@@ -5,6 +5,7 @@ import {
   defaultRecurrence,
   endRuleOn,
   formFromRule,
+  isKnownRule,
   nextRepeat,
   occurrenceOnOrAfter,
   occurrencesBetween,
@@ -12,7 +13,12 @@ import {
   type RecurrenceForm,
 } from "./recurrence";
 
-const rule = (start: string, patch: Partial<RecurrenceForm>) => buildRule({ ...defaultRecurrence(start), ...patch }, start)!;
+const rule = (start: string, patch: Partial<RecurrenceForm>) => {
+  const built = buildRule({ ...defaultRecurrence(start), ...patch }, start)!;
+  // Backups with rules that are not known cannot be restored.
+  expect(isKnownRule(built)).toBe(true);
+  return built;
+};
 const list = (start: string, r: string, to: string) => occurrencesBetween(r, start, start, to);
 
 describe("buildRule and occurrences", () => {
@@ -52,6 +58,20 @@ describe("buildRule and occurrences", () => {
     const count = rule("2026-12-24", { frequency: "daily", end: "count", count: 2 });
     expect(list("2026-12-24", count, "2027-01-31")).toEqual(["2026-12-24", "2026-12-25"]);
     expect(occurrenceOnOrAfter(count, "2026-12-24", "2026-12-26")).toBeNull();
+  });
+});
+
+describe("isKnownRule", () => {
+  it("accepts what the app makes for every start day", () => {
+    for (let day = 1; day <= 31; day++) {
+      const start = `2026-12-${String(day).padStart(2, "0")}`;
+      for (const monthlyBy of ["date", "nth", "last"] as const) rule(start, { frequency: "monthly", monthlyBy, interval: 99, end: "count", count: 999 });
+      rule(start, { frequency: "yearly", end: "until" });
+    }
+  });
+
+  it.each(["", "FREQ=SECONDLY", "FREQ=DAILY;INTERVAL=0", "FREQ=DAILY;BYSECOND=1,2,3", "FREQ=DAILY;INTERVAL=-1", "INTERVAL=2", "FREQ=DAILY;constructor=x", "FREQ"])("refuses %j", (text) => {
+    expect(isKnownRule(text)).toBe(false);
   });
 });
 

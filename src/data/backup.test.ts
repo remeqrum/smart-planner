@@ -149,6 +149,7 @@ describe("backup", () => {
     expect(problem({ ...backup, schema: SCHEMA_VERSION + 1 })).toBe("newer");
     expect(problem({ ...backup, tables: { ...backup.tables, tasks: undefined } })).toBe("damaged");
     expect(problem({ ...backup, tables: { ...backup.tables, tasks: [{ id: "x", title: { a: 1 } }] } })).toBe("damaged");
+    expect(problem({ ...backup, tables: { ...backup.tables, events: [{ id: "x", rrule: "FREQ=DAILY;INTERVAL=0" }] } })).toBe("damaged");
     expect(problem(backup)).toBeUndefined();
   });
 });

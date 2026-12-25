@@ -1,3 +1,4 @@
+import { isKnownRule } from "../lib/recurrence";
 import { getDb, type DbStatement } from "./db";
 import { nowUtc } from "./records";
 
@@ -108,7 +109,10 @@ export class BackupError extends Error {
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const isRow = (value: unknown): value is Row =>
-  isObject(value) && typeof value.id === "string" && Object.values(value).every((v) => v === null || typeof v === "string" || (typeof v === "number" && Number.isFinite(v)));
+  isObject(value) &&
+  typeof value.id === "string" &&
+  (typeof value.rrule !== "string" || isKnownRule(value.rrule)) &&
+  Object.values(value).every((v) => v === null || typeof v === "string" || (typeof v === "number" && Number.isFinite(v)));
 
 /** Checks the text of a file before anything is changed. Throws a BackupError. */
 export function parseBackup(text: string): Backup {

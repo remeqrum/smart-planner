@@ -55,6 +55,23 @@ function parseParts(rule: string): Map<string, string> {
   );
 }
 
+const RULE_VALUES: Record<string, RegExp> = {
+  FREQ: /^(DAILY|WEEKLY|MONTHLY|YEARLY)$/,
+  INTERVAL: /^[1-9]\d{0,3}$/,
+  COUNT: /^[1-9]\d{0,3}$/,
+  UNTIL: /^\d{8,}$/,
+  BYDAY: /^(-?\d)?(MO|TU|WE|TH|FR|SA|SU)(,(MO|TU|WE|TH|FR|SA|SU))*$/,
+  BYMONTH: /^\d{1,2}$/,
+  BYMONTHDAY: /^\d{1,2}(,\d{1,2})*$/,
+  BYSETPOS: /^-?\d{1,2}$/,
+};
+
+/** Only rules this app makes. Others from a foreign file, like INTERVAL=0 or every second, could freeze it. */
+export function isKnownRule(rule: string): boolean {
+  const parts = parseParts(rule);
+  return parts.has("FREQ") && [...parts].every(([key, value]) => Object.hasOwn(RULE_VALUES, key) && RULE_VALUES[key].test(value ?? ""));
+}
+
 const joinParts = (parts: Map<string, string>) => [...parts].map(([k, v]) => `${k}=${v}`).join(";");
 
 /** "31" would skip short months, so days 29-31 mean "that day or the last day of the month". */
