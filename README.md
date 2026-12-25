@@ -1,114 +1,127 @@
 # Smart Planner
 
-Личное десктопное приложение для Windows: календарь, задачи, привычки и раздел «Здоровье» (тренировки, питание, замеры тела). Работает полностью офлайн, все данные хранятся на этом компьютере.
+English | [Русский](README.ru.md)
 
-В разделе «Здоровье» есть библиотека упражнений, шаблоны и программы тренировок, журнал с подсказкой прошлого результата, графики прогресса, замеры тела и фото. Готовые программы это общие примеры, а не медицинская рекомендация.
+A planner for Windows that keeps the calendar, tasks, habits, workouts and food in one window. It works without the internet and without an account: everything you enter stays in a file on your computer.
 
-Для питания есть база из 702 продуктов на русском, английском и словацком, свои продукты и рецепты, дневник еды и воды, расчёт нормы калорий и баланс с учётом тренировок. Состав продуктов взят из таблиц USDA FoodData Central (общественное достояние), несколько десятков блюд с примерными значениями помечены в приложении. Норма это общий расчёт по формуле Миффлина - Сан Жеора, а не медицинская рекомендация.
+**[Download the latest version](https://github.com/remeqrum/smart-planner/releases/latest)** (Windows 10 and 11, about 4 MB)
 
-## Установка готовой версии
+![The Today page: a calendar leaf with the date, the schedule, tasks and habits](docs/en/today.png)
 
-1. Запустите `Smart Planner_<версия>_x64-setup.exe`. Права администратора не нужны.
-2. Установщик не подписан платным сертификатом, поэтому Windows может показать окно «Система Windows защитила ваш компьютер». Нажмите «Подробнее», затем «Выполнить в любом случае».
+## Today
 
-Чтобы обновить приложение, скачайте новый установщик и запустите его поверх старой версии. Данные останутся на месте.
+The page you see first. On the left is a leaf of a tear-off calendar, next to it the schedule with a red line at the current time, the tasks of the day and the habits. Whatever you missed yesterday is on top, in red. Food and water can be added right here.
 
-## Резервная копия и экспорт
+## Quick entry
 
-В приложении: «Настройки», карточка «Данные».
+Press `Ctrl+E` and write the way you would say it: "dentist tomorrow at 3 pm", "water plants every 3 days", "pay rent every 5th #home !high". The planner works out the date, the time, the repeat and the tag, and shows what it understood before saving. It reads English, Russian and Slovak.
 
-- «Сохранить копию» записывает в один файл `.json` все данные, настройки и прикреплённые файлы. Файл не зашифрован.
-- «Восстановить из файла» заменяет текущие данные содержимым копии. Так переносят данные на другой компьютер.
-- Раз в день приложение само сохраняет копию в папку «Документы», «Smart Planner». Остаются 7 последних копий и по одной за каждый из последних 6 месяцев. Прикреплённые файлы входят в них, пока их не больше 25 МБ. Папку можно сменить, а копии отключить.
-- События можно выгрузить в `.ics` (Google Календарь, Outlook), задачи, тренировки, замеры, еду, воду и активность в `.csv` (Excel).
+![Quick entry: the phrase "Dentist tomorrow at 3 pm" turned into an event](docs/en/quick.png)
 
-## Для разработки
+## Calendar
 
-Сделано на Tauri 2 (оболочка окна на Rust) и React + TypeScript (интерфейс). Данные лежат в базе SQLite.
+Day, week, month and year. Events can be dragged and stretched, repeated by almost any rule, and changed for one day only or for all the following ones.
 
-### Что нужно установить один раз
+In the week view your tasks are on the right. Drag one onto a free hour and it gets time of its own in the schedule.
 
-| Программа | Зачем | Как проверить |
-|---|---|---|
-| Node.js (LTS) | запуск интерфейса и сборка | `node --version` |
-| Rust (через rustup) | сборка оболочки приложения | `rustc --version` |
-| Microsoft C++ Build Tools, набор «Desktop development with C++» | компилятор, нужен Rust на Windows | наличие «Visual Studio Build Tools» в списке программ |
-| WebView2 | движок, который показывает интерфейс | уже есть в Windows 10 и 11 |
+![The week: events, time for tasks and the task list](docs/en/calendar.png)
 
-Установка через winget (PowerShell):
+Days can have a label, such as a vacation or a deadline. It colors the whole day, so you notice it in the month and in the year too.
 
-```powershell
-winget install --id OpenJS.NodeJS.LTS
-```
+![The month with a deadline and a vacation](docs/en/month.png)
 
-```powershell
-winget install --id Microsoft.VisualStudio.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-```
+## Tasks
 
-```powershell
-winget install --id Rustlang.Rustup
-```
+A list or a board with your own columns. A task can have a project, tags, a priority, a due date, a checklist, a formatted description and attached files. When a repeating task is done, the next one appears by itself.
 
-После установки откройте новое окно терминала, чтобы обновился PATH. Среда разработки занимает около 10-15 ГБ.
+![The task board with three columns](docs/en/tasks.png)
 
-### Первый запуск
+## Habits
 
-В папке проекта:
+Every day, on certain weekdays or a few times a week. Cross off the day and watch the streak grow. The map on the right shows half a year at once, including the weeks you would rather forget.
+
+![Habits with streaks and a map of the last months](docs/en/habits.png)
+
+## Health
+
+### Workouts
+
+144 exercises and 10 ready-made programs for the gym, for home and for running. Put a program into the calendar, change it to suit you, and log the sets after the workout. The planner reminds you what you lifted last time and shows how the weights, the volume and the time change.
+
+![Workout progress by week](docs/en/workouts.png)
+
+### Nutrition
+
+A diary of food and water with 702 foods, plus your own foods and recipes. The calorie target is calculated from your measurements and goal, and workouts are added to the balance of the day. After two weeks of entries the planner compares the food with your weight and suggests a more accurate target. You decide whether to accept it.
+
+![The food diary and the balance of the day](docs/en/food.png)
+
+### Body
+
+Weight, height and measurements with a chart for each, and progress photos.
+
+![Body measurements and the weight chart](docs/en/body.png)
+
+The programs and targets are general examples and calculations, not medical advice.
+
+## Statistics
+
+How many tasks were done and how many on time, where the hours went, how the habits are doing. For a week, a month, a quarter or a year. Every chart can be opened as a table.
+
+![Statistics for a month](docs/en/stats.png)
+
+## Settings
+
+Four styles, eight color palettes, light and dark mode. The interface is in English and Russian. Reminders work while the planner is hidden next to the clock, and it can start together with Windows.
+
+![The same day in four styles](docs/en/themes.png)
+
+## Installation
+
+1. Open the [latest release](https://github.com/remeqrum/smart-planner/releases/latest) and download the file that ends with `setup.exe`.
+2. Run it. Administrator rights are not needed.
+3. Windows may say "Windows protected your PC", because the installer has no paid signature. Click "More info", then "Run anyway".
+
+To update, run a newer installer over the old version. Your data stays.
+
+## Your data
+
+The planner never goes online by itself. The database is in `%APPDATA%\dev.smartplanner.desktop`, attached files and photos are next to it.
+
+Once a day a copy is saved to `Documents\Smart Planner`. The last 7 copies are kept, and one for each of the last 6 months. The folder can be changed and the copies can be turned off in Settings. To move to another computer, save a copy there and restore it on the new one. The copies are not encrypted, so keep them where you would keep a diary.
+
+Events can be exported to `.ics` for Google Calendar and Outlook, the rest to `.csv` for Excel.
+
+## Keyboard
+
+| Keys | Action |
+|---|---|
+| `Ctrl+E` | quick entry |
+| `Ctrl+K` | search |
+| `Ctrl+N` | new item |
+| `Ctrl+1` ... `Ctrl+7` | go to a section |
+| `D`, `W`, `M`, `Y` | day, week, month, year in the calendar |
+| `T` and the arrows | today, back and forward in the calendar |
+
+## Building from source
+
+Made with Tauri 2, React, TypeScript and SQLite. You need Node.js, Rust and Microsoft C++ Build Tools ("Desktop development with C++").
 
 ```powershell
 npm install
-```
-
-Скачивает библиотеки JavaScript в папку `node_modules`. Нужно один раз и после изменения `package.json`.
-
-```powershell
 npm run tauri dev
 ```
 
-Запускает приложение в режиме разработки. Первый запуск долгий (5-10 минут), потому что компилируется Rust-часть, дальше быстрее. Изменения в интерфейсе подхватываются без перезапуска.
+The first start takes 5-10 minutes while the Rust part compiles.
 
-Если PowerShell пишет «выполнение сценариев отключено в этой системе», вызывайте `npm.cmd` вместо `npm` (например, `npm.cmd run tauri dev`) или разрешите локальные сценарии один раз для своей учётной записи:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-### Другие команды
-
-| Команда | Что делает |
+| Command | What it does |
 |---|---|
-| `npm test` | запускает автотесты |
-| `npm run dev` | только интерфейс в браузере на http://localhost:1420; данные живут в памяти, пока сервер запущен |
-| `npm run build` | проверяет типы и собирает интерфейс |
-| `npm run tauri build` | собирает готовый установщик .exe в `src-tauri/target/release/bundle/nsis/` (около 5 минут) |
+| `npm test` | runs the tests |
+| `npm run dev` | the interface only, at http://localhost:1420, with data in memory |
+| `npm run tauri build` | makes the installer in `src-tauri/target/release/bundle/nsis/` |
 
-## Где лежат данные
+The interface is in `src/`, the window, the tray and the backups are in `src-tauri/`, the food table is built in `dev/foods/`.
 
-База: `%APPDATA%\dev.smartplanner.desktop\smart-planner.db`
+## Credits
 
-Файлы, прикреплённые к задачам, и фото прогресса: папка `attachments` рядом с базой. Приложение хранит там копии (фото уменьшенные), исходные файлы не трогает.
-
-Чтобы начать с чистого листа, закройте приложение полностью (значок рядом с часами, правая кнопка мыши, «Выйти») и удалите этот файл. Структура базы создаётся заново при следующем запуске.
-
-## Структура проекта
-
-```
-src/                  интерфейс (React + TypeScript)
-  app/                каркас: навигация, разделы, окна редактирования
-  components/         общие компоненты
-  features/           экраны по разделам (today, health, settings, ...)
-  data/               доступ к базе: только через репозитории
-  i18n/               переводы RU и EN
-  settings/           настройки приложения (значения по умолчанию берутся из системы)
-  theme/              каталог тем: стили, палитры, светлый и тёмный режим
-  styles/index.css    шрифты, скругления и тени для каждого стиля
-dev/                  вспомогательная база в памяти для браузера и тестов
-  foods/              список продуктов и сборка базы из таблиц USDA
-src-tauri/            оболочка на Rust
-  migrations/         SQL-миграции базы
-  src/lib.rs          подключение плагинов и миграций
-  src/background.rs   трей, работа в фоне, запуск вместе с Windows
-  src/attachments.rs  файлы, прикреплённые к задачам
-  src/export.rs       сохранение файлов через системное окно
-  src/transaction.rs  несколько изменений базы как одно целое
-```
+Nutrition values come from [USDA FoodData Central](https://fdc.nal.usda.gov/), which is in the public domain. A few dozen dishes have typical values and are marked in the app.
